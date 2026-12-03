@@ -300,6 +300,43 @@ body {
   .flow-grid.cols-2, .flow-grid.cols-3, .flow-vs-wrap { grid-template-columns: 1fr; }
   .flow-vs-badge { justify-self: center; }
 }
+/* Past-Question Key-Terms, Criteria & Themes Flashcards */
+.exam-mode-bar { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; }
+@media (max-width:580px) { .exam-mode-bar { grid-template-columns:1fr; } }
+.exam-mode-btn {
+  border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted);
+  font-family:inherit; font-size:13.5px; font-weight:800; padding:12px 14px; border-radius:12px;
+  cursor:pointer; box-shadow:var(--shadow); transition:all .15s;
+}
+.exam-mode-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pq-card-stage {
+  background:var(--surface); border:2px solid var(--accent); border-radius:16px;
+  padding:24px 26px; min-height:270px; cursor:pointer; box-shadow:var(--shadow);
+  transition:transform .12s;
+}
+.pq-card-stage:hover { transform:translateY(-1px); }
+.pq-card-stage.back { border-color:#059669; background:var(--surface); }
+.pq-prompt-box {
+  margin-top:18px; padding:13px 16px; border-radius:11px;
+  background:var(--accent-soft); border-left:4px solid var(--accent); font-size:.93em;
+}
+.pq-term-pill {
+  display:inline-block; background:var(--accent); color:#fff; font-size:12px; font-weight:800;
+  padding:3px 10px; border-radius:999px; margin:0 6px 6px 0;
+}
+.pq-sec-title { font-size:.94em; font-weight:800; color:var(--accent); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.03em; }
+.pq-judge {
+  margin-top:12px; padding:11px 14px; border-radius:10px;
+  background:var(--surface-2); border-left:4px solid #059669; font-size:.92em;
+}
+.pq-nav-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; }
+.pq-idx-grid { display:flex; flex-wrap:wrap; gap:5px; margin-top:14px; }
+.pq-idx-btn {
+  border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+  font-family:inherit; font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:7px; cursor:pointer;
+}
+.pq-idx-btn.cur { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pq-idx-btn.done { border-color:#059669; color:#047857; background:#d1fae5; }
 .lightbox {
   position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
   display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
@@ -401,6 +438,133 @@ body {
   .main { margin: 0 !important; }
   .prose-card { border: none; box-shadow: none; padding: 0; }
 }
+/* Glossary & Vocab Flashcards + A* Writing Lab */
+.gl-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.gl-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
+.gl-term { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.gl-def { font-size: 14.5px; line-height: 1.55; margin-bottom: 8px; color: var(--text); }
+.gl-usage { font-size: 13.5px; line-height: 1.5; background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; color: var(--text); }
+.gl-theme-head { font-size: 17px; font-weight: 800; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.wl-starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-top: 12px; }
+.wl-starter-card { background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; }
+.wl-starter-card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+.wl-starter-card ul { margin: 0; padding-left: 1.2em; }
+.wl-starter-card li { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+.wl-q-banner { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-weight: 700; font-size: 15.5px; }
+.wl-model-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; line-height: 1.7; }
+.wl-commentary-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 10px; padding: 13px 16px; margin-bottom: 20px; font-size: 14.5px; line-height: 1.6; color: #064e3b; }
+[data-theme="dark"] .wl-commentary-box { background: #064e3b33; border-color: #059669; color: #d1fae5; }
+.wl-source-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; font-family: Georgia, serif; font-size: 15px; line-height: 1.68; white-space: pre-line; color: #1f2937; }
+[data-theme="dark"] .wl-source-box { background: #451a0333; border-color: #d97706; color: #fef3c7; }
+.wl-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.wl-step-card { background: var(--bg); border: 1px solid var(--border); border-top: 3px solid #d97706; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.55; }
+.wl-step-card h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--text); }
+/* Additional Resources & Reading Log */
+.res-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+.res-tab { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 9px; cursor: pointer; transition: all .14s; }
+.res-tab:hover { border-color: var(--accent); }
+.res-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.res-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.res-prog-wrap { background: var(--surface-2); border-radius: 999px; height: 9px; overflow: hidden; margin: 8px 0 12px; }
+.res-prog-fill { background: #10b981; height: 100%; transition: width .25s ease; }
+.res-caution { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 9px; padding: 9px 13px; font-size: 13px; color: #78350f; margin-bottom: 14px; }
+[data-theme="dark"] .res-caution { background: #451a0333; border-color: #d97706; color: #fef3c7; }
+.res-list { display: grid; gap: 14px; }
+.res-card { background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px; padding: 15px 18px; box-shadow: var(--shadow); transition: border-color .15s; }
+.res-card.done { border-left-color: #10b981; }
+.res-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.res-check-lbl { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); user-select: none; }
+.res-card.done .res-check-lbl { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+.res-meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.res-lib-badge { background: #dbeafe; color: #1d4ed8; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.res-free-badge { background: #d1fae5; color: #047857; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.res-sub-pill { border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.res-sub-pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.res-acc-note { background: var(--surface-2); border-left: 3px solid #f59e0b; border-radius: 7px; padding: 8px 11px; font-size: 13px; margin: 8px 0; }
+.res-notes-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.res-textarea { width: 100%; min-height: 82px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; line-height: 1.55; resize: vertical; }
+.res-mic-btn.listening { background: #ef4444; color: #fff; border-color: #ef4444; animation: resPulse 1.2s infinite; }
+@keyframes resPulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+.res-modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 18px; }
+.res-modal { background: var(--surface); color: var(--text); max-width: 780px; width: 100%; max-height: 86vh; overflow-y: auto; border-radius: 14px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+/* Gamification: Active Timer, 16-Tier Historical Ranks & Trophy Cabinet */
+.gm-banner { background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid #d97706; border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.gm-banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.gm-rank-pill { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #78350f; border: 1px solid #f59e0b; border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 800; }
+[data-theme="dark"] .gm-rank-pill { background: #78350f; color: #fef3c7; border-color: #f59e0b; }
+.gm-bar-track { background: var(--surface-2); border-radius: 999px; height: 11px; overflow: hidden; margin: 6px 0 6px; border: 1px solid var(--border); }
+.gm-bar-fill { background: linear-gradient(90deg, #f59e0b, #10b981); height: 100%; transition: width .35s ease; }
+.gm-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+.gm-kpi-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-weight: 700; color: var(--text); }
+.gm-trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.gm-trophy { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; opacity: .76; transition: all .15s; }
+.gm-trophy.unlocked { background: var(--surface); border-color: #f59e0b; box-shadow: 0 3px 12px rgba(245,158,11,.15); opacity: 1; }
+.gm-trophy-head { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
+.gm-trophy-icon { font-size: 24px; filter: grayscale(1); }
+.gm-trophy.unlocked .gm-trophy-icon { filter: none; }
+.gm-time-row { display: grid; grid-template-columns: 220px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+@media (max-width:640px) { .gm-time-row { grid-template-columns: 1fr 56px; } .gm-time-bar-wrap { grid-column: 1 / -1; } }
+.gm-time-bar-wrap { background: var(--surface-2); height: 10px; border-radius: 999px; overflow: hidden; }
+.gm-time-bar { background: var(--accent); height: 100%; border-radius: 999px; }
+.gm-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
+.gm-tier { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 13px; opacity: .72; }
+.gm-tier.reached { background: var(--surface); border-color: #10b981; opacity: 1; }
+.gm-tier.current { background: var(--accent-soft); border: 2px solid #d97706; opacity: 1; box-shadow: var(--shadow); }
+#gmToast { position: fixed; bottom: 22px; right: 22px; z-index: 300; background: #1e293b; color: #fff; border-left: 5px solid #f59e0b; border-radius: 12px; padding: 13px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.35); max-width: 340px; font-size: 13.5px; line-height: 1.45; transform: translateY(120px); opacity: 0; pointer-events: none; transition: all .3s ease; }
+#gmToast.show { transform: translateY(0); opacity: 1; }
+/* Interactive Weimar Economy Data Charts */
+.econ-widget { background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--accent); border-radius: 14px; padding: 16px 18px; margin: 16px 0 22px; box-shadow: var(--shadow); }
+.econ-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.econ-tab { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; cursor: pointer; }
+.econ-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.econ-pane { display: none; }
+.econ-pane.active { display: block; }
+.econ-svg-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; overflow-x: auto; }
+.econ-svg-box svg { width: 100%; height: auto; display: block; min-width: 480px; }
+.econ-exp { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 13px; font-size: 13.5px; line-height: 1.55; }
+.econ-src { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
+/* Cycling Quiz + Practice Writing Studio */
+.qz-dots { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; justify-content: center; }
+.qz-dot { min-width: 30px; height: 28px; padding: 0 6px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 7px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.qz-dot.cur { border-color: var(--accent); background: var(--accent); color: #fff; }
+.qz-dot.ok { border-color: #10b981; background: #d1fae5; color: #047857; }
+.qz-dot.bad { border-color: #ef4444; background: #fee2e2; color: #b91c1c; }
+.qz-dot.cur.ok, .qz-dot.cur.bad { box-shadow: 0 0 0 2px var(--accent); }
+.ps-type-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+.ps-type-btn { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
+.ps-type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ps-sub-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 14px; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; align-items: center; }
+.ps-sub-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); margin-right: 4px; }
+.ps-sub-btn { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+.ps-sub-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.ps-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+@media (max-width:680px) { .ps-meta-grid { grid-template-columns: 1fr; } }
+.ps-input { width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 13.5px; }
+.ps-q-textarea { resize: vertical; min-height: 54px; line-height: 1.45; }
+.ps-qpicker { margin-bottom: 14px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); overflow: hidden; }
+.ps-qpicker summary { padding: 9px 12px; cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--text); background: var(--surface-2); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ps-qpicker summary::-webkit-details-marker { display: none; }
+.ps-qpicker summary::after { content: '▾'; font-size: 14px; color: var(--text-muted); flex-shrink: 0; }
+.ps-qpicker[open] summary::after { content: '▴'; }
+.ps-qpicker-list { max-height: 310px; overflow-y: auto; border-top: 1px solid var(--border); }
+.ps-qpicker-item { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 13px; line-height: 1.45; cursor: pointer; white-space: normal; }
+.ps-qpicker-item:last-child { border-bottom: 0; }
+.ps-qpicker-item:hover { background: var(--accent-soft); }
+.ps-qpicker-tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 99px; margin-right: 6px; vertical-align: middle; }
+.ps-para-card { background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--accent); border-radius: 11px; padding: 14px 16px; margin-bottom: 14px; }
+.ps-stems { background: var(--accent-soft); border-radius: 8px; padding: 9px 12px; margin: 8px 0 10px; font-size: 12.5px; line-height: 1.55; }
+.ps-stems ul { margin: 4px 0 0; padding-left: 1.25em; }
+.ps-stems li { margin-bottom: 3px; color: var(--text); }
+.ps-textarea { width: 100%; min-height: 110px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14.5px; line-height: 1.6; resize: vertical; }
+.ps-export-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; margin-top: 16px; }
+.sa-tag { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 5px; margin-right: 3px; vertical-align: 1px; letter-spacing: .02em; }
+.sa-acc { border: 1.5px solid var(--border); border-radius: 11px; background: var(--surface); margin-top: 14px; overflow: hidden; }
+.sa-acc summary { padding: 12px 15px; cursor: pointer; font-weight: 800; font-size: 14.5px; background: var(--surface-2); color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.sa-acc summary::-webkit-details-marker { display: none; }
+.sa-acc summary::after { content: 'Expand ▾'; font-size: 12px; font-weight: 700; color: var(--accent); }
+.sa-acc[open] summary::after { content: 'Collapse ▴'; }
+.sa-acc-body { padding: 14px 16px; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
@@ -496,6 +660,12 @@ let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
 state.rag = state.rag || {};
 state.quizScores = state.quizScores || {};
 state.fcMastered = state.fcMastered || {};
+state.timeLog = state.timeLog || {};
+state.studyDays = state.studyDays || [];
+state.quizCorrectTotal = state.quizCorrectTotal || 0;
+state.seenTrophies = state.seenTrophies || [];
+state.lastRankIdx = state.lastRankIdx || 0;
+state.visitedAtlas = !!state.visitedAtlas;
 state.prefs = Object.assign({ font:'inter', theme:'light', fs:16, lh:1.65, ls:0, ruler:false, ttsRate:1.0 }, state.prefs || {});
 state.lastView = state.lastView || { type:'dashboard' };
 
@@ -539,6 +709,7 @@ function renderNav() {
   const nav = document.getElementById('navBody');
   const hubs = [
     { type:'dashboard', icon:'📊', label:'NEA Progress Dashboard' },
+    { type:'tracker', icon:'📋', label:'Progress Tracker & Support Log' },
     { type:'timeline', icon:'🗓️', label:'NEA Timeline (Jun 26–Mar 27)' },
     { type:'tools', icon:'📝', label:'Footnote & Word-Count Tools' },
     { type:'checklist', icon:'✅', label:'Pre-Submission Audit' }
@@ -586,6 +757,7 @@ function renderDashboard(ragOnly = 'ALL') {
       <p>Your step-by-step, JCQ-compliant guide to researching, planning, referencing, and writing a Band 5 NEA (2026–2027) — with built-in citation tools and dyslexia-friendly display controls.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="pill-btn" style="background:#fff;color:#0f766e;border:none;font-weight:700;" onclick="openSubtopic('N1')">Start Guide →</button>
+        <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('tracker')">📋 Progress Tracker &amp; Support Log</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('tools')">📝 Footnote &amp; Word-Count Tools</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('checklist')">✅ Pre-Submission Audit</button>
       </div>
@@ -622,11 +794,12 @@ function renderDashboard(ragOnly = 'ALL') {
 }
 
 function setRag(id, val) {
-  state.rag[id] = val; save(); renderNav(); renderSubtopic(id);
+  state.rag[id] = val; save(); checkGamificationMilestones(); renderNav(); renderSubtopic(id);
 }
 
 function openSubtopic(id, tab = 'notes') {
   stopTTS();
+  document.getElementById('app').classList.remove('wide-view');
   currentView = { type: 'subtopic', id };
   currentTab = tab;
   state.lastView = currentView; save();
@@ -689,60 +862,99 @@ function startQuizMode(subId, mode) {
 function renderQuizMarkup(s, mode = 'full') {
   let pool = s.quiz.map((q, idx) => Object.assign({ _origIdx: idx }, q));
   if (mode === 'sprint' && pool.length > 10) pool = shuffleArr(pool).slice(0, 10);
+  else if (mode === 'shuffle') pool = shuffleArr(pool);
   else if (mode === 'missed' && quizState.missed && quizState.missed.length) pool = quizState.missed.slice();
-  quizState = { id: s.id, mode, pool, answered: {}, correct: 0, total: pool.length, missed: [] };
-  const best = state.quizScores[s.id] ? `Best score: ${state.quizScores[s.id].best}%` : 'No attempts yet';
+  quizState = { id: s.id, mode, pool, idx: 0, answered: {}, correct: 0, total: pool.length, missed: [] };
+  return `<div id="quizMount">${buildQuizCardInner(s)}</div>`;
+}
+function buildQuizCardInner(s) {
+  const q = quizState.pool[quizState.idx];
+  if (!q) return '<p>No quiz questions available.</p>';
+  const qi = quizState.idx;
+  const chosen = quizState.answered[qi];
+  const isAns = chosen !== undefined;
+  const doneCount = Object.keys(quizState.answered).length;
+  const pct = quizState.total ? Math.round((quizState.correct / quizState.total) * 100) : 0;
+  const progPct = quizState.total ? Math.round((doneCount / quizState.total) * 100) : 0;
+  const best = state.quizScores[s.id] ? `Best: ${state.quizScores[s.id].best}%` : 'No attempts yet';
+
+  const completeBanner = doneCount === quizState.total ? `
+    <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:11px;padding:13px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:#065f46;">
+      <div><strong>🎉 Quiz Complete!</strong> You scored <strong>${quizState.correct} / ${quizState.total} (${pct}%)</strong>.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${quizState.missed.length ? `<button class="pill-btn primary" onclick="startQuizMode('${s.id}','missed')">🎯 Retry Missed (${quizState.missed.length})</button>` : ''}
+        <button class="pill-btn" onclick="startQuizMode('${s.id}','${quizState.mode}')">🔄 Restart Quiz</button>
+      </div>
+    </div>` : '';
+
   return `
-    <div id="quizMount">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-        <div>
-          <h3 style="margin:0;">Sub-Topic Knowledge Quiz (${pool.length} Questions)</h3>
-          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;" id="quizProgText">0 of ${pool.length} answered</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <button class="pill-btn ${mode==='full'?'primary':''}" onclick="startQuizMode('${s.id}','full')">All (${s.quiz.length})</button>
-          ${s.quiz.length > 10 ? `<button class="pill-btn ${mode==='sprint'?'primary':''}" onclick="startQuizMode('${s.id}','sprint')">⚡ 10-Q Sprint</button>` : ''}
-          <span class="badge" id="quizScoreBadge">${best}</span>
-        </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <div>
+        <h3 style="margin:0;">Sub-Topic Knowledge Quiz · Question ${qi+1} of ${quizState.total}</h3>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${doneCount} of ${quizState.total} answered · Score: <strong>${quizState.correct}/${doneCount || 0}</strong> (${best})</div>
       </div>
-      ${pool.map((q, qi) => `
-        <div class="quiz-card" id="qcard-${qi}">
-          <div style="font-weight:700;margin-bottom:10px;">Q${qi+1}. ${q.q}</div>
-          ${q.opts.map((opt, oi) => `<button class="quiz-opt" onclick="answerQuiz('${s.id}',${qi},${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
-          <div class="quiz-exp" id="qexp-${qi}"><strong>Explanation:</strong> ${q.exp}</div>
-        </div>`).join('')}
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap;" id="quizFooter">
-        <button class="pill-btn" onclick="startQuizMode('${s.id}','${mode}')">🔄 Restart Quiz</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <button class="pill-btn ${quizState.mode==='full'?'primary':''}" onclick="startQuizMode('${s.id}','full')">All (${s.quiz.length})</button>
+        ${s.quiz.length > 10 ? `<button class="pill-btn ${quizState.mode==='sprint'?'primary':''}" onclick="startQuizMode('${s.id}','sprint')">⚡ 10-Q Sprint</button>` : ''}
+        <button class="pill-btn ${quizState.mode==='shuffle'?'primary':''}" onclick="startQuizMode('${s.id}','shuffle')">🔀 Shuffle</button>
       </div>
+    </div>
+    <div class="gm-bar-track" style="height:8px;margin-bottom:14px;"><div class="gm-bar-fill" style="width:${progPct}%;"></div></div>
+    ${completeBanner}
+    <div class="quiz-card" id="qcard-${qi}">
+      <div style="font-weight:700;font-size:1.05em;margin-bottom:12px;line-height:1.45;">Q${qi+1}. ${q.q}</div>
+      ${q.opts.map((opt, oi) => {
+        let cls = 'quiz-opt';
+        if (isAns) {
+          if (oi === q.ans) cls += ' correct';
+          else if (oi === chosen) cls += ' wrong';
+        }
+        return `<button class="${cls}" ${isAns?'disabled':''} onclick="answerQuiz('${s.id}',${qi},${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`;
+      }).join('')}
+      <div class="quiz-exp ${isAns?'show':''}" id="qexp-${qi}"><strong>Explanation:</strong> ${q.exp}</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+      <button class="pill-btn" onclick="stepQuizCard('${s.id}',-1)">← Previous</button>
+      <button class="pill-btn" onclick="startQuizMode('${s.id}','${quizState.mode}')">🔄 Restart</button>
+      <button class="pill-btn primary" onclick="stepQuizCard('${s.id}',1)">${qi + 1 < quizState.total ? 'Next Question →' : 'Back to Q1 ↺'}</button>
+    </div>
+    <div class="qz-dots">
+      ${quizState.pool.map((item, i) => {
+        const a = quizState.answered[i];
+        const cls = 'qz-dot' + (i === qi ? ' cur' : '') + (a !== undefined ? (a === item.ans ? ' ok' : ' bad') : '');
+        return `<button class="${cls}" onclick="jumpQuizCard('${s.id}',${i})">${i+1}</button>`;
+      }).join('')}
     </div>`;
 }
-
+function redrawQuiz(subId) {
+  const s = APP_DATA.subtopics.find(x => x.id === subId);
+  const host = document.getElementById('quizMount');
+  if (s && host) host.innerHTML = buildQuizCardInner(s);
+}
+function stepQuizCard(subId, delta) {
+  if (!quizState.total) return;
+  quizState.idx = (quizState.idx + delta + quizState.total) % quizState.total;
+  redrawQuiz(subId);
+}
+function jumpQuizCard(subId, idx) {
+  if (!quizState.total) return;
+  quizState.idx = idx;
+  redrawQuiz(subId);
+}
 function answerQuiz(subId, qi, chosen) {
   if (quizState.answered[qi] !== undefined) return;
   const q = quizState.pool[qi];
   quizState.answered[qi] = chosen;
-  const card = document.getElementById('qcard-' + qi);
-  const btns = card.querySelectorAll('.quiz-opt');
-  btns.forEach((b, i) => {
-    b.disabled = true;
-    if (i === q.ans) b.classList.add('correct');
-    else if (i === chosen) b.classList.add('wrong');
-  });
-  if (chosen === q.ans) quizState.correct++;
+  if (chosen === q.ans) { quizState.correct++; state.quizCorrectTotal = (state.quizCorrectTotal || 0) + 1; save(); checkGamificationMilestones(); }
   else quizState.missed.push(q);
-  document.getElementById('qexp-' + qi).classList.add('show');
   const doneCount = Object.keys(quizState.answered).length;
-  const pct = Math.round((quizState.correct / quizState.total) * 100);
-  document.getElementById('quizScoreBadge').textContent = `Score: ${quizState.correct}/${quizState.total} (${pct}%)`;
-  document.getElementById('quizProgText').textContent = `${doneCount} of ${quizState.total} answered`;
   if (doneCount === quizState.total) {
+    const pct = Math.round((quizState.correct / quizState.total) * 100);
     const prevBest = state.quizScores[subId] ? state.quizScores[subId].best : 0;
     state.quizScores[subId] = { best: Math.max(prevBest, pct), last: pct };
-    save();
-    if (quizState.missed.length) {
-      document.getElementById('quizFooter').innerHTML += `<button class="pill-btn primary" onclick="startQuizMode('${subId}','missed')">🎯 Retry Missed (${quizState.missed.length})</button>`;
-    }
+    save(); checkGamificationMilestones();
   }
+  redrawQuiz(subId);
 }
 
 let fcIndex = 0;
@@ -810,6 +1022,7 @@ function markFc(subId, realIdx, gotIt) {
   if (gotIt) set.add(realIdx); else set.delete(realIdx);
   state.fcMastered[subId] = Array.from(set);
   save();
+  checkGamificationMilestones();
   if (fcUnmasteredOnly && gotIt) {
     fcOrder = fcOrder.filter(i => i !== realIdx);
     if (fcIndex >= fcOrder.length) fcIndex = 0;
@@ -824,36 +1037,181 @@ function openLightbox(src, cap) {
   document.getElementById('lbCap').textContent = cap;
   document.getElementById('lightbox').classList.add('open');
 }
+function switchEconTab(groupId, tabId) {
+  const wrap = document.getElementById(groupId);
+  if (!wrap) return;
+  wrap.querySelectorAll('.econ-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  wrap.querySelectorAll('.econ-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tabId));
+}
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
 
 function openView(type) {
   stopTTS();
+  document.getElementById('app').classList.remove('wide-view');
   currentView = { type };
   document.getElementById('sidebar').classList.remove('open');
   renderNav();
+  if (type === 'ww2atlas' || type === 'europemap' || type === 'ww2map' || type === 'cwmap') {
+    if (!state.visitedAtlas) { state.visitedAtlas = true; save(); checkGamificationMilestones(); }
+  }
   if (type === 'dashboard') renderDashboard();
+  else if (type === 'progress') renderProgress();
   else if (type === 'timeline') renderTimeline();
+  else if (type === 'tracker') renderNeaTracker();
   else if (type === 'tools') renderNeaTools();
   else if (type === 'checklist') renderNeaChecklist();
+  else if (type === 'historiography') renderHistoriography();
+  else if (type === 'glossary') renderGlossary();
+  else if (type === 'resources') renderResources();
+  else if (type === 'exams') renderExams();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+let neaCitType = 'book';
+const NEA_CIT_TYPES = [
+  {
+    id: 'book', label: '📚 Book', bibSection: 'Secondary Sources',
+    fields: [
+      { id:'fAuth',  ph:'Author (e.g. Clayborne Carson)', def:'Clayborne Carson' },
+      { id:'fTitle', ph:'Book Title (e.g. In Struggle: SNCC and the Black Awakening of the 1960s)', def:'In Struggle: SNCC and the Black Awakening of the 1960s' },
+      { id:'fPlace', ph:'Place (e.g. Cambridge, MA)', def:'Cambridge, MA' },
+      { id:'fPub',   ph:'Publisher (e.g. Harvard University Press)', def:'Harvard University Press' },
+      { id:'fYear',  ph:'Year (e.g. 1981)', def:'1981' },
+      { id:'fPage',  ph:'Page(s) (e.g. 42)', def:'42' }
+    ]
+  },
+  {
+    id: 'chapter', label: '📖 Edited Chapter', bibSection: 'Secondary Sources',
+    fields: [
+      { id:'fAuth',   ph:'Chapter Author (e.g. Adam Fairclough)', def:'Adam Fairclough' },
+      { id:'fCTitle', ph:'Chapter Title (e.g. Martin Luther King, Jr. and the Quest for Nonviolent Social Change)', def:'Martin Luther King, Jr. and the Quest for Nonviolent Social Change' },
+      { id:'fEd',     ph:'Editor(s) (e.g. Brian Ward)', def:'Brian Ward' },
+      { id:'fBTitle', ph:'Book Title (e.g. Media, Culture, and the Modern African American Freedom Struggle)', def:'Media, Culture, and the Modern African American Freedom Struggle' },
+      { id:'fPlace',  ph:'Place (e.g. Gainesville)', def:'Gainesville' },
+      { id:'fPub',    ph:'Publisher (e.g. University Press of Florida)', def:'University Press of Florida' },
+      { id:'fYear',   ph:'Year (e.g. 2001)', def:'2001' },
+      { id:'fPage',   ph:'Page(s) (e.g. 88)', def:'88' }
+    ]
+  },
+  {
+    id: 'journal', label: '📰 Journal Article', bibSection: 'Secondary Sources',
+    fields: [
+      { id:'fAuth',    ph:'Author (e.g. Jacquelyn Dowd Hall)', def:'Jacquelyn Dowd Hall' },
+      { id:'fATitle',  ph:'Article Title (e.g. The Long Civil Rights Movement and the Political Uses of the Past)', def:'The Long Civil Rights Movement and the Political Uses of the Past' },
+      { id:'fJournal', ph:'Journal Name (e.g. Journal of American History)', def:'Journal of American History' },
+      { id:'fVol',     ph:'Volume & Issue (e.g. 91.4)', def:'91.4' },
+      { id:'fYear',    ph:'Year (e.g. 2005)', def:'2005' },
+      { id:'fPage',    ph:'Page(s) Cited (e.g. 1235) & Range (e.g. 1233–1263)', def:'1235' },
+      { id:'fRange',   ph:'Full Article Page Range for Bibliography (e.g. 1233–1263)', def:'1233–1263' },
+      { id:'fUrl',     ph:'DOI or URL (optional, e.g. https://doi.org/10.2307/3660172)', def:'' }
+    ]
+  },
+  {
+    id: 'article', label: '🗞️ Newspaper / Magazine', bibSection: 'Primary or Secondary Sources',
+    fields: [
+      { id:'fAuth',  ph:'Author / Reporter (leave blank if unsigned)', def:'Claude Sitton' },
+      { id:'fTitle', ph:'Article Headline (e.g. Birmingham Police Use Dogs and Hoses on Marchers)', def:'Birmingham Police Use Dogs and Hoses on Marchers' },
+      { id:'fPaper', ph:'Newspaper / Magazine Name (e.g. New York Times)', def:'New York Times' },
+      { id:'fDate',  ph:'Full Publication Date (e.g. 4 May 1963)', def:'4 May 1963' },
+      { id:'fPage',  ph:'Page / Section (optional, e.g. 1)', def:'1' },
+      { id:'fUrl',   ph:'URL (optional if read online)', def:'' }
+    ]
+  },
+  {
+    id: 'website', label: '🌐 Website', bibSection: 'Secondary Sources (or Primary if archival site)',
+    fields: [
+      { id:'fAuth',   ph:'Author or Organisation (e.g. The King Institute, Stanford University)', def:'The King Institute, Stanford University' },
+      { id:'fTitle',  ph:'Page / Article Title (e.g. Montgomery Bus Boycott)', def:'Montgomery Bus Boycott' },
+      { id:'fSite',   ph:'Website Name (e.g. Martin Luther King, Jr. Encyclopedia)', def:'Martin Luther King, Jr. Encyclopedia' },
+      { id:'fDate',   ph:'Publication / Last Updated Year (e.g. 2017 or n.d.)', def:'2017' },
+      { id:'fUrl',    ph:'Full URL (e.g. https://kinginstitute.stanford.edu/montgomery-bus-boycott)', def:'https://kinginstitute.stanford.edu/montgomery-bus-boycott' },
+      { id:'fAccess', ph:'Date Accessed (e.g. 14 October 2026)', def:'14 October 2026' }
+    ]
+  },
+  {
+    id: 'video', label: '🎬 Video / Documentary', bibSection: 'Secondary Sources (or Primary if archival footage)',
+    fields: [
+      { id:'fAuth',   ph:'Director / Creator / Channel (e.g. Henry Hampton)', def:'Henry Hampton' },
+      { id:'fTitle',  ph:'Episode or Video Title (e.g. Awakenings, 1954–1956)', def:'Awakenings, 1954–1956' },
+      { id:'fSeries', ph:'Series / Platform / Broadcaster (e.g. Eyes on the Prize, PBS / YouTube)', def:'Eyes on the Prize, PBS' },
+      { id:'fDate',   ph:'Release Date / Year (e.g. 1987)', def:'1987' },
+      { id:'fTime',   ph:'Timestamp (optional, e.g. 14:22)', def:'14:22' },
+      { id:'fUrl',    ph:'URL (if online) & Date Accessed (optional)', def:'' }
+    ]
+  },
+  {
+    id: 'primary', label: '📜 Primary / Archival Source', bibSection: 'Primary Sources',
+    fields: [
+      { id:'fAuth',  ph:'Author / Speaker (e.g. Martin Luther King, Jr.)', def:'Martin Luther King, Jr.' },
+      { id:'fTitle', ph:'Document / Speech Title (e.g. Letter from Birmingham Jail)', def:'Letter from Birmingham Jail' },
+      { id:'fDate',  ph:'Original Date of Source (e.g. 16 April 1963)', def:'16 April 1963' },
+      { id:'fColl',  ph:'Archive / Collection or Published Sourcebook (e.g. The Autobiography of Martin Luther King, Jr., ed. Clayborne Carson)', def:'The Autobiography of Martin Luther King, Jr., ed. Clayborne Carson' },
+      { id:'fPub',   ph:'Archive Ref or Publication Details (e.g. New York: Warner Books, 1998)', def:'New York: Warner Books, 1998' },
+      { id:'fPage',  ph:'Page / Folio / URL (e.g. p. 192)', def:'p. 192' }
+    ]
+  }
+];
+
+function setNeaCitType(id) {
+  neaCitType = id;
+  renderNeaTools();
+}
+function splitNeaAuthor(a) {
+  const s = (a || '').trim();
+  if (!s) return { sur: '', first: '', isOrg: true };
+  if (s.indexOf(',') >= 0 || /\b(Institute|University|Archive|Museum|BBC|PBS|Department|Government|Committee|Library|Press)\b/i.test(s)) {
+    return { sur: s, first: '', isOrg: true };
+  }
+  const parts = s.split(/\s+/);
+  if (parts.length < 2) return { sur: s, first: '', isOrg: false };
+  return { sur: parts[parts.length - 1], first: parts.slice(0, -1).join(' '), isOrg: false };
+}
+function copyCitText(elId, btn) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const txt = el.innerText.trim();
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent; btn.textContent = '✅ Copied!';
+    setTimeout(() => { btn.textContent = old; }, 1400);
+  }).catch(() => alert('Copy failed — please highlight and copy manually.'));
+}
 function renderNeaTools() {
   document.getElementById('crumb').textContent = 'Footnote & Word-Count Tools';
+  const cur = NEA_CIT_TYPES.find(x => x.id === neaCitType) || NEA_CIT_TYPES[0];
   document.getElementById('app').innerHTML = `
     <div class="prose-card" style="margin-bottom:20px;">
       <h2 style="margin-top:0;">📝 Instant Chicago / MHRA Footnote &amp; Bibliography Formatter</h2>
-      <p style="color:var(--text-muted);font-size:13.5px;">Fill in the book details to generate exact copy-ready First Footnote, Shortened Subsequent Footnote, and Alphabetical Bibliography entries.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;">
-        <input class="search-box" id="fnAuth" placeholder="Author (e.g. Clayborne Carson)">
-        <input class="search-box" id="fnTitle" placeholder="Book Title (e.g. In Struggle)">
-        <input class="search-box" id="fnPlace" placeholder="Place (e.g. Cambridge, MA)">
-        <input class="search-box" id="fnPub" placeholder="Publisher (e.g. Harvard UP)">
-        <input class="search-box" id="fnYear" placeholder="Year (e.g. 1981)">
-        <input class="search-box" id="fnPage" placeholder="Page(s) (e.g. 42)">
+      <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:10px;">Select your source type below and fill in the details to generate copy-ready <strong>First Footnote</strong>, <strong>Shortened Subsequent Footnote</strong>, and <strong>Alphabetical Bibliography</strong> entries in accepted AQA History (MHRA / Chicago) style.</p>
+      <div class="ps-type-bar" style="margin:0 0 12px;">
+        ${NEA_CIT_TYPES.map(t => `<button class="ps-type-btn ${t.id===cur.id?'active':''}" onclick="setNeaCitType('${t.id}')">${t.label}</button>`).join('')}
       </div>
-      <button class="pill-btn primary" onclick="genFootnote()">Generate Citations</button>
-      <div id="fnOut" style="margin-top:16px;display:none;background:var(--surface-2);padding:14px;border-radius:10px;font-size:14px;"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0;">
+        ${cur.fields.map(f => `<input class="search-box" id="${f.id}" placeholder="${escHtml(f.ph)}">`).join('')}
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="pill-btn primary" onclick="genFootnote()">✨ Generate Citations</button>
+        <span style="font-size:12.5px;color:var(--text-muted);">Leave fields blank to preview a realistic example for <strong>${cur.label}</strong>.</span>
+      </div>
+      <div id="fnOut" style="margin-top:16px;display:none;background:var(--surface-2);padding:14px 16px;border-radius:10px;border:1px solid var(--border);font-size:14px;"></div>
+
+      <details class="sa-acc" style="margin-top:16px;">
+        <summary>📖 Quick-Reference Guide: Accepted MHRA / Chicago Formats (All 7 Source Types)</summary>
+        <div class="sa-acc-body" style="overflow-x:auto;">
+          <table style="font-size:13px;">
+            <thead><tr><th>Source Type</th><th>First Footnote Format</th><th>Bibliography Format (Alphabetical by Surname)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>📚 Book</strong></td><td>First Last, <em>Title</em> (Place: Publisher, Year), p. X.</td><td>Last, First, <em>Title</em> (Place: Publisher, Year).</td></tr>
+              <tr><td><strong>📖 Edited Chapter</strong></td><td>First Last, ‘Chapter Title’, in <em>Book Title</em>, ed. by Editor (Place: Publisher, Year), p. X.</td><td>Last, First, ‘Chapter Title’, in <em>Book Title</em>, ed. by Editor (Place: Publisher, Year), pp. X–Y.</td></tr>
+              <tr><td><strong>📰 Journal Article</strong></td><td>First Last, ‘Article Title’, <em>Journal Name</em>, Vol.Issue (Year), p. X.</td><td>Last, First, ‘Article Title’, <em>Journal Name</em>, Vol.Issue (Year), pp. X–Y.</td></tr>
+              <tr><td><strong>🗞️ Newspaper / Magazine</strong></td><td>First Last, ‘Headline’, <em>Newspaper</em>, Date, p. X.</td><td>Last, First, ‘Headline’, <em>Newspaper</em>, Date, p. X.</td></tr>
+              <tr><td><strong>🌐 Website</strong></td><td>Author/Org, ‘Page Title’, <em>Website Name</em> (Year) &lt;URL&gt; [accessed Date].</td><td>Author/Org, ‘Page Title’, <em>Website Name</em> (Year) &lt;URL&gt; [accessed Date].</td></tr>
+              <tr><td><strong>🎬 Video / Documentary</strong></td><td>‘Title’, dir. by Creator, <em>Series/Platform</em> (Year), at 14:22 &lt;URL&gt;.</td><td>Creator, ‘Title’, <em>Series/Platform</em> (Year) &lt;URL&gt;.</td></tr>
+              <tr><td><strong>📜 Primary / Archival</strong></td><td>Author, ‘Document Title’ (Original Date), in <em>Collection/Sourcebook</em> (Details), p. X.</td><td>Author, ‘Document Title’ (Original Date), in <em>Collection/Sourcebook</em> (Details). <em>(List under Primary Sources!)</em></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0;"><strong>Golden Rules:</strong> (1) Split your Bibliography into <strong>Primary Sources</strong> and <strong>Secondary Sources</strong>, each alphabetical by surname. (2) Use <em>Ibid.</em>, p. X only when citing the exact same source as the immediately preceding footnote. (3) Never paste a bare URL as a footnote!</p>
+        </div>
+      </details>
     </div>
     <div class="prose-card">
       <h2 style="margin-top:0;">⏱️ Independent Word-Count Pacing Calculator</h2>
@@ -868,22 +1226,80 @@ function renderNeaTools() {
   calcWc();
 }
 function genFootnote() {
-  const a = (document.getElementById('fnAuth').value || 'Clayborne Carson').trim();
-  const t = (document.getElementById('fnTitle').value || 'In Struggle: SNCC and the Black Awakening of the 1960s').trim();
-  const pl = (document.getElementById('fnPlace').value || 'Cambridge, MA').trim();
-  const pu = (document.getElementById('fnPub').value || 'Harvard University Press').trim();
-  const y = (document.getElementById('fnYear').value || '1981').trim();
-  const pg = (document.getElementById('fnPage').value || '42').trim();
-  const parts = a.split(' ');
-  const sur = parts.length > 1 ? parts[parts.length - 1] : a;
-  const first = parts.length > 1 ? parts.slice(0, -1).join(' ') : '';
-  const shortT = t.split(':')[0];
+  const cur = NEA_CIT_TYPES.find(x => x.id === neaCitType) || NEA_CIT_TYPES[0];
+  const v = {};
+  cur.fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    v[f.id] = (el && el.value.trim()) ? el.value.trim() : f.def;
+  });
+  let fn1 = '', fn2 = '', bib = '';
+  const au = splitNeaAuthor(v.fAuth || '');
+  const bibAuth = au.isOrg ? au.sur : (au.sur + (au.first ? ', ' + au.first : ''));
+
+  if (cur.id === 'book') {
+    const shortT = v.fTitle.split(':')[0];
+    fn1 = `${escHtml(v.fAuth)}, <em>${escHtml(v.fTitle)}</em> (${escHtml(v.fPlace)}: ${escHtml(v.fPub)}, ${escHtml(v.fYear)}), p. ${escHtml(v.fPage)}.`;
+    fn2 = `${escHtml(au.sur)}, <em>${escHtml(shortT)}</em>, p. ${escHtml(v.fPage)}.`;
+    bib = `${escHtml(bibAuth)}, <em>${escHtml(v.fTitle)}</em> (${escHtml(v.fPlace)}: ${escHtml(v.fPub)}, ${escHtml(v.fYear)}).`;
+  } else if (cur.id === 'chapter') {
+    const shortC = v.fCTitle.split(':')[0];
+    fn1 = `${escHtml(v.fAuth)}, ‘${escHtml(v.fCTitle)}’, in <em>${escHtml(v.fBTitle)}</em>, ed. by ${escHtml(v.fEd)} (${escHtml(v.fPlace)}: ${escHtml(v.fPub)}, ${escHtml(v.fYear)}), p. ${escHtml(v.fPage)}.`;
+    fn2 = `${escHtml(au.sur)}, ‘${escHtml(shortC)}’, p. ${escHtml(v.fPage)}.`;
+    bib = `${escHtml(bibAuth)}, ‘${escHtml(v.fCTitle)}’, in <em>${escHtml(v.fBTitle)}</em>, ed. by ${escHtml(v.fEd)} (${escHtml(v.fPlace)}: ${escHtml(v.fPub)}, ${escHtml(v.fYear)}).`;
+  } else if (cur.id === 'journal') {
+    const shortA = v.fATitle.split(':')[0];
+    const urlPart = v.fUrl ? ` &lt;${escHtml(v.fUrl)}&gt;` : '';
+    fn1 = `${escHtml(v.fAuth)}, ‘${escHtml(v.fATitle)}’, <em>${escHtml(v.fJournal)}</em>, ${escHtml(v.fVol)} (${escHtml(v.fYear)}), p. ${escHtml(v.fPage)}${urlPart}.`;
+    fn2 = `${escHtml(au.sur)}, ‘${escHtml(shortA)}’, p. ${escHtml(v.fPage)}.`;
+    bib = `${escHtml(bibAuth)}, ‘${escHtml(v.fATitle)}’, <em>${escHtml(v.fJournal)}</em>, ${escHtml(v.fVol)} (${escHtml(v.fYear)}), pp. ${escHtml(v.fRange || v.fPage)}${urlPart}.`;
+  } else if (cur.id === 'article') {
+    const hasA = !!(v.fAuth && v.fAuth.trim());
+    const pPart = v.fPage ? `, p. ${escHtml(v.fPage)}` : '';
+    const uPart = v.fUrl ? ` &lt;${escHtml(v.fUrl)}&gt;` : '';
+    fn1 = `${hasA ? escHtml(v.fAuth) + ', ' : ''}‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fPaper)}</em>, ${escHtml(v.fDate)}${pPart}${uPart}.`;
+    fn2 = `${hasA ? escHtml(au.sur) + ', ' : ''}‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fPaper)}</em>${pPart}.`;
+    bib = `${hasA ? escHtml(bibAuth) + ', ' : ''}‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fPaper)}</em>, ${escHtml(v.fDate)}${pPart}${uPart}.`;
+  } else if (cur.id === 'website') {
+    fn1 = `${escHtml(v.fAuth)}, ‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fSite)}</em> (${escHtml(v.fDate)}) &lt;${escHtml(v.fUrl)}&gt; [accessed ${escHtml(v.fAccess)}].`;
+    fn2 = `${escHtml(au.sur)}, ‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fSite)}</em>.`;
+    bib = `${escHtml(bibAuth)}, ‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fSite)}</em> (${escHtml(v.fDate)}) &lt;${escHtml(v.fUrl)}&gt; [accessed ${escHtml(v.fAccess)}].`;
+  } else if (cur.id === 'video') {
+    const tPart = v.fTime ? `, at ${escHtml(v.fTime)}` : '';
+    const uPart = v.fUrl ? ` &lt;${escHtml(v.fUrl)}&gt;` : '';
+    fn1 = `‘${escHtml(v.fTitle)}’, dir. by ${escHtml(v.fAuth)}, <em>${escHtml(v.fSeries)}</em> (${escHtml(v.fDate)})${tPart}${uPart}.`;
+    fn2 = `‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fSeries)}</em>${tPart}.`;
+    bib = `${escHtml(bibAuth)}, ‘${escHtml(v.fTitle)}’, <em>${escHtml(v.fSeries)}</em> (${escHtml(v.fDate)})${uPart}.`;
+  } else {
+    const pPart = v.fPage ? `, ${escHtml(v.fPage)}` : '';
+    fn1 = `${escHtml(v.fAuth)}, ‘${escHtml(v.fTitle)}’ (${escHtml(v.fDate)}), in <em>${escHtml(v.fColl)}</em> (${escHtml(v.fPub)})${pPart}.`;
+    fn2 = `${escHtml(au.sur)}, ‘${escHtml(v.fTitle)}’ (${escHtml(v.fDate)})${pPart}.`;
+    bib = `${escHtml(bibAuth)}, ‘${escHtml(v.fTitle)}’ (${escHtml(v.fDate)}), in <em>${escHtml(v.fColl)}</em> (${escHtml(v.fPub)}).`;
+  }
+
   const out = document.getElementById('fnOut');
   out.style.display = 'block';
   out.innerHTML = `
-    <p><strong>First Footnote:</strong><br>${a}, <em>${t}</em> (${pl}: ${pu}, ${y}), p. ${pg}.</p>
-    <p><strong>Subsequent Footnote:</strong><br>${sur}, <em>${shortT}</em>, p. ${pg}.</p>
-    <p style="margin-bottom:0;"><strong>Bibliography Entry (Alphabetical by Surname):</strong><br>${sur}${first?', '+first:''}, <em>${t}</em> (${pl}: ${pu}, ${y}).</p>`;
+    <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+        <strong>1. First Footnote</strong>
+        <button class="pill-btn" style="font-size:11.5px;padding:3px 9px;" onclick="copyCitText('citFn1',this)">📋 Copy</button>
+      </div>
+      <div id="citFn1">${fn1}</div>
+    </div>
+    <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+        <strong>2. Shortened Subsequent Footnote</strong>
+        <button class="pill-btn" style="font-size:11.5px;padding:3px 9px;" onclick="copyCitText('citFn2',this)">📋 Copy</button>
+      </div>
+      <div id="citFn2">${fn2}</div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+        <strong>3. Bibliography Entry <span class="badge" style="margin-left:6px;font-size:11px;">File under: ${escHtml(cur.bibSection)}</span></strong>
+        <button class="pill-btn" style="font-size:11.5px;padding:3px 9px;" onclick="copyCitText('citBib',this)">📋 Copy</button>
+      </div>
+      <div id="citBib">${bib}</div>
+    </div>`;
 }
 function calcWc() {
   let w = parseInt(document.getElementById('wcTarget').value || 4200, 10);
@@ -927,6 +1343,152 @@ function toggleNeaCheck(i, val) {
   state.neaChecks = state.neaChecks || {};
   state.neaChecks[i] = val; save(); renderNeaChecklist();
 }
+function setNeaRag(id, val) {
+  state.rag[id] = val; save(); renderNav(); renderNeaTracker();
+}
+function saveNeaComment(id, val) {
+  state.neaComments = state.neaComments || {};
+  state.neaComments[id] = val; save();
+}
+function saveNeaMeta(key, val) {
+  state[key] = val; save();
+}
+function buildNeaTrackerText() {
+  const subs = APP_DATA.subtopics || [];
+  const items = APP_DATA.checklistItems || [];
+  state.neaChecks = state.neaChecks || {};
+  state.neaComments = state.neaComments || {};
+  const timeLog = state.timeLog || {};
+  const greenCnt = subs.filter(s => state.rag[s.id] === 'green').length;
+  const redCnt = subs.filter(s => state.rag[s.id] === 'red').length;
+  const chkDone = items.filter((_, i) => state.neaChecks[i]).length;
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const lines = [
+    'AQA COMPONENT 3 (NEA) — STUDENT PROGRESS TRACKER & SUPPORT LOG',
+    '==============================================================',
+    'Student Name: ' + (state.studentName || '[Not entered]'),
+    'NEA Working Question / Topic: ' + (state.neaTopic || '[Not entered]'),
+    'Date Exported: ' + today,
+    `Modules Confident (Green): ${greenCnt} / ${subs.length} | Flagged Red (Need Support): ${redCnt} | Pre-Submission Checks: ${chkDone} / ${items.length}`,
+    '',
+    '--- OVERALL SUPPORT NEEDED / NEXT TUTORIAL GOALS ---',
+    (state.neaGeneralNote || '(None entered)').trim(),
+    '',
+    '--- MODULE-BY-MODULE STATUS & DIFFICULTY COMMENTS ---',
+    ''
+  ];
+  subs.forEach(s => {
+    const rag = (state.rag[s.id] || 'Not rated').toUpperCase();
+    const mins = typeof formatDur === 'function' ? formatDur(timeLog[s.id] || 0) : '0m';
+    const note = (state.neaComments[s.id] || '').trim();
+    lines.push(`${s.code}. ${s.shortTitle}  |  Status: ${rag}  |  Time: ${mins}`);
+    if (note) lines.push(`   Difficulty / Question: ${note}`);
+  });
+  lines.push('');
+  lines.push('--- UNCHECKED PRE-SUBMISSION ITEMS ---');
+  const todo = items.filter((_, i) => !state.neaChecks[i]);
+  if (!todo.length) lines.push('All pre-submission checks completed!');
+  else todo.forEach(it => lines.push(`[ ] (${it.cat}) ${it.text}`));
+  return { text: lines.join('\n'), today, greenCnt, redCnt, chkDone };
+}
+function downloadNeaTrackerTxt() {
+  const res = buildNeaTrackerText();
+  const slug = (state.studentName || 'Student').replace(/[^a-z0-9]+/gi, '_');
+  const fname = `${slug}_NEA_Progress_Tracker_${new Date().toISOString().slice(0,10)}.txt`;
+  const blob = new Blob([res.text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportNeaTrackerPdf() {
+  const res = buildNeaTrackerText();
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  state.neaComments = state.neaComments || {};
+  const rows = subs.map(s => {
+    const rag = state.rag[s.id] || 'none';
+    const badgeCol = rag==='green'?'#047857':(rag==='amber'?'#b45309':(rag==='red'?'#dc2626':'#64748b'));
+    const mins = typeof formatDur === 'function' ? formatDur(timeLog[s.id] || 0) : '0m';
+    const note = (state.neaComments[s.id] || '').trim();
+    return `<tr><td><strong>${s.code}</strong> · ${escHtml(s.shortTitle)}</td><td style="font-weight:800;color:${badgeCol};text-transform:uppercase;">${rag==='none'?'—':rag}</td><td>${mins}</td><td style="white-space:pre-wrap;">${escHtml(note || '—')}</td></tr>`;
+  }).join('');
+  const w = window.open('', '_blank', 'width=860,height=760');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>NEA Progress Tracker</title></head><body style="font-family:system-ui,sans-serif;max-width:780px;margin:24px auto;color:#111;line-height:1.5;"><h1 style="font-size:20px;margin:0 0 6px;">AQA Component 3 (NEA) — Progress Tracker &amp; Support Log</h1><p style="font-size:13px;color:#475569;margin:0 0 12px;"><strong>Student:</strong> ${escHtml(state.studentName || '—')} &nbsp;|&nbsp; <strong>Date:</strong> ${escHtml(res.today)} &nbsp;|&nbsp; <strong>Green:</strong> ${res.greenCnt}/${subs.length} &nbsp;|&nbsp; <strong>Red (Need Support):</strong> ${res.redCnt} &nbsp;|&nbsp; <strong>Pre-Submission:</strong> ${res.chkDone}/${(APP_DATA.checklistItems||[]).length}</p><div style="background:#f8fafc;border-left:4px solid #0f766e;padding:10px 14px;margin-bottom:14px;font-size:13.5px;"><strong>NEA Working Question / Topic:</strong> ${escHtml(state.neaTopic || '—')}<br><strong>Overall Support Needed / Tutorial Goals:</strong> ${escHtml(state.neaGeneralNote || 'None noted')}</div><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:#f1f5f9;"><th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Module</th><th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Status</th><th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Time</th><th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">Areas of Difficulty / Questions</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+function renderNeaTracker() {
+  document.getElementById('crumb').textContent = 'NEA Progress Tracker & Support Log';
+  const subs = APP_DATA.subtopics || [];
+  const items = APP_DATA.checklistItems || [];
+  state.neaChecks = state.neaChecks || {};
+  state.neaComments = state.neaComments || {};
+  const timeLog = state.timeLog || {};
+  const greenCnt = subs.filter(s => state.rag[s.id] === 'green').length;
+  const redCnt = subs.filter(s => state.rag[s.id] === 'red').length;
+  const chkDone = items.filter((_, i) => state.neaChecks[i]).length;
+
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:1.48em;">📋 NEA Progress Tracker &amp; Support Log</h1>
+          <div style="font-size:13.5px;color:var(--text-muted);">Rate your confidence on each NEA stage, jot down any areas where you need support, and download as <strong>.txt</strong> or <strong>.pdf</strong> to share with Mr Brearley or upload to Google Classroom.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn primary" onclick="downloadNeaTrackerTxt()">⬇️ Download .txt</button>
+          <button class="pill-btn primary" style="background:#059669;border-color:#059669;" onclick="exportNeaTrackerPdf()">🖨️ Print / Save .pdf</button>
+        </div>
+      </div>
+
+      <div class="ps-meta-grid">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Your Name</label>
+          <input type="text" class="ps-input" placeholder="e.g. Alex Smith" value="${escHtml(state.studentName || '')}" oninput="saveNeaMeta('studentName', this.value)">
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Working NEA Question / Topic</label>
+          <input type="text" class="ps-input" placeholder="e.g. African American Civil Rights, 1865–1968..." value="${escHtml(state.neaTopic || '')}" oninput="saveNeaMeta('neaTopic', this.value)">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Overall Support Needed / Questions for Next Tutorial (Optional)</label>
+        <textarea class="ps-textarea" style="min-height:74px;" placeholder="e.g. Struggling to find a third primary source from the 1890s; unsure how to balance AO3 historians..." oninput="saveNeaMeta('neaGeneralNote', this.value)">${escHtml(state.neaGeneralNote || '')}</textarea>
+      </div>
+
+      <div class="gm-kpis">
+        <span class="gm-kpi-chip">🟢 Confident: ${greenCnt} / ${subs.length}</span>
+        <span class="gm-kpi-chip" style="${redCnt?'border-color:#ef4444;color:#dc2626;':''}">🔴 Flagged Need Help: ${redCnt}</span>
+        <span class="gm-kpi-chip">✅ Pre-Submission Checks: ${chkDone} / ${items.length}</span>
+      </div>
+    </div>
+
+    <div class="prose-card">
+      <h2 style="margin:0 0 12px;">Module Confidence &amp; Difficulty Notes</h2>
+      ${subs.map(s => {
+        const rag = state.rag[s.id] || '';
+        const mins = typeof formatDur === 'function' ? formatDur(timeLog[s.id] || 0) : '0m';
+        const note = state.neaComments[s.id] || '';
+        return `
+          <div class="ps-para-card" style="border-left-color:${rag==='green'?'#10b981':(rag==='amber'?'#f59e0b':(rag==='red'?'#ef4444':'var(--accent)'))};">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div>
+                <button class="sub-btn" style="padding:0;font-weight:800;font-size:15px;display:inline;" onclick="openSubtopic('${s.id}')">${s.code}. ${s.shortTitle}</button>
+                <span class="badge" style="margin-left:6px;">⏱️ ${mins}</span>
+              </div>
+              <div class="rag-group">
+                <button class="rag-btn ${rag==='red'?'active-red':''}" onclick="setNeaRag('${s.id}','red')">Red (Need Help)</button>
+                <button class="rag-btn ${rag==='amber'?'active-amber':''}" onclick="setNeaRag('${s.id}','amber')">Amber</button>
+                <button class="rag-btn ${rag==='green'?'active-green':''}" onclick="setNeaRag('${s.id}','green')">Green</button>
+              </div>
+            </div>
+            <textarea class="ps-textarea" style="min-height:60px;font-size:13.5px;" placeholder="Optional comment: note any area of difficulty or question about ${s.code}..." oninput="saveNeaComment('${s.id}', this.value)">${escHtml(note)}</textarea>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
 function renderTimeline() {
   document.getElementById('crumb').textContent = 'NEA Timeline (Jun 26–Mar 27)';
   document.getElementById('app').innerHTML = `
@@ -953,10 +1515,1197 @@ function renderHistoriography() {
     </div>`;
 }
 
-function renderExams(filterYr = 'ALL') {
-  document.getElementById('crumb').textContent = 'Exam Skills & Verified Past Questions';
-  const qs = APP_DATA.pastQuestions.filter(q => filterYr === 'ALL' || q.yr === filterYr);
+let pqState = { mode: 'toolkit', filterYr: 'ALL', paperTab: 'P1', idx: 0, flipped: false, order: null };
+function setExamPaperTab(tab) { pqState.paperTab = tab; renderExams(tab === 'P1' ? (pqState.filterYr || 'ALL') : 'ALL'); }
+
+function getPqDeck() {
+  const all = APP_DATA.pastQuestionCards || [];
+  let list = all.filter(c => pqState.filterYr === 'ALL' || c.yr === pqState.filterYr);
+  if (pqState.order && pqState.order.length === list.length) {
+    const byId = {}; list.forEach(c => byId[c.id] = c);
+    const mapped = pqState.order.map(id => byId[id]).filter(Boolean);
+    if (mapped.length === list.length) return mapped;
+  }
+  return list;
+}
+function setExamMode(m) { pqState.mode = m; pqState.flipped = false; renderExams(pqState.filterYr); }
+function setPqFilter(yr) { pqState.filterYr = yr; pqState.idx = 0; pqState.flipped = false; pqState.order = null; renderExams(yr); }
+function flipPqCard() { pqState.flipped = !pqState.flipped; renderExams(pqState.filterYr); }
+function stepPqCard(d) {
+  const deck = getPqDeck(); if (!deck.length) return;
+  pqState.idx = (pqState.idx + d + deck.length) % deck.length;
+  pqState.flipped = false; renderExams(pqState.filterYr);
+}
+function jumpPqCard(i) { pqState.idx = i; pqState.flipped = false; renderExams(pqState.filterYr); }
+function shufflePqDeck() {
+  const deck = getPqDeck().map(c => c.id);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  pqState.order = deck; pqState.idx = 0; pqState.flipped = false; renderExams(pqState.filterYr);
+}
+function togglePqMastered(id) {
+  state.pqMastered = state.pqMastered || {};
+  state.pqMastered[id] = !state.pqMastered[id];
+  save(); renderExams(pqState.filterYr);
+}
+
+/* Glossary & Subject Vocabulary Flashcards */
+let glState = { mode: 'browse', theme: 'ALL', search: '', idx: 0, flipped: false, order: null };
+function getGlThemes() {
+  const seen = new Map();
+  (APP_DATA.glossaryItems || []).forEach(it => { if (!seen.has(it.themeId)) seen.set(it.themeId, it.themeName); });
+  return Array.from(seen.entries()).map(([id, name]) => ({ id, name }));
+}
+function getGlDeck() {
+  const all = APP_DATA.glossaryItems || [];
+  let list = all.filter(it => glState.theme === 'ALL' || it.themeId === glState.theme);
+  if (glState.order && glState.order.length === list.length) {
+    const byId = {}; list.forEach(c => byId[c.id] = c);
+    const mapped = glState.order.map(id => byId[id]).filter(Boolean);
+    if (mapped.length === list.length) return mapped;
+  }
+  return list;
+}
+function setGlMode(m) { glState.mode = m; glState.flipped = false; renderGlossary(); }
+function setGlTheme(t) { glState.theme = t; glState.idx = 0; glState.flipped = false; glState.order = null; renderGlossary(); }
+function setGlSearch(v) { glState.search = v; renderGlossaryBrowseList(); }
+function flipGlCard() { glState.flipped = !glState.flipped; renderGlossary(); }
+function stepGlCard(d) {
+  const deck = getGlDeck(); if (!deck.length) return;
+  glState.idx = (glState.idx + d + deck.length) % deck.length;
+  glState.flipped = false; renderGlossary();
+}
+function jumpGlCard(i) { glState.idx = i; glState.flipped = false; renderGlossary(); }
+function shuffleGlDeck() {
+  const deck = getGlDeck().map(c => c.id);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  glState.order = deck; glState.idx = 0; glState.flipped = false; renderGlossary();
+}
+function toggleGlMastered(id) {
+  state.vocabMastered = state.vocabMastered || {};
+  state.vocabMastered[id] = !state.vocabMastered[id];
+  save(); renderGlossary();
+}
+function renderGlossaryBrowseList() {
+  const host = document.getElementById('glBrowseList');
+  if (!host) return;
+  const all = APP_DATA.glossaryItems || [];
+  const q = (glState.search || '').trim().toLowerCase();
+  const filtered = all.filter(it => {
+    if (glState.theme !== 'ALL' && it.themeId !== glState.theme) return false;
+    if (q && !(it.term + ' ' + it.definition + ' ' + (it.examUsage || '') + ' ' + it.themeName).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!filtered.length) {
+    host.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:24px 0;">No glossary terms match your filter.</p>`;
+    return;
+  }
+  const byTheme = new Map();
+  filtered.forEach(it => {
+    if (!byTheme.has(it.themeName)) byTheme.set(it.themeName, []);
+    byTheme.get(it.themeName).push(it);
+  });
+  let out = '';
+  byTheme.forEach((items, tName) => {
+    out += `<div class="gl-theme-head"><span>${tName}</span><span class="badge">${items.length} terms</span></div>`;
+    out += `<div class="gl-grid">${items.map(it => `
+      <div class="gl-card">
+        <div class="gl-term"><span>${it.term}</span>${state.vocabMastered && state.vocabMastered[it.id] ? '<span class="badge" style="background:#d1fae5;color:#047857;">✓</span>' : ''}</div>
+        <div class="gl-def">${it.definition}</div>
+        ${it.examUsage ? `<div class="gl-usage"><strong>🎯 Exam Usage:</strong> ${it.examUsage}</div>` : ''}
+      </div>`).join('')}</div>`;
+  });
+  host.innerHTML = out;
+}
+function renderGlossary() {
+  document.getElementById('crumb').textContent = 'Glossary & Vocabulary Flashcards';
+  const all = APP_DATA.glossaryItems || [];
+  const themes = getGlThemes();
+  state.vocabMastered = state.vocabMastered || {};
+  const totalMast = all.filter(c => state.vocabMastered[c.id]).length;
+  const modeBar = `
+    <div class="exam-mode-bar">
+      <button class="exam-mode-btn ${glState.mode==='browse'?'active':''}" onclick="setGlMode('browse')">📚 Browse Glossary by Theme (${all.length} Terms)</button>
+      <button class="exam-mode-btn ${glState.mode==='flashcards'?'active':''}" onclick="setGlMode('flashcards')">🃏 Vocabulary Flashcards (${totalMast}/${all.length} Mastered)</button>
+    </div>`;
+  const themePills = `
+    <div class="gl-pills">
+      <button class="pill-btn ${glState.theme==='ALL'?'primary':''}" onclick="setGlTheme('ALL')">All Themes (${all.length})</button>
+      ${themes.map(t => `<button class="pill-btn ${glState.theme===t.id?'primary':''}" onclick="setGlTheme('${t.id}')">${t.name}</button>`).join('')}
+    </div>`;
+
+  if (glState.mode === 'flashcards') {
+    const deck = getGlDeck();
+    if (glState.idx >= deck.length) glState.idx = 0;
+    const card = deck[glState.idx];
+    const mastCnt = deck.filter(c => state.vocabMastered[c.id]).length;
+    const isMast = card && !!state.vocabMastered[card.id];
+    const cardBody = !card ? '<p>No cards for this theme.</p>' : (!glState.flipped ? `
+      <div class="pq-card-stage" onclick="flipGlCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="badge">${card.themeName}</span>
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);">FRONT · Card ${glState.idx+1} of ${deck.length}</span>
+        </div>
+        <h2 style="margin:18px 0 14px;font-size:1.65em;text-align:center;line-height:1.3;">${card.term}</h2>
+        <div class="pq-prompt-box" style="text-align:center;">
+          <strong>🧠 Test Yourself:</strong> Define this term precisely in your own words, then think of one way you could deploy it accurately in an A* essay.
+        </div>
+        <div style="margin-top:16px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);">👆 Tap anywhere on this card to reveal definition &amp; exam usage</div>
+      </div>` : `
+      <div class="pq-card-stage back" onclick="flipGlCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <span class="badge">${card.themeName}</span>
+          <span style="font-size:12px;font-weight:800;color:#059669;">BACK · Definition &amp; A* Exam Usage</span>
+        </div>
+        <h3 style="margin:4px 0 10px;font-size:1.3em;">${card.term}</h3>
+        <div class="pq-sec-title">📖 Precise Definition</div>
+        <p style="margin:0 0 12px;font-size:1.02em;line-height:1.6;">${card.definition}</p>
+        ${card.examUsage ? `<div class="pq-judge"><strong>🎯 A* Exam Usage:</strong> ${card.examUsage}</div>` : ''}
+        <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text-muted);">👆 Tap card to flip back to term</div>
+      </div>`);
+
+    document.getElementById('app').innerHTML = modeBar + `
+      <div class="prose-card" id="ttsTarget">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h1 style="margin:0 0 4px;font-size:1.45em;">🃏 Subject Vocabulary Flashcards</h1>
+            <div style="font-size:.9em;color:var(--text-muted);">Mastered in this deck: <strong>${mastCnt} / ${deck.length}</strong></div>
+          </div>
+          <button class="pill-btn" onclick="shuffleGlDeck()">🔀 Shuffle Deck</button>
+        </div>
+        ${themePills}
+        ${cardBody}
+        <div class="pq-nav-row">
+          <button class="pill-btn" onclick="stepGlCard(-1)">← Previous</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn primary" onclick="flipGlCard()">🔄 Flip Card</button>
+            ${card ? `<button class="pill-btn" style="${isMast?'background:#d1fae5;color:#047857;border-color:#059669;':''}" onclick="toggleGlMastered('${card.id}')">${isMast?'✓ Mastered':'○ Mark Mastered'}</button>` : ''}
+          </div>
+          <button class="pill-btn" onclick="stepGlCard(1)">Next →</button>
+        </div>
+        <div class="pq-idx-grid">
+          ${deck.map((c, i) => `<button class="pq-idx-btn ${i===glState.idx?'cur':(state.vocabMastered[c.id]?'done':'')}" onclick="jumpGlCard(${i})" title="${c.term.replace(/"/g,'&quot;')}">${i+1}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('app').innerHTML = modeBar + `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:1.5em;">📖 Subject-Specific Glossary</h1>
+          <div style="font-size:.9em;color:var(--text-muted);">Essential A-Level terminology grouped by theme, with exam-ready usage examples.</div>
+        </div>
+        <input type="search" class="search-box" style="width:240px;padding:7px 12px;" placeholder="Filter vocabulary..." value="${(glState.search||'').replace(/"/g,'&quot;')}" oninput="setGlSearch(this.value)">
+      </div>
+      ${themePills}
+      <div id="glBrowseList"></div>
+    </div>`;
+  renderGlossaryBrowseList();
+}
+
+/* Additional Resources, Checklist, Notes + Dictation & Export Log */
+let resState = { cat: 'ALL', yr: 'ALL', status: 'ALL', search: '', openNotes: {} };
+let resRec = null, resRecId = null;
+
+const RES_CATS = [
+  { id: 'ALL', icon: '📚', label: 'All' },
+  { id: 'academic', icon: '📖', label: 'Academic Books' },
+  { id: 'popular', icon: '📗', label: 'Popular History' },
+  { id: 'documentary', icon: '🎬', label: 'Documentaries' },
+  { id: 'film_tv', icon: '🎞️', label: 'Films & TV' },
+  { id: 'podcast', icon: '🎙️', label: 'Podcasts' },
+  { id: 'fiction', icon: '📜', label: 'Fiction & Memoirs' },
+  { id: 'archive', icon: '🏛️', label: 'Archives & Museums' }
+];
+
+function stopResDictate() {
+  if (resRec) { try { resRec.stop(); } catch(e) {} resRec = null; }
+  if (resRecId) {
+    const b = document.getElementById('mic-' + resRecId);
+    if (b) { b.classList.remove('listening'); b.textContent = '🎙️ Dictate'; }
+    resRecId = null;
+  }
+}
+function toggleResDictate(id) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Voice dictation requires Chrome, Edge, or Safari. You can still type your notes directly in the box below.'); return; }
+  if (resRecId === id) { stopResDictate(); return; }
+  stopResDictate();
+  const rec = new SR();
+  rec.lang = 'en-GB';
+  rec.continuous = true;
+  rec.interimResults = false;
+  resRec = rec; resRecId = id;
+  const btn = document.getElementById('mic-' + id);
+  if (btn) { btn.classList.add('listening'); btn.textContent = '⏹ Stop Dictating'; }
+  rec.onresult = ev => {
+    let spoken = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) spoken += ev.results[i][0].transcript + ' ';
+    }
+    if (spoken.trim()) {
+      const ta = document.getElementById('note-' + id);
+      const cur = (state.resNotes && state.resNotes[id]) || '';
+      const updated = (cur ? cur.trimEnd() + ' ' : '') + spoken.trim();
+      state.resNotes = state.resNotes || {};
+      state.resNotes[id] = updated;
+      save();
+      if (ta) ta.value = updated;
+    }
+  };
+  rec.onerror = () => stopResDictate();
+  rec.onend = () => stopResDictate();
+  try { rec.start(); } catch(e) { stopResDictate(); }
+}
+function setResCat(c) { stopResDictate(); resState.cat = c; renderResources(); }
+function setResYr(y) { resState.yr = y; renderResources(); }
+function setResStatus(s) { resState.status = s; renderResources(); }
+function setResSearch(v) { resState.search = v; renderResourcesList(); }
+function toggleResChecked(id) {
+  state.resChecked = state.resChecked || {};
+  state.resChecked[id] = !state.resChecked[id];
+  save(); checkGamificationMilestones(); renderResources();
+}
+function toggleResNotesBox(id) {
+  if (resRecId === id) stopResDictate();
+  resState.openNotes[id] = !resState.openNotes[id];
+  renderResourcesList();
+}
+function saveResNote(id, val) {
+  state.resNotes = state.resNotes || {};
+  state.resNotes[id] = val;
+  save();
+}
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function renderResourcesList() {
+  const host = document.getElementById('resListMount');
+  if (!host) return;
+  const all = APP_DATA.additionalResources || [];
+  state.resChecked = state.resChecked || {};
+  state.resNotes = state.resNotes || {};
+  const q = (resState.search || '').trim().toLowerCase();
+  const list = all.filter(r => {
+    if (resState.cat !== 'ALL' && r.category !== resState.cat) return false;
+    if (resState.yr !== 'ALL' && r.yr !== 'Both' && r.yr !== resState.yr) return false;
+    if (resState.status === 'DONE' && !state.resChecked[r.id]) return false;
+    if (resState.status === 'TODO' && state.resChecked[r.id]) return false;
+    if (resState.status === 'LIB' && !r.inLibrary) return false;
+    if (q && !(r.title + ' ' + r.creator + ' ' + r.description + ' ' + r.relevance + ' ' + (r.subtopics||[]).join(' ')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!list.length) {
+    host.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:26px 0;">No resources match this filter. Try switching category tabs or clearing the search box.</p>`;
+    return;
+  }
+  host.innerHTML = `<div class="res-list">${list.map(r => {
+    const done = !!state.resChecked[r.id];
+    const note = state.resNotes[r.id] || '';
+    const hasNote = note.trim().length > 0;
+    const isOpen = !!resState.openNotes[r.id];
+    return `
+      <div class="res-card ${done?'done':''}">
+        <div class="res-head">
+          <div style="flex:1;min-width:220px;">
+            <div class="res-meta-row">
+              <span class="badge">${escHtml(r.categoryLabel || r.category)}</span>
+              <span class="badge">${escHtml(r.yr)}</span>
+              ${r.inLibrary ? `<span class="res-lib-badge">🏫 In FAC History Library</span>` : ''}
+              ${r.isFree ? `<span class="res-free-badge">🆓 Free Access</span>` : ''}
+            </div>
+            <h3 style="margin:2px 0 3px;font-size:1.12em;">${escHtml(r.title)}</h3>
+            <div style="font-size:13px;color:var(--text-muted);font-weight:600;">${escHtml(r.creator)}</div>
+          </div>
+          <label class="res-check-lbl">
+            <input type="checkbox" ${done?'checked':''} onchange="toggleResChecked('${r.id}')" style="accent-color:#059669;width:15px;height:15px;">
+            <span>${done?'✓ Used / Completed':'Mark as Used'}</span>
+          </label>
+        </div>
+        <p style="margin:8px 0;font-size:14.5px;line-height:1.58;">${escHtml(r.description)}</p>
+        ${r.accuracyNote ? `<div class="res-acc-note"><strong>⚖️ Accuracy &amp; Viewing Note:</strong> ${escHtml(r.accuracyNote)}</div>` : ''}
+        <div style="font-size:13.5px;margin:7px 0;"><strong>📍 Where to find:</strong> ${escHtml(r.whereToFind)}</div>
+        <div style="font-size:13.5px;margin:7px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <strong>🎯 Course relevance:</strong> <span>${escHtml(r.relevance)}</span>
+          ${(r.subtopics||[]).map(st => `<button class="res-sub-pill" title="Open subtopic ${st}" onclick="openSubtopic('${st}')">${st}</button>`).join('')}
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="pill-btn" onclick="toggleResNotesBox('${r.id}')">${isOpen?'▾ Hide Notes':'▸ My Notes'}${hasNote?' · ✓ Saved':''}</button>
+        </div>
+        ${isOpen ? `
+          <div class="res-notes-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:7px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--text-muted);">Type or dictate key arguments, quotes, or essay links (auto-saved):</span>
+              <button class="pill-btn res-mic-btn ${resRecId===r.id?'listening':''}" id="mic-${r.id}" onclick="toggleResDictate('${r.id}')">${resRecId===r.id?'⏹ Stop Dictating':'🎙️ Dictate'}</button>
+            </div>
+            <textarea class="res-textarea" id="note-${r.id}" placeholder="e.g. Useful historian quote, key argument, or link to an essay question..." oninput="saveResNote('${r.id}', this.value)">${escHtml(note)}</textarea>
+          </div>` : ''}
+      </div>`;
+  }).join('')}</div>`;
+}
+function openResExportModal() {
+  const all = APP_DATA.additionalResources || [];
+  state.resChecked = state.resChecked || {};
+  state.resNotes = state.resNotes || {};
+  const entries = all.filter(r => state.resChecked[r.id] || (state.resNotes[r.id] && state.resNotes[r.id].trim()));
+  const courseTitle = document.title || 'A-Level History Revision Companion';
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const doneCnt = all.filter(r => state.resChecked[r.id]).length;
+  const plainLines = [
+    `${courseTitle} — Wider Reading & Viewing Log`,
+    `Exported: ${today} | Completed: ${doneCnt} / ${all.length} resources`,
+    '============================================================',
+    ''
+  ];
+  entries.forEach((r, i) => {
+    plainLines.push(`${i+1}. ${r.title} — ${r.creator} [${r.categoryLabel || r.category}] ${state.resChecked[r.id] ? '(✓ Completed)' : '(Notes Added)'}`);
+    plainLines.push(`   Course Relevance: ${r.relevance}`);
+    if (state.resNotes[r.id] && state.resNotes[r.id].trim()) {
+      plainLines.push(`   My Notes: ${state.resNotes[r.id].trim()}`);
+    }
+    plainLines.push('');
+  });
+  window._resExportPlain = plainLines.join('\n');
+  const old = document.getElementById('resExportModal');
+  if (old) old.remove();
+  const modal = document.createElement('div');
+  modal.id = 'resExportModal';
+  modal.className = 'res-modal-bg';
+  modal.onclick = e => { if (e.target === modal) modal.remove(); };
+  modal.innerHTML = `
+    <div class="res-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.3em;">📄 My Reading &amp; Viewing Log</h2>
+          <div style="font-size:13px;color:var(--text-muted);">${today} · Completed: <strong>${doneCnt} / ${all.length}</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn primary" onclick="copyResExport()">📋 Copy for UCAS / Docs</button>
+          <button class="pill-btn" onclick="printResExport()">🖨️ Print / Save PDF</button>
+          <button class="pill-btn" onclick="document.getElementById('resExportModal').remove()">✕ Close</button>
+        </div>
+      </div>
+      ${!entries.length ? `<p style="color:var(--text-muted);padding:18px 0;">You haven't ticked any resources or added notes yet. Tick off resources as you read, watch, or listen to build your personal wider-reading log!</p>` : `
+        <div id="resExportPrintable">
+          ${entries.map((r, i) => `
+            <div style="border-bottom:1px solid var(--border);padding:10px 0;">
+              <div style="font-weight:800;">${i+1}. ${escHtml(r.title)} <span style="font-weight:500;color:var(--text-muted);">— ${escHtml(r.creator)}</span></div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin:3px 0;">${escHtml(r.categoryLabel || r.category)} · ${escHtml(r.relevance)} · ${state.resChecked[r.id]?'✅ Completed':'📝 Notes in progress'}</div>
+              ${state.resNotes[r.id] && state.resNotes[r.id].trim() ? `<div style="margin-top:5px;background:var(--surface-2);padding:8px 10px;border-radius:7px;font-size:13.5px;white-space:pre-wrap;">${escHtml(state.resNotes[r.id].trim())}</div>` : ''}
+            </div>`).join('')}
+        </div>`}
+    </div>`;
+  document.body.appendChild(modal);
+}
+function copyResExport() {
+  if (!window._resExportPlain) return;
+  navigator.clipboard.writeText(window._resExportPlain).then(() => alert('Reading & Viewing Log copied to clipboard!')).catch(() => alert('Could not copy automatically — please use Print / Save PDF.'));
+}
+function printResExport() {
+  const el = document.getElementById('resExportPrintable');
+  const w = window.open('', '_blank', 'width=820,height=700');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Reading &amp; Viewing Log</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:28px auto;color:#111;line-height:1.55;}h1{font-size:20px;margin-bottom:4px;}.meta{color:#555;font-size:13px;margin-bottom:18px;}</style></head><body><h1>${escHtml(document.title)} — Wider Reading &amp; Viewing Log</h1><div class="meta">Printed ${new Date().toLocaleDateString('en-GB')}</div>${el ? el.innerHTML : '<p>No entries logged yet.</p>'}</body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+function renderResources() {
+  stopResDictate();
+  document.getElementById('crumb').textContent = 'Additional Resources & Reading Log';
+  const all = APP_DATA.additionalResources || [];
+  state.resChecked = state.resChecked || {};
+  const doneCnt = all.filter(r => state.resChecked[r.id]).length;
+  const pct = all.length ? Math.round((doneCnt / all.length) * 100) : 0;
+  const libCnt = all.filter(r => r.inLibrary).length;
+
+  const tabsHtml = RES_CATS.map(c => {
+    const cnt = c.id === 'ALL' ? all.length : all.filter(r => r.category === c.id).length;
+    if (c.id !== 'ALL' && cnt === 0) return '';
+    return `<button class="res-tab ${resState.cat===c.id?'active':''}" onclick="setResCat('${c.id}')">${c.icon} ${c.label} (${cnt})</button>`;
+  }).join('');
+
   document.getElementById('app').innerHTML = `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:1.5em;">🎬 Additional Resources &amp; Wider Reading Log</h1>
+          <div style="font-size:.92em;color:var(--text-muted);">Curated books, documentaries, films, podcasts &amp; archives — track what you explore and type or dictate your own notes.</div>
+        </div>
+        <button class="pill-btn primary" onclick="openResExportModal()">📄 Export / Print My Reading &amp; Viewing Log</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-top:12px;">
+        <span>Your Wider-Reading Progress: <strong style="color:#059669;">${doneCnt} / ${all.length}</strong> resources explored (${pct}%)</span>
+        <span style="color:var(--text-muted);">🏫 ${libCnt} titles in FAC History Library</span>
+      </div>
+      <div class="res-prog-wrap"><div class="res-prog-fill" style="width:${pct}%;"></div></div>
+      <div class="res-caution"><strong>ℹ️ UK Availability Note:</strong> Streaming, broadcast, and podcast catalogues change frequently. Platform suggestions below are indicative — always check BBC iPlayer, Channel 4, Spotify, YouTube, or the <strong>Fine Arts College History Department Library</strong> for current access.</div>
+      <div class="res-tabs">${tabsHtml}</div>
+      <div class="res-filters">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button class="pill-btn ${resState.yr==='ALL'?'primary':''}" onclick="setResYr('ALL')">All Years</button>
+          <button class="pill-btn ${resState.yr==='Y12'?'primary':''}" onclick="setResYr('Y12')">Y12</button>
+          <button class="pill-btn ${resState.yr==='Y13'?'primary':''}" onclick="setResYr('Y13')">Y13</button>
+          <span style="opacity:.35;">|</span>
+          <button class="pill-btn ${resState.status==='ALL'?'primary':''}" onclick="setResStatus('ALL')">All</button>
+          <button class="pill-btn ${resState.status==='DONE'?'primary':''}" onclick="setResStatus('DONE')">✓ Completed (${doneCnt})</button>
+          <button class="pill-btn ${resState.status==='TODO'?'primary':''}" onclick="setResStatus('TODO')">○ To Explore</button>
+          <button class="pill-btn ${resState.status==='LIB'?'primary':''}" onclick="setResStatus('LIB')">🏫 FAC Library (${libCnt})</button>
+        </div>
+        <input type="search" class="search-box" style="width:230px;padding:7px 11px;" placeholder="Search title, author, topic..." value="${escHtml(resState.search)}" oninput="setResSearch(this.value)">
+      </div>
+      <div id="resListMount"></div>
+    </div>`;
+  renderResourcesList();
+}
+
+/* Interactive Exam Practice Writing Studio (Scaffolded + Sentence Starters + .txt / .pdf Export) */
+let psState = { typeIdx: 0, subIdx: 0 };
+
+function getPracticeTemplates() {
+  if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
+    return [
+      { id:'ig_4m', label:'Paper 1: 4-Mark Describe', hint:'Write 4 crisp, specific factual points (names, dates, events) — 1 mark per accurate point (~3–4 mins). Pure AO1 recall: no introduction, no conclusion, no causal analysis.',
+        sections:[{ key:'p1', title:'4 Specific Factual Points', tip:'Aim for 4 clear, distinct facts (dates, terms, names, figures) in 4–5 crisp sentences.', starters:['Firstly, in [year], ...', 'Secondly, ...', 'In addition, ...', 'Finally, ...'] }] },
+      { id:'ig_6m', label:'Paper 1: 6-Mark Explain', hint:'Write TWO developed PEEL paragraphs explaining two distinct reasons (~7–8 mins). Pure causation — do not just tell the story.',
+        sections:[
+          { key:'p1', title:'Reason 1 (Point → Evidence → Explain)', tip:'Identify one clear cause/reason, add a specific fact, and explicitly link back to the question.', starters:['One major reason why [topic] occurred was...', 'For example, in [year]...', 'This was significant because / Consequently, this led to...'] },
+          { key:'p2', title:'Reason 2 (Point → Evidence → Explain)', tip:'Develop a second, distinct reason with precise detail and a clear causal link.', starters:['A second important reason was...', 'Specifically, ...', 'As a result, this meant that...'] }
+        ] },
+      { id:'ig_10m', label:'Paper 1: 10-Mark "How Far"', hint:'Balanced two-sided essay (Agree + Disagree) finishing with a clear, justified Level 5 judgement (~22–25 mins).',
+        sections:[
+          { key:'p1', title:'Agree / Named Factor (2 Explained Points)', tip:'Explain how far the named factor/view is supported by specific evidence.', starters:['On one hand, there is strong evidence to agree that...', 'For instance, ...', 'This supports the view because...'] },
+          { key:'p2', title:'Disagree / Other Factors (2 Explained Points)', tip:'Explain counter-evidence or more important alternative factors.', starters:['On the other hand, this view can be challenged because...', 'A more decisive factor was...', 'This mattered more because...'] },
+          { key:'p3', title:'Sustained Judgement (Level 5 — 10/10)', tip:'Answer "How far?" directly — weigh precondition vs. decisive trigger rather than sitting on the fence.', starters:['Overall, I agree only partially / to a large extent because...', 'Ultimately, while [Factor A] was an important precondition, [Factor B] was decisive because...'] }
+        ] },
+      { id:'ig_p2', label:'Paper 2: Source Questions (a–e)', subLabel:'Paper 2 Question Type:', subTypes:[
+        { id:'ig_p2_comp', label:'1. Comparison ("How far agree?")', fullLabel:'Paper 2 — Comparison ("How far do two sources agree?" · 7–8m)',
+          hint:'Play 1 (7–8m · ~15 mins): Match specific AGREEMENTS and DISAGREEMENTS with quotes from BOTH sources, and compare their overarching BIG MESSAGES for top marks. Never compare provenance alone or list points from only one source.',
+          sections:[
+            { key:'p1', title:'1. Direct Judgement & Big Message Comparison', tip:'Open with a direct verdict on "how far" they agree, contrasting the overarching big message of Source A vs. Source B.', starters:['Overall, Sources [A] and [B] agree only to a limited / large extent because...', 'The overarching big message of Source [A] is that..., whereas Source [B] argues that...'] },
+            { key:'p2', title:'2. Matched Agreements (Quote Both Sources)', tip:'Identify specific points where both sources say the same thing, embedding short quotes from BOTH.', starters:['There is clear agreement between the two sources regarding...', 'Source [A] states "[quote]", which is directly matched by Source [B], which confirms "[quote]".'] },
+            { key:'p3', title:'3. Paired Disagreements (Quote Both Sources)', tip:'Contrast specific points where the sources directly clash (e.g. blame, legality, motives, outcomes).', starters:['However, the two sources disagree sharply over...', 'While Source [A] portrays this as "[quote]", Source [B] reverses this completely by claiming "[quote]".', 'In conclusion, their agreement is limited to..., whereas on the central issue they are fundamentally opposed.'] }
+          ] },
+        { id:'ig_p2_msg', label:'2. Cartoon / Visual Message', fullLabel:'Paper 2 — Cartoon / Visual Message ("What is the message?" · 7–8m)',
+          hint:'Play 2 (7–8m · ~15 mins): State the BIG MESSAGE (who is being criticised/defended and why) immediately, unpack specific visual symbols/irony, and anchor it in historical context. Surface description alone is capped at Level 1 (1–2m)!',
+          sections:[
+            { key:'p1', title:'1. Big Message Upfront (Who is Attacked / Defended & Why)', tip:'State the cartoonist\'s or photographer\'s overarching point in your very first sentence — go beyond sub-messages.', starters:['The main (big) message of Source [X] is that...', 'The artist / photographer is clearly criticising / ridiculing / celebrating [target] because...'] },
+            { key:'p2', title:'2. Visual Details, Symbols & Irony', tip:'Pinpoint 2–3 exact visual details, captions, or ironies in the image and explain what each represents.', starters:['This message is conveyed visually by [specific detail/symbol], which represents...', 'Furthermore, the caption / visual irony of "..." mocks / highlights the fact that...'] },
+            { key:'p3', title:'3. Contextual Knowledge (Why This Made Sense at the Time)', tip:'Link the message to exact historical events, dates, and attitudes of the year the source was created.', starters:['This message makes complete sense in the context of [month/year], when...', 'Specifically, [contextual event/fact] explains why the creator wanted viewers to see that...'] }
+          ] },
+        { id:'ig_p2_purp', label:'3. Purpose ("Why published / made?")', fullLabel:'Paper 2 — Purpose ("Why was this source published / made?" · 7–8m)',
+          hint:'Play 3 (7–8m · ~15 mins): Top-Level Formula = Source Detail + Immediate Historical Context (what was happening that exact week/month) + PURPOSE (the intended impact on its specific audience — what the author wanted people to think or do).',
+          sections:[
+            { key:'p1', title:'1. Intended Purpose & Target Audience (Sentence 1)', tip:'State WHY it was published/circulated/spoken — what specific reaction or action the author wanted to provoke.', starters:['Source [X] was published / circulated / delivered in [date] in order to persuade / warn / rally [audience] to...', 'Its core purpose was not merely to inform, but to provoke [specific political/public action]...'] },
+            { key:'p2', title:'2. Message & Source Details Serving That Purpose', tip:'Quote or describe exact details/tone from the source and explain HOW they were crafted to influence the audience.', starters:['To achieve this purpose, the author emphasises "[quote / visual detail]", conveying the message that...', 'The [emotive / euphemistic / defiant] tone is deliberately designed to make [audience] feel...'] },
+            { key:'p3', title:'3. Immediate Historical Context (Why AT THIS EXACT TIME?)', tip:'Explain what was happening in that exact month/year that made publishing this source urgent.', starters:['The timing of [month/year] is crucial because at that exact moment...', 'In the context of [specific crisis/event], the author urgently needed to [purpose] so that...'] }
+          ] },
+        { id:'ig_p2_eval', label:'4. Utility / Reliability / Surprise / Truth', fullLabel:'Paper 2 — Utility, Reliability, Surprise & "Telling the Truth?" (7–8m)',
+          hint:'Play 4 (7–8m · ~15–17 mins): Echo the exact command word in sentence 1 ("useful", "surprised", "proves/lying", "reliable"). Combine Content + Cross-Referencing + Provenance/Purpose + Context. Never just write "it is biased so it is useless"!',
+          sections:[
+            { key:'p1', title:'1. Direct Opening Judgement (Answer the Question)', tip:'State a balanced, nuanced verdict immediately using the exact wording of the question.', starters:['Overall, I am [partly / very] surprised by Source [X] — OR — Source [X] is very useful for..., but limited for... — OR — Source [B] does not prove that [Author A] was lying because...'] },
+            { key:'p2', title:'2. Content, Cross-Referencing & Contextual Knowledge', tip:'Test the source\'s claims against the other named source (quote both!) and/or your own historical knowledge.', starters:['On one hand, comparing Source [X] with Source [Y] / my contextual knowledge shows that...', 'Source [X] claims "[quote]", which is directly corroborated / contradicted by [Source Y / historical fact]...'] },
+            { key:'p3', title:'3. Provenance, Purpose & Final Verdict', tip:'Evaluate WHO wrote it, WHEN, for WHOM, and WHY — explain how motive/purpose affects trustworthiness or usefulness, and give a crisp conclusion.', starters:['However, the provenance of Source [X] — produced by [author] in [year] for [audience] — reveals a clear purpose to...', 'While this makes the source [selective / propagandistic] regarding [X], it remains highly valuable as evidence of [attitudes/fears/official policy].', 'Therefore, overall, ...'] }
+          ] },
+        { id:'ig_p2_all', label:'5. Part (e): Study All Sources (9m)', fullLabel:'Paper 2 — Part (e): "Study All the Sources" Hypothesis Test (9m)',
+          hint:'Play 5 (9 marks · ~20–25 mins): You MUST cover BOTH sides (Supports AND Challenges — one side only is capped at max 5/9!). Cite ALL sources by letter (A–F) with quotes/details, evaluate reliability/weight of key sources, and end with a sharp verdict.',
+          sections:[
+            { key:'p1', title:'1. Opening Verdict & T-Chart Grouping', tip:'State how far the sources as a whole support the statement, signposting which sources support and which challenge it.', starters:['Taken together, Sources A–F provide [very / partially] convincing evidence that..., although Sources [X and Y] qualify this view by showing...'] },
+            { key:'p2', title:'2. Sources SUPPORTING the Statement (Cite by Letter + Quotes)', tip:'Group the supporting sources, naming each by letter with a brief quote or visual detail and explaining HOW it supports the hypothesis.', starters:['A strong body of evidence across Sources [C, D, F, E] supports the statement...', 'Source [C] shows "...", which demonstrates that...', 'Similarly, Source [F] confirms this by depicting / stating "...", proving that...'] },
+            { key:'p3', title:'3. Sources CHALLENGING / QUALIFYING the Statement (Cite by Letter + Quotes)', tip:'Group the sources that contradict or qualify the statement — remember some sources can be used on BOTH sides!', starters:['However, Sources [A and B] challenge / qualify the hypothesis by showing that...', 'In Source [B], [author] insists "[quote]", demonstrating that...', 'Even Source [D] has limits when tested against context because...'] },
+            { key:'p4', title:'4. Source Evaluation (Reliability/Weight) & Final Judgement', tip:'Weigh which side is MORE convincing by evaluating provenance/purpose of key sources (e.g. propaganda revealing underlying fear).', starters:['Evaluating the reliability and weight of the sources as a whole, the evidence supporting / challenging the statement is more convincing because...', 'Even [propaganda/selective] Source [B] unwittingly reveals..., so overall...'] }
+          ] }
+      ] },
+      { id:'ig_p4', label:'Paper 4: Depth Study B (Germany)', subLabel:'Paper 4 Question Part:', subTypes:[
+        { id:'ig_p4a', label:'Part (a): 15-Mark Narrative Account', fullLabel:'Paper 4 Part (a) — 15-Mark Structured Chronological Account (AO1)',
+          hint:'Table A (15 marks · 20–22 mins · 100% AO1): Write a thorough, accurate, LOGICALLY SEQUENCED chronological narrative ("Write an account of...") across 3–4 linked phases (5–7 key milestones with exact dates, laws, figures & names). Do NOT waste time evaluating "how far" — save analysis for Part (b)!',
+          sections:[
+            { key:'p1', title:'Phase 1: Origins & Opening Developments', tip:'Start at the beginning of the date range/event. Establish the immediate trigger and initial steps with pinpoint AO1 detail.', starters:['The process began in [month/year] when...', 'Initially, [key figure/event] faced / triggered...', 'Crucially, on [exact date], [specific law/event/figure] occurred...'] },
+            { key:'p2', title:'Phase 2: Key Turning Point & Escalation (Linked Chronology)', tip:'Explicitly connect Phase 1 to the pivotal turning point using sequential/causal links ("Building on this...", "This paved the way for...").', starters:['Building on this momentum, [next major development] took place in [month/year]...', 'This was a pivotal turning point because...', 'Armed with [power/event], the Nazis / Weimar government next...'] },
+            { key:'p3', title:'Phase 3: Final Stage & Outcome (Completing the Sequence)', tip:'Bring the chronological narrative cleanly to its conclusion, packing in exact dates, vote tallies, laws, or statistics.', starters:['This directly paved the way for the final stage in [month/year], when...', 'Consequently, on [exact date], [final milestone]...', 'By [end date], the process was completed as...'] }
+          ] },
+        { id:'ig_p4b', label:'Part (b): 25-Mark Multi-Facet Essay', fullLabel:'Paper 4 Part (b) — 25-Mark Multi-Facet Analytical Essay (AO2)',
+          hint:'Table B (25 marks · 36–38 mins · 100% AO2): NOT a chronological story and NOT a simple Agree/Disagree! Unpack 3+ distinct FACETS of importance/impact (e.g. Political, Military, Economic, Social/Terror), explain WHY each mattered (F → EG → EXP → LNK), weigh limits/other factors, and finish with a substantiated judgement on RELATIVE importance (Level 5: 21–25m).',
+          sections:[
+            { key:'p1', title:'1. Introduction & Facet 1 (First Dimension of Importance / Impact)', tip:'State your thesis on relative importance, then analyse Facet 1 (e.g. Political / Electoral / Destruction of Opposition) with precise German evidence.', starters:['Assessing the importance / impact of [topic] requires examining its [political, military/economic, and social] dimensions, alongside its limits.', 'First, [topic] was vitally important in a [political / economic / social] sense because...', 'For example, [exact date/statistic/event]...', 'This mattered enormously because...'] },
+            { key:'p2', title:'2. Facet 2 (Second Distinct Dimension of Importance / Impact)', tip:'Analyse a second, clearly distinct facet (e.g. Psychological Deterrence, Military Oath, Positive vs. Negative Propaganda Image). Explaining only 1 facet caps you at Level 3 (max 15/25)!', starters:['Second, [topic] had a major [psychological / military / social] impact...', 'Specifically, [precise Germany evidence]...', 'Consequently, this transformed / strengthened... because...'] },
+            { key:'p3', title:'3. Facet 3 & Limits / Interacting Factors', tip:'Develop a third facet (e.g. Racial/Social Policing or Economic Recovery) AND evaluate the limits of the named factor compared to complementary factors.', starters:['A third crucial dimension was..., shown by [specific evidence]...', 'Nevertheless, [named factor] did not operate in isolation and had clear limits, notably...', 'Equally vital was the interplay with [other factor, e.g. propaganda / economic consent / army support], because...'] },
+            { key:'p4', title:'4. Substantiated Judgement on Relative Importance (Level 5 — 21–25m)', tip:'Directly weigh WHICH facet mattered most and why — avoid a generic summary!', starters:['In conclusion, [topic] was fundamentally important primarily because of [most decisive facet]...', 'While [Facet B] was significant in [short-term/specific way], [Facet A] outranked it in relative importance because...'] }
+          ] }
+      ] }
+    ];
+  }
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const themeStarters = [
+    'It could be argued that [A, B, or C + side of argument].',
+    'One reason why [A, B, or C + side of argument] is that... For example... Therefore... In addition... [Repeat ×2–3]',
+    'However, it could be argued that [A, B, or C + other side of argument].',
+    'One reason why... For example... This meant that... In addition... [Repeat ×2–3]',
+    'Overall, the most convincing answer for this theme is...'
+  ];
+  return [
+    { id:'al_secB', label:'Section B: 25-Mark Essay', hint:'Define your criteria [A, B, C] and combined judgement in the introduction, write 3 balanced two-sided themes with mini-judgements, and finish with an overall conclusion.',
+      sections:[
+        { key:'intro', title:'1. Introduction (Criteria & Line of Argument)', tip:'Set out what would need to be true for the statement to hold [A, B, C] and state your weighed-up combined judgement.', starters:[
+          'For [X] to be true, there would have been [A, B, C — given factors/criteria, possibly with indicative examples].',
+          'This essay will argue that [weighed up and evaluated combined judgement for A, B, C].'
+        ] },
+        { key:'t1', title:'2. Theme 1 (Factor / Criterion A — Both Sides + Interim Judgement)', tip:'Develop 2–3 specific points for one side of the theme, then 2–3 points for the other side, and weigh which is more convincing.', starters: themeStarters },
+        { key:'t2', title:'3. Theme 2 (Factor / Criterion B — Both Sides + Interim Judgement)', tip:'Develop 2–3 specific points for one side of the theme, then 2–3 points for the other side, and weigh which is more convincing.', starters: themeStarters },
+        { key:'t3', title:'4. Theme 3 (Factor / Criterion C — Both Sides + Interim Judgement)', tip:'Develop 2–3 specific points for one side of the theme, then 2–3 points for the other side, and weigh which is more convincing.', starters: themeStarters },
+        { key:'conc', title:'5. Overall Conclusion', tip:'Bring together your weighed-up judgements from A, B, and C to answer the question directly.', starters:[
+          'Overall, the most convincing answer is...',
+          'Measured against the criteria of [A, B, C], [X] is therefore [largely / partially / not] valid because...'
+        ] }
+      ] },
+    isTudor ? {
+      id:'al_secA_1c', label:'Section A: 30-Mark Extract (AO3 — NO Provenance!)', hint:'GOLDEN AQA 1C RULE: Evaluate HOW CONVINCING the historian\'s arguments are using contextual knowledge ONLY — NEVER mention provenance/author/date!',
+      sections:[
+        { key:'arg', title:'1. Overarching Argument & Initial Judgement', tip:'Summarise the extract\'s core thesis and identify its 2–3 key sub-claims.', starters:['The extract advances the overarching argument that...', 'Tested against the historical context, this interpretation is [largely / partially / un-] convincing because...'] },
+        { key:'conv', title:'2. Convincing Claims (Quote Extract + Corroborating Context)', tip:'Quote exact phrases from the extract and test them with precise Tudor contextual knowledge.', starters:['The historian\'s claim that "[quote]" is highly convincing when tested against...', 'This is strongly corroborated by [specific statute/figure/event]...'] },
+        { key:'lim', title:'3. Unconvincing / Overstated Claims (Quote Extract + Counter-Evidence)', tip:'Pinpoint where the extract exaggerates, flattens nuance, or omits vital counter-evidence.', starters:['However, the argument becomes markedly less convincing when the extract asserts that "[quote]"...', 'This overlooks substantial counter-evidence, most notably...'] },
+        { key:'verd', title:'4. Overall Verdict on Convincingness', tip:'Weigh the convincing and unconvincing elements for a nuanced final AO3 judgement.', starters:['Overall, while the extract offers a sharp diagnosis of [aspect], its sweeping conclusion is undermined by...', 'Consequently, the extract is only moderately convincing overall.'] }
+      ]
+    } : {
+      id:'al_secA_2o', label:'Section A: 30-Mark Primary Source Value (AO2)', hint:'Evaluate VALUE AND LIMITATIONS across Provenance (author/date/audience/purpose), Tone/Emphasis, and Content/Omissions using contextual knowledge.',
+      sections:[
+        { key:'prov', title:'1. Provenance & Purpose (Both Value AND Limits)', tip:'Analyse who produced the source, when, for whom, and why — explaining both why that adds value AND what limits it imposes.', starters:['The provenance of Source [X]—produced by [author] in [date] for [audience]—enhances its value because...', 'However, this very position simultaneously imposes limitations, as the author was likely to...'] },
+        { key:'tone', title:'2. Tone & Emphasis as Historical Evidence', tip:'Analyse the language/tone (candid, alarmed, propagandistic, bureaucratic) and link it to its historical moment.', starters:['The [candid/alarmed/triumphalist] tone of the extract is itself valuable historical evidence, revealing...', 'The emphasis placed on "[quote]" directly reflects [contextual development]...'] },
+        { key:'cont', title:'3. Content, Corroboration & Omissions', tip:'Verify specific claims against contextual knowledge AND highlight significant omissions.', starters:['Contextual knowledge strongly corroborates the source\'s claim that "[quote]", notably...', 'Nevertheless, the source\'s utility is constrained by what it omits—most importantly...'] },
+        { key:'verd', title:'4. Substantiated Judgement on Overall Value', tip:'State clearly what the source IS valuable for and what other evidence an historian would need alongside it.', starters:['Overall, Source [X] is of [very high / moderate] value as a window into...', 'To construct a complete picture, however, an historian would need to corroborate it alongside...'] }
+      ]
+    }
+  ];
+}
+
+function getPsDraftKey(tplId) { return 'ps_' + tplId; }
+function loadPsDraft(tplId) {
+  state.practiceDrafts = state.practiceDrafts || {};
+  return state.practiceDrafts[getPsDraftKey(tplId)] || { student: state.studentName || '', paperRef: '', question: '', refMeta: null, fields: {} };
+}
+function savePsField(tplId, fieldKey, val) {
+  state.practiceDrafts = state.practiceDrafts || {};
+  const k = getPsDraftKey(tplId);
+  const d = state.practiceDrafts[k] || { student: state.studentName || '', paperRef: '', question: '', refMeta: null, fields: {} };
+  if (fieldKey === '_student') { d.student = val; state.studentName = val; }
+  else if (fieldKey === '_paperRef') { d.paperRef = val; }
+  else if (fieldKey === '_question') { d.question = val; }
+  else if (fieldKey === '_refMeta') { d.refMeta = val; }
+  else { d.fields = d.fields || {}; d.fields[fieldKey] = val; }
+  state.practiceDrafts[k] = d;
+  save();
+  updatePsWordCount(tplId);
+}
+function insertPsStarter(tplId, fieldKey, stem) {
+  const ta = document.getElementById('ps-ta-' + tplId + '-' + fieldKey);
+  if (!ta) return;
+  const cur = ta.value;
+  ta.value = (cur && !cur.endsWith('\n') && !cur.endsWith(' ') ? cur + ' ' : cur) + stem + ' ';
+  ta.focus();
+  savePsField(tplId, fieldKey, ta.value);
+}
+function findPracticeTemplate(tplId) {
+  for (const t of getPracticeTemplates()) {
+    if (t.id === tplId) return t;
+    if (t.subTypes) {
+      const sub = t.subTypes.find(s => s.id === tplId);
+      if (sub) return sub;
+    }
+  }
+  return null;
+}
+function getPsQuestionBank(tplId) {
+  const all = APP_DATA.pastQuestions || [];
+  if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
+    if (tplId.startsWith('ig_p2_') && Array.isArray(APP_DATA.paper2Bank) && APP_DATA.paper2Bank.length) {
+      const out = [];
+      APP_DATA.paper2Bank.forEach((paper, pIdx) => {
+        (paper.questions || []).forEach((q, qIdx) => {
+          if (q.psType === tplId) {
+            out.push({
+              year: paper.tabLabel,
+              q: 'Q' + q.num + ' [' + q.marks + 'm]',
+              prompt: q.question,
+              paperRef: paper.tabLabel + ' — Question ' + q.num + ' [' + q.marks + 'm]',
+              refMeta: { kind: 'ig_p2', pIdx: pIdx, qIdx: qIdx }
+            });
+          }
+        });
+      });
+      if (out.length) return out;
+    }
+    return all.filter(q => q.psType === tplId);
+  }
+  if (tplId === 'al_secA_1c' || tplId === 'al_secA_2o') {
+    const out = [];
+    if (Array.isArray(APP_DATA.secAPracticeBank)) {
+      APP_DATA.secAPracticeBank.forEach((s, sIdx) => out.push({
+        year: s.tabLabel,
+        q: '30m',
+        prompt: s.question,
+        paperRef: s.tabLabel,
+        refMeta: { kind: 'al_secA', sIdx: sIdx }
+      }));
+    }
+    const sA = APP_DATA.writingLab && APP_DATA.writingLab.sectionAModel;
+    if (sA && sA.question) out.push({ year: 'Writing Lab', q: 'Model', prompt: sA.question, paperRef: 'Writing Lab Model', refMeta: { kind: 'al_wl' } });
+    return out;
+  }
+  return all;
+}
+function pickPsPastQ(tplId, idx) {
+  const pqs = getPsQuestionBank(tplId);
+  const item = pqs[idx];
+  if (!item || !item.prompt) return;
+  const val = item.prompt.split(' — How to answer:')[0];
+  const inp = document.getElementById('ps-q-' + tplId);
+  if (inp) inp.value = val;
+  savePsField(tplId, '_question', val);
+  if (item.paperRef) savePsField(tplId, '_paperRef', item.paperRef);
+  savePsField(tplId, '_refMeta', item.refMeta || null);
+  const det = document.getElementById('ps-qpicker-' + tplId);
+  if (det) det.open = false;
+  if (item.refMeta || item.paperRef) renderExams(pqState.filterYr || 'ALL');
+}
+function renderPsReferenceSourcesHtml(tplId, d) {
+  const meta = d && d.refMeta;
+  if (!meta) return '';
+  if (meta.kind === 'ig_p2' && Array.isArray(APP_DATA.paper2Bank)) {
+    const paper = APP_DATA.paper2Bank[meta.pIdx];
+    const q = paper && paper.questions && paper.questions[meta.qIdx];
+    if (!paper || !q) return '';
+    const wanted = Array.isArray(q.sourceLetters) ? q.sourceLetters : [];
+    const srcs = (paper.sources || []).filter(s => !wanted.length || wanted.indexOf(s.letter) >= 0);
+    return `
+      <details class="sa-acc" open style="margin-bottom:14px;border:2px solid var(--accent);border-radius:12px;">
+        <summary style="background:var(--accent-soft);color:var(--accent);font-weight:800;">📄 Reference Sources for This Question — ${escHtml(paper.tabLabel)} (${wanted.length ? 'Sources ' + wanted.join(', ') : 'All Sources'})</summary>
+        <div class="sa-acc-body" style="padding:14px 16px;">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">Topic: ${escHtml(paper.topic)}</div>
+          ${paper.backgroundHtml ? `
+            <details style="margin-bottom:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;">
+              <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--text-muted);">📖 Background Information (Click to expand)</summary>
+              <div style="margin-top:8px;font-size:13px;line-height:1.55;">${paper.backgroundHtml}</div>
+            </details>` : ''}
+          ${srcs.map(s => `
+            <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:9px;padding:12px 14px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+                <strong style="font-size:14px;color:var(--accent);">Source ${escHtml(s.letter)}</strong>
+                ${s.badge ? `<span class="badge" style="font-size:11px;">${escHtml(s.badge)}</span>` : ''}
+              </div>
+              <div style="font-size:12.5px;font-style:italic;color:var(--text-muted);margin-bottom:8px;">${escHtml(s.provenance || '')}</div>
+              ${s.image ? `<div style="margin:8px 0;text-align:center;"><img src="${escHtml(s.image)}" alt="Source ${escHtml(s.letter)}" onclick="openLightbox(this.src, this.alt)" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--border);cursor:zoom-in;"></div>` : ''}
+              ${s.textHtml ? `<div style="font-size:13.5px;line-height:1.6;">${s.textHtml}</div>` : ''}
+              ${s.credit ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:6px;">${escHtml(s.credit)}</div>` : ''}
+            </div>`).join('')}
+        </div>
+      </details>`;
+  }
+  if (meta.kind === 'al_secA' && Array.isArray(APP_DATA.secAPracticeBank)) {
+    const item = APP_DATA.secAPracticeBank[meta.sIdx];
+    if (!item) return '';
+    const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+    return `
+      <details class="sa-acc" open style="margin-bottom:14px;border:2px solid var(--accent);border-radius:12px;">
+        <summary style="background:var(--accent-soft);color:var(--accent);font-weight:800;">📜 Reference ${isTudor ? 'Extracts A–C' : 'Primary Sources A–C'} — ${escHtml(item.tabLabel)}</summary>
+        <div class="sa-acc-body" style="padding:14px 16px;">
+          <div class="sa-sources-wrap">${item.sourcesHtml}</div>
+        </div>
+      </details>`;
+  }
+  if (meta.kind === 'al_wl' && APP_DATA.writingLab && APP_DATA.writingLab.sectionAModel) {
+    const sA = APP_DATA.writingLab.sectionAModel;
+    return `
+      <details class="sa-acc" open style="margin-bottom:14px;border:2px solid var(--accent);border-radius:12px;">
+        <summary style="background:var(--accent-soft);color:var(--accent);font-weight:800;">📜 Reference Extract / Source — Writing Lab Model</summary>
+        <div class="sa-acc-body" style="padding:14px 16px;">
+          <h4 style="margin:0 0 6px;">${sA.extractTitle || ''}</h4>
+          <div class="wl-source-box">${sA.extractText || ''}</div>
+        </div>
+      </details>`;
+  }
+  return '';
+}
+function updatePsWordCount(tplId) {
+  const d = loadPsDraft(tplId);
+  const allTxt = Object.values(d.fields || {}).join(' ').trim();
+  const wc = allTxt ? allTxt.split(/\s+/).length : 0;
+  const el = document.getElementById('ps-wc-' + tplId);
+  if (el) el.textContent = wc + ' words';
+}
+function clearPsDraft(tplId) {
+  if (!confirm('Clear your current draft for this question type?')) return;
+  state.practiceDrafts = state.practiceDrafts || {};
+  state.practiceDrafts[getPsDraftKey(tplId)] = { student: state.studentName || '', paperRef: '', question: '', refMeta: null, fields: {} };
+  save();
+  renderExams(pqState.filterYr || 'ALL');
+}
+function setPsType(idx) { psState.typeIdx = idx; psState.subIdx = 0; renderExams(pqState.filterYr || 'ALL'); }
+function setPsSubType(idx) { psState.subIdx = idx; renderExams(pqState.filterYr || 'ALL'); }
+
+function buildPracticePlainText(tpl) {
+  const d = loadPsDraft(tpl.id);
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const lines = [
+    document.title + ' — Exam Practice Response',
+    'Student: ' + (d.student || '[Enter Name]'),
+    'Date: ' + today,
+    'Question Type: ' + (tpl.fullLabel || tpl.label),
+    ...(d.paperRef ? ['Past Paper / Source Ref: ' + d.paperRef] : []),
+    'Question: ' + (d.question || '[No question entered]'),
+    '============================================================',
+    ''
+  ];
+  let totalW = 0;
+  tpl.sections.forEach(sec => {
+    const txt = ((d.fields && d.fields[sec.key]) || '').trim();
+    if (txt) totalW += txt.split(/\s+/).length;
+    lines.push('[' + sec.title + ']');
+    lines.push(txt || '(Not yet written)');
+    lines.push('');
+  });
+  lines.push('------------------------------------------------------------');
+  lines.push('Total Word Count: ' + totalW + ' words');
+  return { text: lines.join('\n'), totalW, draft: d, today };
+}
+function downloadPracticeTxt(tplId) {
+  const tpl = findPracticeTemplate(tplId);
+  if (!tpl) return;
+  const res = buildPracticePlainText(tpl);
+  const slug = (res.draft.student || 'Student').replace(/[^a-z0-9]+/gi, '_');
+  const fname = `${slug}_${tpl.id}_Practice_${new Date().toISOString().slice(0,10)}.txt`;
+  const blob = new Blob([res.text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function copyPracticeText(tplId) {
+  const tpl = findPracticeTemplate(tplId);
+  if (!tpl) return;
+  const res = buildPracticePlainText(tpl);
+  navigator.clipboard.writeText(res.text).then(() => alert('Practice answer copied to clipboard!')).catch(() => alert('Could not copy automatically — please use Download .txt or Export .pdf.'));
+}
+function exportPracticePdf(tplId) {
+  const tpl = findPracticeTemplate(tplId);
+  if (!tpl) return;
+  const res = buildPracticePlainText(tpl);
+  const d = res.draft;
+  const bodyHtml = tpl.sections.map(sec => {
+    const txt = ((d.fields && d.fields[sec.key]) || '').trim();
+    return `<div style="margin-bottom:14px;"><h3 style="font-size:13.5px;color:#334155;margin:0 0 5px;border-bottom:1px solid #e2e8f0;padding-bottom:3px;">${escHtml(sec.title)}</h3><p style="margin:0;white-space:pre-wrap;line-height:1.65;">${escHtml(txt || '(Not yet written)')}</p></div>`;
+  }).join('');
+  const w = window.open('', '_blank', 'width=820,height=740');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(tpl.fullLabel || tpl.label)} — Practice Response</title></head><body style="font-family:Georgia,serif;max-width:740px;margin:28px auto;color:#111;line-height:1.6;"><h1 style="font-family:system-ui,sans-serif;font-size:20px;margin:0 0 6px;">${escHtml(document.title)}</h1><div style="font-family:system-ui,sans-serif;font-size:13px;color:#475569;margin-bottom:14px;"><strong>Student:</strong> ${escHtml(d.student || '—')} &nbsp;|&nbsp; <strong>Date:</strong> ${escHtml(res.today)} &nbsp;|&nbsp; <strong>Type:</strong> ${escHtml(tpl.fullLabel || tpl.label)}${d.paperRef ? ' &nbsp;|&nbsp; <strong>Past Paper:</strong> ' + escHtml(d.paperRef) : ''} &nbsp;|&nbsp; <strong>Words:</strong> ${res.totalW}</div><div style="font-family:system-ui,sans-serif;background:#f8fafc;border-left:4px solid #4f46e5;padding:10px 14px;margin-bottom:18px;font-weight:700;">Question: ${escHtml(d.question || '—')}</div>${bodyHtml}</body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+
+function renderPracticeStudioHtml() {
+  const tpls = getPracticeTemplates();
+  if (psState.typeIdx >= tpls.length) psState.typeIdx = 0;
+  const group = tpls[psState.typeIdx];
+  const hasSubs = Array.isArray(group.subTypes) && group.subTypes.length > 0;
+  if (hasSubs && psState.subIdx >= group.subTypes.length) psState.subIdx = 0;
+  const tpl = hasSubs ? group.subTypes[psState.subIdx] : group;
+  const d = loadPsDraft(tpl.id);
+  const allTxt = Object.values(d.fields || {}).join(' ').trim();
+  const wc = allTxt ? allTxt.split(/\s+/).length : 0;
+  const pqs = getPsQuestionBank(tpl.id);
+
+  return `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:1.48em;">✍️ Practice Writing Studio (Export to Google Classroom)</h1>
+          <div style="font-size:.92em;color:var(--text-muted);">Choose a question type, use the reference sentence starters and paragraph scaffold to draft your answer, and export as <strong>.txt</strong> or <strong>.pdf</strong>.</div>
+        </div>
+        <span class="badge" id="ps-wc-${tpl.id}" style="font-size:13px;padding:6px 12px;">${wc} words</span>
+      </div>
+
+      <div class="ps-type-bar">
+        ${tpls.map((t, i) => `<button class="ps-type-btn ${i===psState.typeIdx?'active':''}" onclick="setPsType(${i})">${t.label}</button>`).join('')}
+      </div>
+
+      ${hasSubs ? `
+        <div class="ps-sub-bar">
+          <span class="ps-sub-label">${escHtml(group.subLabel || 'Choose Question Type:')}</span>
+          ${group.subTypes.map((st, si) => `<button class="ps-sub-btn ${si===psState.subIdx?'active':''}" onclick="setPsSubType(${si})">${st.label}</button>`).join('')}
+        </div>` : ''}
+
+      <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:9px;padding:10px 14px;font-size:13.5px;margin-bottom:14px;">
+        <strong>🎯 Scaffold Guide:</strong> ${tpl.hint}
+      </div>
+
+      <div class="ps-meta-grid">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Your Name (for Export)</label>
+          <input type="text" class="ps-input" placeholder="e.g. Alex Smith" value="${escHtml(d.student)}" oninput="savePsField('${tpl.id}','_student',this.value)">
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Past Paper / Source Reference (optional)</label>
+          <input type="text" class="ps-input" placeholder="e.g. May/June 2025 Paper 42 Q4(a)" value="${escHtml(d.paperRef || '')}" oninput="savePsField('${tpl.id}','_paperRef',this.value)">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-muted);">Question Prompt (type your past paper question or quick-fill a stem below)</label>
+        <textarea class="ps-input ps-q-textarea" rows="2" id="ps-q-${tpl.id}" placeholder="Paste or type your practice question..." oninput="savePsField('${tpl.id}','_question',this.value)">${escHtml(d.question)}</textarea>
+      </div>
+
+      ${pqs.length ? `
+        <details class="ps-qpicker" id="ps-qpicker-${tpl.id}">
+          <summary><span>${tpl.id.startsWith('ig_p4') ? `📋 Generic Paper 4 Question Stems (${pqs.length} stems — click to quick-fill &amp; customise)` : (tpl.id.startsWith('ig_p2') ? `📚 Pick a Paper 2 Practice Question (${pqs.length} questions — sources appear automatically below)` : ((tpl.id === 'al_secA_1c' || tpl.id === 'al_secA_2o') ? `📜 Pick a Section A Question (${pqs.length} questions — Extracts/Sources appear automatically below)` : `📚 Quick-fill from Past Question Bank (${pqs.length} full questions)`))}</span></summary>
+          <div class="ps-qpicker-list">
+            ${pqs.map((q, idx) => `<button type="button" class="ps-qpicker-item" onclick="pickPsPastQ('${tpl.id}', ${idx})"><span class="ps-qpicker-tag">${escHtml(q.year + ' ' + q.q)}</span>${escHtml(q.prompt)}</button>`).join('')}
+          </div>
+        </details>` : ''}
+
+      ${renderPsReferenceSourcesHtml(tpl.id, d)}
+
+      ${tpl.sections.map(sec => `
+        <div class="ps-para-card">
+          <div style="font-weight:800;font-size:15px;margin-bottom:3px;">${sec.title}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">${sec.tip}</div>
+          <div class="ps-stems">
+            <strong style="font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);">📖 Reference Sentence Starters:</strong>
+            <ul>${sec.starters.map(st => `<li>${escHtml(st)}</li>`).join('')}</ul>
+          </div>
+          <textarea class="ps-textarea" id="ps-ta-${tpl.id}-${sec.key}" placeholder="Write this section here (auto-saved in your browser)..." oninput="savePsField('${tpl.id}','${sec.key}',this.value)">${escHtml((d.fields && d.fields[sec.key]) || '')}</textarea>
+        </div>`).join('')}
+
+      <div class="ps-export-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="pill-btn primary" onclick="downloadPracticeTxt('${tpl.id}')">⬇️ Download .txt (for Google Classroom)</button>
+          <button class="pill-btn primary" style="background:#059669;border-color:#059669;" onclick="exportPracticePdf('${tpl.id}')">🖨️ Export / Save as .pdf</button>
+          <button class="pill-btn" onclick="copyPracticeText('${tpl.id}')">📋 Copy Text</button>
+        </div>
+        <button class="pill-btn" style="color:#dc2626;" onclick="clearPsDraft('${tpl.id}')">🗑️ Clear Draft</button>
+      </div>
+    </div>`;
+}
+
+function renderWritingLabHtml(wl) {
+  const sA = wl.sectionAModel;
+  const mE = wl.modelEssaySlice;
+  return `
+    <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
+      <h1 style="margin:0 0 6px;font-size:1.5em;">✍️ A* Sentence Starters Bank</h1>
+      <p style="margin:0 0 12px;color:var(--text-muted);">High-level analytical stems to lift essays and Section A answers from narrative description into Level 5 evaluation.</p>
+      <div class="wl-starter-grid">
+        ${(wl.sentenceStarters || []).map(cat => `
+          <div class="wl-starter-card">
+            <h3>${cat.category}</h3>
+            <ul>${(cat.stems || []).map(st => `<li>${st}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="prose-card" style="margin-bottom:20px;">
+      <h2 style="margin:0 0 10px;">📝 Model Essay Introduction &amp; Complete Analytical Theme (with Examiner Commentary)</h2>
+      <div class="wl-q-banner">Essay Question: ${mE.question}</div>
+
+      <h3 style="margin:14px 0 8px;">1. A* Model Introduction (Defining Criteria &amp; Nuanced Thesis)</h3>
+      <div class="wl-model-box">${mE.introText}</div>
+      <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Thinking Behind the Introduction:</strong><br>${mE.introCommentary}</div>
+
+      <h3 style="margin:14px 0 8px;">2. Complete A* Analytical Theme with Interim Judgement — ${mE.themeTitle}</h3>
+      <div class="wl-model-box">${mE.themeText}</div>
+      <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Thinking Behind the Theme &amp; Judgement:</strong><br>${mE.themeCommentary}</div>
+    </div>
+
+    <div class="prose-card">
+      <div style="margin-bottom:8px;"><span class="badge" style="background:var(--accent-soft);color:var(--accent);font-weight:800;">${sA.badge}</span></div>
+      <h2 style="margin:0 0 10px;">🔍 Model Section A Question, Walkthrough &amp; A* Response</h2>
+      <div class="wl-q-banner">${sA.question}</div>
+
+      <h3 style="margin:12px 0 6px;">${sA.extractTitle}</h3>
+      <div class="wl-source-box">${sA.extractText}</div>
+
+      <h3 style="margin:14px 0 8px;">🧭 Step-by-Step Examiner Walkthrough: How to Approach This Question</h3>
+      <div class="wl-steps-grid">
+        ${(sA.howToSteps || []).map(st => `
+          <div class="wl-step-card">
+            <h4>${st.step}</h4>
+            <div>${st.guidance}</div>
+          </div>`).join('')}
+      </div>
+
+      <h3 style="margin:14px 0 8px;">⭐ Full A* Model Response</h3>
+      <div class="wl-model-box">${sA.modelResponseHtml}</div>
+      <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Why This Hits Level 5:</strong><br>${sA.examinerCommentary}</div>
+    </div>`;
+}
+
+let secABankIdx = 'overview';
+function setSecASet(idx) { secABankIdx = idx; renderExams(pqState.filterYr || 'ALL'); }
+function draftSecAInStudio(idx) {
+  const bank = APP_DATA.secAPracticeBank || [];
+  const item = bank[idx];
+  if (!item) return;
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const tplId = isTudor ? 'al_secA_1c' : 'al_secA_2o';
+  psState.typeIdx = 1; psState.subIdx = 0;
+  savePsField(tplId, '_question', item.question);
+  savePsField(tplId, '_paperRef', item.tabLabel);
+  savePsField(tplId, '_refMeta', { kind: 'al_secA', sIdx: idx });
+  setExamMode('practice');
+}
+function printSecAPaper(idx) {
+  const bank = APP_DATA.secAPracticeBank || [];
+  const item = bank[idx];
+  if (!item) return;
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const paperTitle = isTudor
+    ? 'AQA A-Level History — Component 1C: The Tudors: England, 1485–1603 (Section A Practice Paper)'
+    : 'AQA A-Level History — Component 2O: Democracy and Nazism: Germany, 1918–1945 (Section A Practice Paper)';
+  const w = window.open('', '_blank', 'width=860,height=780');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(item.tabLabel)} — Section A Practice Paper</title>
+  <style>
+    body{font-family:Georgia,"Times New Roman",serif;max-width:760px;margin:24px auto;color:#111;line-height:1.6;font-size:13.5px;}
+    .cover{border:2px solid #1e293b;padding:16px 20px;margin-bottom:20px;font-family:system-ui,-apple-system,sans-serif;}
+    .cover h1{margin:0 0 6px;font-size:18px;}
+    .cover .meta{font-size:12.5px;color:#334155;margin-bottom:8px;}
+    .cover ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;}
+    .qbox{background:#f8fafc;border-left:4px solid #1e293b;padding:12px 16px;margin:16px 0 20px;font-family:system-ui,sans-serif;font-weight:700;font-size:14.5px;}
+    .sa-source-card,.wl-source-box,blockquote{border:1px solid #cbd5e1;border-left:4px solid #334155;padding:10px 14px;margin:12px 0;background:#fff;page-break-inside:avoid;}
+    h3,h4{font-family:system-ui,sans-serif;margin:10px 0 4px;}
+    @media print { .no-print{display:none;} body{margin:0;} }
+  </style></head><body>
+  <div class="cover">
+    <h1>${escHtml(paperTitle)}</h1>
+    <div class="meta"><strong>${escHtml(item.tabLabel)}</strong> &nbsp;|&nbsp; <strong>Marks:</strong> 30 marks &nbsp;|&nbsp; <strong>Recommended Time:</strong> 60 minutes (<strong>+25% Extra Time:</strong> 75 minutes)</div>
+    <ul>
+      <li>Answer <strong>Question 01</strong> using all three ${isTudor ? 'extracts (Extracts A, B and C)' : 'primary sources (Sources A, B and C)'} and your understanding of the historical context.</li>
+      <li>Evaluate each ${isTudor ? 'extract' : 'source'} separately in turn — you do <strong>not</strong> need to compare them or write a separate introduction/conclusion.</li>
+      <li><em>Original copyright-free practice paper for Fine Arts College revision.</em></li>
+    </ul>
+  </div>
+  <div class="qbox">Question 01: ${escHtml(item.question)} &nbsp;[30 marks]</div>
+  <div>${item.sourcesHtml}</div>
+  </body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+}
+function renderSecAOverviewHtml(isTudor) {
+  const unitLabel = isTudor ? '1C: The Tudors (AO3 — Historian Extracts)' : '2O: Germany 1918–1945 (AO2 — Primary Sources)';
+  const itemWord = isTudor ? 'Extract' : 'Source';
+  const steps = isTudor ? [
+    ['[1] Main Interpretation', 'State the historian\'s overall argument clearly in your own words in 1–2 sentences, identifying the specific sub-claims made in the extract.'],
+    ['[2] Convincing Evidence', 'Test the extract against precise own knowledge (dates, statutes, rebellions, ministers, statistics) to explain why specific claims are convincing.'],
+    ['[3] Unconvincing / Limitations', 'Challenge overstatements, omissions, or one-sided emphasis using counter-evidence from the wider period specified in the question.'],
+    ['[4] Interim Judgement', 'End each extract paragraph with a direct judgement on how convincing the extract is overall (e.g. "partially convincing", "largely convincing but overstated on...").']
+  ] : [
+    ['[1] Provenance (NOP)', 'Evaluate Nature, Origin, Purpose, Audience, and Tone — explain how these specifically add value OR create limitations for a historian studying the question topic.'],
+    ['[2] Content & Argument', 'Pick out 2–3 key claims or attitudes in the source (short integrated quotes) and explain what they reveal about the period.'],
+    ['[3] Own Knowledge Context', 'Cross-check the source\'s claims against precise own knowledge (dates, policies, reactions, wider context) to test accuracy, typicality, and omissions.'],
+    ['[4] Value & Limitations Judgement', 'End each source with a clear verdict on how valuable the source is to a historian studying the exact enquiry in the question.']
+  ];
+  const starters = isTudor ? [
+    'Extract A argues that..., suggesting that...',
+    'This interpretation is convincing because own knowledge confirms that...',
+    'However, the extract is less convincing / overstated in its claim that..., since...',
+    'Overall, Extract A offers a partially convincing assessment because...'
+  ] : [
+    'Given that Source A is a [type] produced by [author] in [date] for [audience], its purpose is to..., which makes it valuable for showing...',
+    'However, its provenance limits its reliability as an objective record because...',
+    'The content of Source A is supported by contextual knowledge that...',
+    'Overall, Source A is highly valuable for revealing [attitudes/propaganda/tensions], though limited as evidence of...'
+  ];
+  return `
+    <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:16px;">
+      <strong>🎯 AQA Section A Strategy — ${escHtml(unitLabel)} (30 Marks)</strong><br>
+      <span style="font-size:13.5px;">Treat <strong>${itemWord} A, ${itemWord} B, and ${itemWord} C separately</strong> — one thorough section per ${itemWord.toLowerCase()}. You do <strong>not</strong> need an introduction, a conclusion, or cross-comparison between the three ${itemWord.toLowerCase()}s.</span>
+    </div>
+
+    <h2 style="margin:0 0 8px;font-size:1.18em;">⏱️ Recommended Exam Pacing (Standard vs +25% Extra Time)</h2>
+    <div style="overflow-x:auto;margin-bottom:18px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+        <thead>
+          <tr style="background:var(--surface-2);text-align:left;">
+            <th style="padding:8px 10px;border:1px solid var(--border);">Stage</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">Standard (60 mins)</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">+25% Extra Time (75 mins)</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">What to Do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>1. Read &amp; Annotate</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">10–12 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">13–15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Underline the exact question focus &amp; dates; annotate each ${itemWord.toLowerCase()} with + / − own knowledge${isTudor ? ' and core argument' : ' and NOP value/limitations'}.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>2. ${itemWord} A</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">19 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Complete steps [1]–[4] with balanced own knowledge and a clear interim judgement.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>3. ${itemWord} B</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">19 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Complete steps [1]–[4]; keep focus tightly on the wording of Question 01.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>4. ${itemWord} C</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">15 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">19 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Do not rush ${itemWord} C! A balanced evaluation of all three is essential for Level 4/5.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>5. Final Check</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">3–5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">3–5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Check each ${itemWord.toLowerCase()} ends with an explicit ${isTudor ? '"convincing / less convincing"' : '"valuable / limited"'} verdict.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin:0 0 8px;font-size:1.18em;">🧭 The 4-Step [1]–[4] Structure (Used in Every Model Answer)</h2>
+    <div class="wl-steps-grid" style="margin-bottom:16px;">
+      ${steps.map(st => `<div class="wl-step-card"><h4>${st[0]}</h4><div>${st[1]}</div></div>`).join('')}
+    </div>
+
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;">
+      <strong style="color:var(--accent);">📖 High-Level Sentence Starters (Reference):</strong>
+      <ul style="margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;">
+        ${starters.map(s => `<li>${escHtml(s)}</li>`).join('')}
+      </ul>
+    </div>`;
+}
+function renderSecABankHtml(bank) {
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const isOv = (secABankIdx === 'overview');
+  if (!isOv && (typeof secABankIdx !== 'number' || secABankIdx >= bank.length || secABankIdx < 0)) secABankIdx = 0;
+  const cur = isOv ? null : bank[secABankIdx];
+  return `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div>
+          <span class="badge" style="background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:6px;display:inline-block;">${isOv ? (isTudor ? 'AQA 1C Section A · AO3 Guide' : 'AQA 2O Section A · AO2 Guide') : escHtml(cur.badge)}</span>
+          <h1 style="margin:0 0 4px;font-size:1.45em;">📜 Section A Practice Bank (${bank.length} Full Sets)</h1>
+          <div style="font-size:.92em;color:var(--text-muted);">${isOv ? 'Review the Section A structure and exam timings below, then choose any of the 4 practice sets to read, print, or draft in the Practice Studio.' : 'Read all three sources/extracts carefully, attempt your own response first (by hand or in the Practice Studio), then expand the mark scheme and annotated A* model answer.'}</div>
+        </div>
+        ${!isOv ? `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="pill-btn" onclick="printSecAPaper(${secABankIdx})">🖨️ Print / Save Full Paper (.pdf)</button>
+            <button class="pill-btn primary" onclick="draftSecAInStudio(${secABankIdx})">✍️ Draft in Practice Studio →</button>
+          </div>` : ''}
+      </div>
+
+      <div class="ps-type-bar">
+        <button class="ps-type-btn ${isOv?'active':''}" onclick="setSecASet('overview')">📋 Overview &amp; Timing Guide</button>
+        ${bank.map((s, i) => `<button class="ps-type-btn ${(!isOv && i===secABankIdx)?'active':''}" onclick="setSecASet(${i})">${escHtml(s.tabLabel)}</button>`).join('')}
+      </div>
+
+      ${isOv ? renderSecAOverviewHtml(isTudor) : `
+        <div class="wl-q-banner" style="margin-bottom:16px;">Question 01: ${escHtml(cur.question)}</div>
+
+        <div class="sa-sources-wrap">${cur.sourcesHtml}</div>
+
+        <details class="sa-acc">
+          <summary>📋 Synthetic Level 1–5 Mark Scheme &amp; Indicative Content (Click to Reveal)</summary>
+          <div class="sa-acc-body">${cur.markSchemeHtml}</div>
+        </details>
+
+        <details class="sa-acc">
+          <summary>⭐ Annotated A* (Level 5) Model Answer with [1]–[4] Structure Tags (Click to Reveal)</summary>
+          <div class="sa-acc-body">${cur.exemplarHtml}</div>
+        </details>`}
+    </div>`;
+}
+
+function renderExams(filterYr = 'ALL') {
+  pqState.filterYr = filterYr;
+  document.getElementById('crumb').textContent = 'Exam Skills & Verified Past Questions';
+  const hasPqCards = Array.isArray(APP_DATA.pastQuestionCards) && APP_DATA.pastQuestionCards.length > 0;
+  const hasWl = !!APP_DATA.writingLab;
+  const hasSecABank = Array.isArray(APP_DATA.secAPracticeBank) && APP_DATA.secAPracticeBank.length > 0;
+  const modeBar = `
+    <div class="exam-mode-bar">
+      <button class="exam-mode-btn ${pqState.mode==='toolkit'?'active':''}" onclick="setExamMode('toolkit')">📚 Exam Toolkit &amp; Past Papers</button>
+      ${hasWl ? `<button class="exam-mode-btn ${pqState.mode==='writinglab'?'active':''}" onclick="setExamMode('writinglab')">🎓 A* Writing Lab (Models &amp; Section A)</button>` : ''}
+      ${hasSecABank ? `<button class="exam-mode-btn ${pqState.mode==='secabank'?'active':''}" onclick="setExamMode('secabank')">📜 Section A Practice Bank (${APP_DATA.secAPracticeBank.length} Sets)</button>` : ''}
+      <button class="exam-mode-btn ${pqState.mode==='practice'?'active':''}" onclick="setExamMode('practice')">✍️ Practice Studio (.txt / .pdf)</button>
+      ${hasPqCards ? `<button class="exam-mode-btn ${pqState.mode==='flashcards'?'active':''}" onclick="setExamMode('flashcards')">🃏 Past-Question Flashcards (${APP_DATA.pastQuestionCards.length})</button>` : ''}
+    </div>`;
+
+  if (pqState.mode === 'practice') {
+    document.getElementById('app').innerHTML = modeBar + renderPracticeStudioHtml();
+    return;
+  }
+  if (hasSecABank && pqState.mode === 'secabank') {
+    document.getElementById('app').innerHTML = modeBar + renderSecABankHtml(APP_DATA.secAPracticeBank);
+    return;
+  }
+  if (hasWl && pqState.mode === 'writinglab') {
+    document.getElementById('app').innerHTML = modeBar + renderWritingLabHtml(APP_DATA.writingLab);
+    return;
+  }
+
+  if (hasPqCards && pqState.mode === 'flashcards') {
+    const deck = getPqDeck();
+    if (pqState.idx >= deck.length) pqState.idx = 0;
+    const card = deck[pqState.idx];
+    state.pqMastered = state.pqMastered || {};
+    const mastCnt = deck.filter(c => state.pqMastered[c.id]).length;
+    const isMast = card && !!state.pqMastered[card.id];
+
+    const cardBody = !card ? '<p>No cards for this filter.</p>' : (!pqState.flipped ? `
+      <div class="pq-card-stage" onclick="flipPqCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div><span class="badge">${card.year} · ${card.q}</span> <span class="badge">${card.yr}</span> <span class="badge">${card.theme}</span></div>
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);">FRONT · Card ${pqState.idx+1} of ${deck.length}</span>
+        </div>
+        <h2 style="margin:6px 0 12px;font-size:1.3em;line-height:1.4;">${card.question}</h2>
+        <div class="pq-prompt-box">
+          <strong>🧠 Self-Test Prompt (Think before flipping!):</strong>
+          <ol style="margin:6px 0 0;padding-left:1.3em;">
+            <li>What are the <strong>key evaluative term(s)</strong> in this question, and what <strong>criteria</strong> would you apply to test the statement?</li>
+            <li>What <strong>3–4 logical, analytical themes</strong> would you use to structure an A* essay?</li>
+          </ol>
+        </div>
+        <div style="margin-top:16px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);">👆 Tap anywhere on this card to reveal possible criteria &amp; themes</div>
+      </div>` : `
+      <div class="pq-card-stage back" onclick="flipPqCard()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div><span class="badge">${card.year} · ${card.q}</span> <span class="badge">${card.theme}</span></div>
+          <span style="font-size:12px;font-weight:800;color:#059669;">BACK · Possible A* Criteria &amp; Themes</span>
+        </div>
+        <div style="font-size:.9em;color:var(--text-muted);margin-bottom:10px;font-style:italic;">${card.question}</div>
+        <div class="pq-sec-title">🔑 Key Evaluative Terms</div>
+        <div>${(card.keyTerms||[]).map(t => `<span class="pq-term-pill">${t}</span>`).join('')}</div>
+        <div class="pq-sec-title">📏 Possible Criteria to Test the Statement</div>
+        <ul style="margin:0 0 8px;padding-left:1.35em;">${(card.criteria||[]).map(c => `<li style="margin-bottom:4px;">${c}</li>`).join('')}</ul>
+        <div class="pq-sec-title">📐 Logical A* Essay Themes</div>
+        <ul style="margin:0 0 8px;padding-left:1.35em;">${(card.themes||[]).map(t => `<li style="margin-bottom:4px;">${t}</li>`).join('')}</ul>
+        <div class="pq-judge"><strong>⚖️ A* Judgement Hook:</strong> ${card.judgementHook}</div>
+        <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text-muted);">👆 Tap card to flip back to the question</div>
+      </div>`);
+
+    document.getElementById('app').innerHTML = modeBar + `
+      <div class="prose-card" id="ttsTarget">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0 0 4px;font-size:1.45em;">🃏 Past-Question Deconstruction Flashcards</h1>
+            <div style="font-size:.9em;color:var(--text-muted);">Mastered: <strong>${mastCnt} / ${deck.length}</strong> past questions</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn ${filterYr==='ALL'?'primary':''}" onclick="setPqFilter('ALL')">All</button>
+            <button class="pill-btn ${filterYr==='Y12'?'primary':''}" onclick="setPqFilter('Y12')">Y12</button>
+            <button class="pill-btn ${filterYr==='Y13'?'primary':''}" onclick="setPqFilter('Y13')">Y13</button>
+            <button class="pill-btn" onclick="shufflePqDeck()">🔀 Shuffle</button>
+          </div>
+        </div>
+        ${cardBody}
+        <div class="pq-nav-row">
+          <button class="pill-btn" onclick="stepPqCard(-1)">← Previous Question</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn primary" onclick="flipPqCard()">🔄 Flip Card</button>
+            ${card ? `<button class="pill-btn" style="${isMast?'background:#d1fae5;color:#047857;border-color:#059669;':''}" onclick="togglePqMastered('${card.id}')">${isMast?'✓ Mastered':'○ Mark Mastered'}</button>` : ''}
+          </div>
+          <button class="pill-btn" onclick="stepPqCard(1)">Next Question →</button>
+        </div>
+        <div class="pq-idx-grid">
+          ${deck.map((c, i) => `<button class="pq-idx-btn ${i===pqState.idx?'cur':(state.pqMastered[c.id]?'done':'')}" onclick="jumpPqCard(${i})">${i+1}. ${c.year}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const isIgcseBank = (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0);
+  const paperOf = q => (q.year && q.year.indexOf('Paper 2') >= 0) ? 'P2' : ((q.year && q.year.indexOf('Paper 4') >= 0) ? 'P4' : 'P1');
+  const p1Cnt = isIgcseBank ? APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P1').length : 0;
+  const p2Cnt = isIgcseBank ? APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P2').length : 0;
+  const p4Cnt = isIgcseBank ? APP_DATA.pastQuestions.filter(q => paperOf(q) === 'P4').length : 0;
+  const activePaper = isIgcseBank ? (pqState.paperTab || 'P1') : 'ALL';
+  const qs = APP_DATA.pastQuestions.filter(q => {
+    if (isIgcseBank && paperOf(q) !== activePaper) return false;
+    return filterYr === 'ALL' || q.yr === filterYr;
+  });
+  const igPaperTabsHtml = isIgcseBank ? `
+    <div class="ps-type-bar" style="margin:0 0 12px;">
+      <button class="ps-type-btn ${activePaper==='P1'?'active':''}" onclick="setExamPaperTab('P1')">📄 Paper 1: 4m / 6m / 10m (${p1Cnt})</button>
+      <button class="ps-type-btn ${activePaper==='P2'?'active':''}" onclick="setExamPaperTab('P2')">🔍 Paper 2: Source Stems a–e (${p2Cnt})</button>
+      <button class="ps-type-btn ${activePaper==='P4'?'active':''}" onclick="setExamPaperTab('P4')">📝 Paper 4: 15m Account &amp; 25m Essay (${p4Cnt})</button>
+    </div>` : '';
+  document.getElementById('app').innerHTML = modeBar + `
     <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
       <h1 style="margin-top:0;">AQA 7042/2O Exam Skills Toolkit</h1>
       ${APP_DATA.examToolkit}
@@ -975,14 +2724,15 @@ function renderExams(filterYr = 'ALL') {
         </div>`).join('')}
     </div>
     <div class="prose-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <h2 style="margin:0;">Verified AQA 7042/2O Past Essay Questions (2017–2025)</h2>
-        <div style="display:flex;gap:6px;">
+        ${(!isIgcseBank || activePaper === 'P1') ? `<div style="display:flex;gap:6px;">
           <button class="pill-btn ${filterYr==='ALL'?'primary':''}" onclick="renderExams('ALL')">All</button>
           <button class="pill-btn ${filterYr==='Y12'?'primary':''}" onclick="renderExams('Y12')">Y12 (1918–34)</button>
           <button class="pill-btn ${filterYr==='Y13'?'primary':''}" onclick="renderExams('Y13')">Y13 (1933–45)</button>
-        </div>
+        </div>` : ''}
       </div>
+      ${igPaperTabsHtml}
       <table>
         <thead><tr><th>Series</th><th>Q</th><th>Theme</th><th>Exact Essay Question</th></tr></thead>
         <tbody>${qs.map(q => `<tr><td><strong>${q.year}</strong></td><td>${q.q}</td><td><span class="badge">${q.theme}</span></td><td>${q.prompt}</td></tr>`).join('')}</tbody>
@@ -1037,7 +2787,7 @@ document.getElementById('lsRange').oninput = e => { state.prefs.ls = +e.target.v
 document.getElementById('ttsRate').oninput = e => { state.prefs.ttsRate = +e.target.value; save(); applyPrefs(); };
 document.getElementById('resetProgress').onclick = () => {
   if (confirm('Reset all saved RAG ratings, quiz scores, and flashcard progress?')) {
-    state.rag = {}; state.quizScores = {}; state.fcMastered = {}; save(); renderNav(); openView('dashboard');
+    state.rag = {}; state.quizScores = {}; state.fcMastered = {}; state.pqMastered = {}; state.vocabMastered = {}; state.resChecked = {}; state.resNotes = {}; state.timeLog = {}; state.studyDays = []; state.quizCorrectTotal = 0; state.seenTrophies = []; state.lastRankIdx = 0; state.visitedAtlas = false; save(); renderNav(); openView('dashboard');
   }
 };
 
@@ -1053,10 +2803,343 @@ document.getElementById('searchBox').oninput = e => {
   if (currentView.type === 'dashboard') renderDashboard();
 };
 
+/* Gamification: Active Study Timer, 16-Tier Historical Social Hierarchy & Trophy Cabinet */
+const TUDOR_RANKS = [
+  { xp: 0,    icon: '🌾', title: 'Labourer / Peasant', desc: 'At the base of the Tudor Great Chain of Being' },
+  { xp: 100,  icon: '🧑‍🌾', title: 'Husbandman', desc: 'Small tenant farmer working the parish strips' },
+  { xp: 220,  icon: '🔨', title: 'Apprentice', desc: 'Learning a guild craft in a Tudor market town' },
+  { xp: 360,  icon: '⚒️', title: 'Journeyman', desc: 'Skilled wage-earning craftsman travelling the realm' },
+  { xp: 520,  icon: '🏡', title: 'Yeoman', desc: 'Prosperous freehold farmer — backbone of the shire' },
+  { xp: 700,  icon: '⚓', title: 'Master Craftsman / Merchant', desc: 'Guild leader trading English wool and cloth' },
+  { xp: 900,  icon: '🔔', title: 'Parish Constable / Churchwarden', desc: 'Maintaining local order and poor relief in the parish' },
+  { xp: 1120, icon: '📜', title: 'Gentleman', desc: 'Entered the minor gentry with a coat of arms' },
+  { xp: 1360, icon: '🛡️', title: 'Esquire', desc: 'Established landed gentry family in the county' },
+  { xp: 1620, icon: '⚖️', title: 'Justice of the Peace (JP)', desc: 'Enforcing Tudor statutes and order across the shires' },
+  { xp: 1900, icon: '⚔️', title: 'Knight of the Shire', desc: 'Representing the county in the House of Commons' },
+  { xp: 2200, icon: '🏰', title: 'Baron', desc: 'Summoned by royal writ to the House of Lords' },
+  { xp: 2500, icon: '🦅', title: 'Viscount', desc: 'Rising peer of the Tudor realm' },
+  { xp: 2800, icon: '🦁', title: 'Earl', desc: 'Great magnate commanding regional affinity and patronage' },
+  { xp: 3100, icon: '🏛️', title: 'Duke & Privy Councillor', desc: 'Inner-circle statesman advising the Crown at Court' },
+  { xp: 3450, icon: '👑', title: 'Tudor Monarch', desc: 'Supreme Governor at the summit of the Tudor realm' }
+];
+
+const GERMAN_RANKS = [
+  { xp: 0,    icon: '🌾', title: 'Farm Labourer', desc: 'Starting out at the base of the social ladder' },
+  { xp: 100,  icon: '🔧', title: 'Factory Worker', desc: 'Part of the industrial workforce in the cities and Ruhr' },
+  { xp: 220,  icon: '📐', title: 'Apprentice', desc: 'Learning a skilled trade in a workshop' },
+  { xp: 360,  icon: '⚙️', title: 'Skilled Tradesman', desc: 'Qualified specialist in industry and manufacturing' },
+  { xp: 520,  icon: '🔨', title: 'Master Craftsman', desc: 'Independent artisan running a workshop' },
+  { xp: 700,  icon: '🏪', title: 'Shopkeeper', desc: 'Small business owner in the lower middle class' },
+  { xp: 900,  icon: '📋', title: 'Civil Servant', desc: 'Trusted official in state administration' },
+  { xp: 1120, icon: '🎓', title: 'University Scholar', desc: 'Educated member of the professional classes' },
+  { xp: 1360, icon: '⚖️', title: 'Senior Judge', desc: 'High-ranking magistrate of the national courts' },
+  { xp: 1620, icon: '🏦', title: 'Banker & Financier', desc: 'Directing capital and national finance' },
+  { xp: 1900, icon: '🏭', title: 'Major Industrialist', desc: 'Titan of steel, coal, and heavy engineering' },
+  { xp: 2200, icon: '🏛️', title: 'Junker Landowner', desc: 'Influential Prussian estate owner with political clout' },
+  { xp: 2500, icon: '🎖️', title: 'Army General', desc: 'Senior commander of the armed forces' },
+  { xp: 2800, icon: '⭐', title: 'Field Marshal', desc: 'Supreme military strategist at the highest command' },
+  { xp: 3100, icon: '📜', title: 'Chancellor', desc: 'Head of government steering national and foreign policy' },
+  { xp: 3450, icon: '👑', title: 'Kaiser', desc: 'Sovereign at the summit of the Empire' }
+];
+
+const IGCSE_XP_STEPS = [0, 70, 150, 240, 340, 460, 590, 730, 880, 1040, 1210, 1390, 1570, 1750, 1950, 2150];
+
+function getCourseRanks() {
+  if (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0) return TUDOR_RANKS;
+  if (STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) {
+    return GERMAN_RANKS.map((r, i) => Object.assign({}, r, { xp: IGCSE_XP_STEPS[i] }));
+  }
+  return GERMAN_RANKS;
+}
+function formatDur(secs) {
+  const s = Math.max(0, Math.floor(secs || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m`;
+  return s > 0 ? `${s}s` : '0m';
+}
+function calcStudyStreak(days) {
+  if (!days || !days.length) return 0;
+  const set = new Set(days);
+  const d = new Date();
+  const fmt = dt => dt.toISOString().slice(0, 10);
+  if (!set.has(fmt(d))) d.setDate(d.getDate() - 1);
+  let streak = 0;
+  while (set.has(fmt(d))) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+function computeGamification() {
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  const totalSecs = Object.values(timeLog).reduce((a, b) => a + (Number(b) || 0), 0);
+  const totalMins = Math.floor(totalSecs / 60);
+  const streak = calcStudyStreak(state.studyDays || []);
+  const quizzesPassed = subs.filter(s => state.quizScores[s.id] && state.quizScores[s.id].best >= 75).length;
+  const perfectQuiz = subs.some(s => state.quizScores[s.id] && state.quizScores[s.id].best === 100);
+  const greenCnt = subs.filter(s => state.rag[s.id] === 'green').length;
+  const subFcMastered = Object.values(state.fcMastered || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
+  const vocabMastered = Object.values(state.vocabMastered || {}).filter(Boolean).length;
+  const pqMastered = Object.values(state.pqMastered || {}).filter(Boolean).length;
+  const totalCardsMastered = subFcMastered + vocabMastered + pqMastered;
+  const resDone = Object.values(state.resChecked || {}).filter(Boolean).length;
+
+  const themeSecs = {};
+  subs.forEach(s => { themeSecs[s.themeId] = (themeSecs[s.themeId] || 0) + (timeLog[s.id] || 0); });
+  const themesStudied = Object.values(themeSecs).filter(sec => sec >= 300).length;
+  const targetThemes = Math.min(4, (APP_DATA.themes || []).length || 4);
+
+  const hasExtras = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0) ||
+                    (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0);
+  const craftCur = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? resDone : (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0 ? vocabMastered : quizzesPassed);
+  const craftGoal = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? 3 : (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0 ? 15 : 10);
+  const craftTitle = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? 'Wider Reader' : (hasExtras ? 'Vocabulary Virtuoso' : 'Exam Veteran');
+  const craftDesc = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
+    ? 'Explore & tick off 3 Additional Resources' : (hasExtras ? 'Master 15 Glossary Vocabulary cards' : 'Pass 10 sub-topic quizzes at 75%+');
+
+  const trophies = [
+    { id:'t_15m',    icon:'⏱️', name:'First Steps',           desc:'Log 15 minutes of active revision',            cur: totalMins,          goal: 15 },
+    { id:'t_60m',    icon:'📖', name:'Focused Scholar',       desc:'Log 1 full hour of active revision',           cur: totalMins,          goal: 60 },
+    { id:'t_180m',   icon:'🕯️', name:'Dedicated Historian',   desc:'Log 3 hours of active revision',               cur: totalMins,          goal: 180 },
+    { id:'t_600m',   icon:'🏛️', name:'Master of the Archive', desc:'Log 10 hours of active revision',              cur: totalMins,          goal: 600 },
+    { id:'t_str3',   icon:'🔥', name:'3-Day Study Streak',    desc:'Revise actively on 3 consecutive days',        cur: streak,             goal: 3 },
+    { id:'t_str7',   icon:'⚡', name:'7-Day Revision Streak', desc:'Revise actively on 7 consecutive days',        cur: streak,             goal: 7 },
+    { id:'t_q1',     icon:'✅', name:'First Quiz Victory',    desc:'Score 75%+ on your first sub-topic quiz',      cur: quizzesPassed,      goal: 1 },
+    { id:'t_q5',     icon:'🎯', name:'Quiz Sharpshooter',     desc:'Score 75%+ on 5 different sub-topic quizzes',  cur: quizzesPassed,      goal: 5 },
+    { id:'t_q100',   icon:'💯', name:'Flawless Recall',       desc:'Achieve 100% on any sub-topic quiz',           cur: perfectQuiz ? 1 : 0, goal: 1 },
+    { id:'t_fc25',   icon:'🃏', name:'Card Apprentice',       desc:'Master 25 flashcards across any decks',        cur: totalCardsMastered, goal: 25 },
+    { id:'t_fc100',  icon:'🌟', name:'Flashcard Virtuoso',    desc:'Master 100 flashcards across any decks',       cur: totalCardsMastered, goal: 100 },
+    { id:'t_rag5',   icon:'🟢', name:'Confidence Builder',    desc:'Rate 5 sub-topics Green (RAG confident)',      cur: greenCnt,           goal: 5 },
+    { id:'t_themes', icon:'🧭', name:'Theme All-Rounder',     desc:`Spend 5+ mins in ${targetThemes} different themes`, cur: themesStudied, goal: targetThemes },
+    { id:'t_atlas',  icon:'🗺️', name:'Historical Cartographer', desc:'Explore the Interactive Map / WWII Atlas',   cur: state.visitedAtlas ? 1 : 0, goal: 1 },
+    { id:'t_craft',  icon:'🎓', name: craftTitle,             desc: craftDesc,                                      cur: craftCur,           goal: craftGoal }
+  ].map(t => Object.assign(t, { unlocked: t.cur >= t.goal }));
+
+  const unlockedCount = trophies.filter(t => t.unlocked).length;
+  const quizCorrectXP = Math.max((state.quizCorrectTotal || 0) * 2, quizzesPassed * 15);
+  const totalXP = (totalMins * 2) + quizCorrectXP + (quizzesPassed * 15) + (totalCardsMastered * 2)
+                + (resDone * 10) + (greenCnt * 5) + ((state.studyDays || []).length * 10) + (unlockedCount * 25);
+
+  const ranks = getCourseRanks();
+  let rankIdx = 0;
+  for (let i = 0; i < ranks.length; i++) {
+    if (totalXP >= ranks[i].xp) rankIdx = i;
+  }
+  const rank = ranks[rankIdx];
+  const nextRank = ranks[rankIdx + 1] || null;
+  const pctToNext = nextRank
+    ? Math.min(100, Math.round(((totalXP - rank.xp) / (nextRank.xp - rank.xp)) * 100))
+    : 100;
+  const xpToNext = nextRank ? Math.max(0, nextRank.xp - totalXP) : 0;
+
+  return { totalXP, totalSecs, totalMins, streak, rank, rankIdx, nextRank, pctToNext, xpToNext, trophies, unlockedCount, ranks };
+}
+
+function showGmToast(msg) {
+  let el = document.getElementById('gmToast');
+  if (!el) { el = document.createElement('div'); el.id = 'gmToast'; document.body.appendChild(el); }
+  el.innerHTML = msg;
+  el.classList.add('show');
+  clearTimeout(window._gmToastT);
+  window._gmToastT = setTimeout(() => el.classList.remove('show'), 4500);
+}
+function checkGamificationMilestones() {
+  const g = computeGamification();
+  state.seenTrophies = state.seenTrophies || [];
+  let changed = false;
+  const newT = g.trophies.filter(t => t.unlocked && !state.seenTrophies.includes(t.id));
+  if (newT.length) {
+    newT.forEach(t => state.seenTrophies.push(t.id));
+    showGmToast(`<strong>🏆 Trophy Unlocked!</strong><br>${newT[0].icon} ${newT[0].name} (+25 XP)`);
+    changed = true;
+  }
+  if (g.rankIdx > (state.lastRankIdx || 0)) {
+    state.lastRankIdx = g.rankIdx;
+    showGmToast(`<strong>⬆️ Rank Up! Level ${g.rankIdx+1} / ${g.ranks.length}</strong><br>${g.rank.icon} ${g.rank.title}`);
+    changed = true;
+  }
+  if (changed) save();
+}
+
+function renderDashRankBanner() {
+  const g = computeGamification();
+  const nextHtml = g.nextRank
+    ? `Next Level Up: <strong>${g.nextRank.icon} ${g.nextRank.title}</strong> (${g.xpToNext} XP to go)`
+    : `<strong>👑 Maximum Rank Achieved!</strong> You have reached the summit of the hierarchy.`;
+  return `
+    <div class="gm-banner">
+      <div class="gm-banner-top">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="gm-rank-pill">${g.rank.icon} Rank ${g.rankIdx+1}/${g.ranks.length}: ${g.rank.title}</span>
+            <span class="badge" style="font-weight:800;">⭐ ${g.totalXP} XP</span>
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);">${g.rank.desc}</div>
+        </div>
+        <button class="pill-btn primary" onclick="openView('progress')">🏆 Timer Log, Ranks &amp; Trophies →</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;flex-wrap:wrap;gap:6px;">
+        <span>${nextHtml}</span>
+        <strong>${g.pctToNext}%</strong>
+      </div>
+      <div class="gm-bar-track"><div class="gm-bar-fill" style="width:${g.pctToNext}%;"></div></div>
+      <div class="gm-kpis">
+        <span class="gm-kpi-chip">⏱️ Active Study: ${formatDur(g.totalSecs)}</span>
+        <span class="gm-kpi-chip">🔥 Streak: ${g.streak} day${g.streak===1?'':'s'}</span>
+        <span class="gm-kpi-chip">🏆 Trophies: ${g.unlockedCount} / ${g.trophies.length}</span>
+      </div>
+    </div>`;
+}
+
+function renderProgress() {
+  document.getElementById('crumb').textContent = 'Progress, Active Timer Log & Trophies';
+  const g = computeGamification();
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  const maxSubSec = Math.max(300, ...subs.map(s => timeLog[s.id] || 0));
+
+  const nextText = g.nextRank
+    ? `Next Level Up: <strong>${g.nextRank.icon} ${g.nextRank.title}</strong> (${g.xpToNext} XP needed)`
+    : `<strong>👑 Maximum Rank Achieved!</strong>`;
+
+  let timeByThemeHtml = '';
+  (APP_DATA.themes || []).forEach(th => {
+    const tSubs = subs.filter(s => s.themeId === th.id);
+    const tTotal = tSubs.reduce((a, s) => a + (timeLog[s.id] || 0), 0);
+    timeByThemeHtml += `
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border);">
+          <strong style="font-size:14.5px;"><span class="theme-dot" style="background:${th.color}"></span>${th.shortTitle}</strong>
+          <span class="badge">${formatDur(tTotal)}</span>
+        </div>
+        ${tSubs.map(s => {
+          const sec = timeLog[s.id] || 0;
+          const pct = Math.min(100, Math.round((sec / maxSubSec) * 100));
+          return `
+            <div class="gm-time-row">
+              <button class="sub-btn" style="padding:3px 6px;margin:0;" onclick="openSubtopic('${s.id}')"><span>${s.code} · ${s.shortTitle}</span></button>
+              <div class="gm-time-bar-wrap"><div class="gm-time-bar" style="width:${pct}%;background:${th.color};"></div></div>
+              <div style="text-align:right;font-weight:700;color:${sec>0?'var(--text)':'var(--text-muted)'};">${formatDur(sec)}</div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  });
+
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+        <div>
+          <span class="gm-rank-pill" style="margin-bottom:6px;">${g.rank.icon} Rank ${g.rankIdx+1} of ${g.ranks.length} · ${g.rank.title}</span>
+          <h1 style="margin:4px 0 4px;font-size:1.5em;">🏆 Revision Timer Log, Ranks &amp; Trophies</h1>
+          <div style="font-size:13.5px;color:var(--text-muted);">${g.rank.desc} · Active study timer automatically pauses when you switch tabs or go idle (90s).</div>
+        </div>
+        <button class="pill-btn primary" onclick="openProgressReport()">📄 Print / Copy Revision Report</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px;flex-wrap:wrap;gap:6px;">
+        <span>⭐ <strong>${g.totalXP} XP</strong> · ${nextText}</span>
+        <strong>${g.pctToNext}%</strong>
+      </div>
+      <div class="gm-bar-track"><div class="gm-bar-fill" style="width:${g.pctToNext}%;"></div></div>
+      <div class="gm-kpis">
+        <span class="gm-kpi-chip">⏱️ Total Active Time: ${formatDur(g.totalSecs)}</span>
+        <span class="gm-kpi-chip">🔥 Study Streak: ${g.streak} day${g.streak===1?'':'s'}</span>
+        <span class="gm-kpi-chip">🏆 Trophies Unlocked: ${g.unlockedCount} / ${g.trophies.length}</span>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted);">
+        <strong>How XP is earned:</strong> +2 XP/active minute (progressive ranks from ${(STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) ? '35m to 100m' : '50m to 150m'}) · +2 XP/correct quiz answer (+15 XP for 75%+) · +2 XP/flashcard or glossary card mastered · +5 XP/Green RAG · +10 XP/study day or resource logged · +25 XP/trophy unlocked.
+      </div>
+    </div>
+
+    <div class="prose-card" style="margin-bottom:18px;">
+      <h2 style="margin:0 0 4px;">🏆 Trophy Cabinet (${g.unlockedCount} / ${g.trophies.length} Unlocked)</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">Each unlocked trophy awards a <strong>+25 XP</strong> bonus towards your next rank!</p>
+      <div class="gm-trophy-grid">
+        ${g.trophies.map(t => {
+          const pct = Math.min(100, Math.round((t.cur / t.goal) * 100));
+          return `
+            <div class="gm-trophy ${t.unlocked?'unlocked':''}">
+              <div class="gm-trophy-head">
+                <span class="gm-trophy-icon">${t.icon}</span>
+                <div>
+                  <div style="font-weight:800;font-size:14px;">${t.name}</div>
+                  <div style="font-size:11.5px;font-weight:700;color:${t.unlocked?'#059669':'var(--text-muted)'};">${t.unlocked ? '✓ Unlocked (+25 XP)' : `${Math.min(t.cur, t.goal)} / ${t.goal}`}</div>
+                </div>
+              </div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">${t.desc}</div>
+              <div class="gm-bar-track" style="height:6px;margin:0;"><div class="gm-bar-fill" style="width:${pct}%;"></div></div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="prose-card" style="margin-bottom:18px;">
+      <h2 style="margin:0 0 4px;">⏱️ Active Study Time by Topic</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);">Click any topic with 0m to jump straight in and balance your revision across the whole specification.</p>
+      ${timeByThemeHtml}
+    </div>
+
+    <div class="prose-card">
+      <h2 style="margin:0 0 4px;">👑 Historical Social Hierarchy Ladder (${g.ranks.length} Ranks)</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">Climb all ${g.ranks.length} historical tiers from ${g.ranks[0].title} to ${g.ranks[g.ranks.length-1].title}!</p>
+      <div class="gm-ladder">
+        ${g.ranks.map((r, i) => {
+          const cls = i === g.rankIdx ? 'current' : (i < g.rankIdx ? 'reached' : '');
+          const tag = i === g.rankIdx ? '⭐ Current Rank' : (i < g.rankIdx ? '✓ Unlocked' : `🔒 ${r.xp} XP`);
+          return `
+            <div class="gm-tier ${cls}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+                <strong>${i+1}. ${r.icon} ${r.title}</strong>
+                <span style="font-size:11px;font-weight:800;color:${i<=g.rankIdx?'#059669':'var(--text-muted)'};">${tag}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">${r.desc}</div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function openProgressReport() {
+  const g = computeGamification();
+  const subs = APP_DATA.subtopics || [];
+  const timeLog = state.timeLog || {};
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const rows = subs.map(s => `<tr><td>${s.code} · ${s.shortTitle}</td><td>${formatDur(timeLog[s.id]||0)}</td><td>${(state.rag[s.id]||'—').toUpperCase()}</td><td>${state.quizScores[s.id]?state.quizScores[s.id].best+'%':'—'}</td></tr>`).join('');
+  const w = window.open('', '_blank', 'width=820,height=740');
+  if (!w) { window.print(); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Revision Progress Report</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;color:#111;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}th{background:#f1f5f9;}</style></head><body><h1>${document.title} — Revision Progress Report</h1><p><strong>Date:</strong> ${today} &nbsp;|&nbsp; <strong>Rank:</strong> ${g.rank.title} (Level ${g.rankIdx+1}/${g.ranks.length}, ${g.totalXP} XP) &nbsp;|&nbsp; <strong>Active Study Time:</strong> ${formatDur(g.totalSecs)} &nbsp;|&nbsp; <strong>Trophies:</strong> ${g.unlockedCount}/${g.trophies.length}</p><table><thead><tr><th>Sub-Topic</th><th>Active Time</th><th>RAG</th><th>Best Quiz</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
+}
+
+/* Silent Anti-Idle Active Timer (pauses on tab hide or 90s inactivity) */
+let _lastAct = Date.now(), _tickUnsaved = 0;
+['mousemove','keydown','scroll','click','touchstart'].forEach(ev =>
+  document.addEventListener(ev, () => { _lastAct = Date.now(); }, { passive: true })
+);
+setInterval(() => {
+  if (document.hidden || (Date.now() - _lastAct > 90000)) return;
+  const key = (currentView && currentView.type === 'subtopic' && currentView.id) ? currentView.id : ((currentView && currentView.type) || 'dashboard');
+  state.timeLog = state.timeLog || {};
+  state.timeLog[key] = (state.timeLog[key] || 0) + 5;
+  const today = new Date().toISOString().slice(0, 10);
+  state.studyDays = state.studyDays || [];
+  if (!state.studyDays.includes(today)) state.studyDays.push(today);
+  _tickUnsaved += 5;
+  if (_tickUnsaved >= 15) {
+    _tickUnsaved = 0;
+    save();
+    checkGamificationMilestones();
+  }
+}, 5000);
+window.addEventListener('beforeunload', () => { if (_tickUnsaved > 0) save(); });
+
 applyPrefs();
 renderNav();
 renderDashboard();
 </script>
 </body>
 </html>
+
 
