@@ -752,10 +752,9 @@ function renderDashboard(ragOnly = 'ALL') {
   const filtered = ragOnly === 'NEED' ? subs.filter(s => state.rag[s.id] !== 'green') : subs;
 
   let html = `
-    <div class="hero-card">
-      <h1>AQA Component 3: Historical Investigation (NEA) Companion</h1>
-      <p>Your step-by-step, JCQ-compliant guide to researching, planning, referencing, and writing a Band 5 NEA (2026–2027) — with built-in citation tools and dyslexia-friendly display controls.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div class="hero-card" style="text-align:center;">
+      <h1 style="margin-bottom:16px;">AQA Component 3: Historical Investigation (NEA) Companion</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
         <button class="pill-btn" style="background:#fff;color:#0f766e;border:none;font-weight:700;" onclick="openSubtopic('N1')">Start Guide →</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('tracker')">📋 Progress Tracker &amp; Support Log</button>
         <button class="pill-btn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);" onclick="openView('tools')">📝 Footnote &amp; Word-Count Tools</button>
@@ -1515,7 +1514,19 @@ function renderHistoriography() {
     </div>`;
 }
 
-let pqState = { mode: 'toolkit', filterYr: 'ALL', paperTab: 'P1', idx: 0, flipped: false, order: null };
+let pqState = { mode: 'toolkit', techSub: 'overview', filterYr: 'ALL', paperTab: 'P1', idx: 0, flipped: false, order: null };
+function setTechSub(sub) { pqState.techSub = sub; renderExams(pqState.filterYr || 'ALL'); }
+function draftSecBInStudio(qIdx) {
+  const qs = APP_DATA.pastQuestions || [];
+  const item = qs[qIdx];
+  if (!item) return;
+  const tplId = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0) ? 'al_essay_1c' : 'al_essay_2o';
+  psState.typeIdx = 0; psState.subIdx = 0;
+  savePsField(tplId, '_question', item.prompt);
+  savePsField(tplId, '_paperRef', (item.year || '') + ' ' + (item.q || ''));
+  savePsField(tplId, '_refMeta', null);
+  setExamMode('practice');
+}
 function setExamPaperTab(tab) { pqState.paperTab = tab; renderExams(tab === 'P1' ? (pqState.filterYr || 'ALL') : 'ALL'); }
 
 function getPqDeck() {
@@ -2384,23 +2395,102 @@ function renderPracticeStudioHtml() {
 }
 
 function renderWritingLabHtml(wl) {
-  const sA = wl.sectionAModel;
-  const mE = wl.modelEssaySlice;
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const sub = pqState.techSub || 'overview';
+  const subBar = `
+    <div class="ps-type-bar" style="margin:0 0 16px;">
+      <button class="ps-type-btn ${sub==='overview'?'active':''}" onclick="setTechSub('overview')">📋 Exam Overview &amp; Mark-Killers</button>
+      <button class="ps-type-btn ${sub==='sentences'?'active':''}" onclick="setTechSub('sentences')">✍️ Sentence Craft (Section A vs. B)</button>
+      <button class="ps-type-btn ${sub==='models'?'active':''}" onclick="setTechSub('models')">⭐ Model Answers &amp; 10-Min Skeleton Plans</button>
+    </div>`;
+
+  if (sub === 'overview') {
+    return `
+      <div class="prose-card" id="ttsTarget">
+        <h1 style="margin:0 0 6px;font-size:1.48em;">🧭 Technique &amp; Structure — ${isTudor ? 'AQA 7042/1C (The Tudors)' : 'AQA 7042/2O (Germany)'}</h1>
+        <div style="font-size:.92em;color:var(--text-muted);margin-bottom:12px;">Start here to master exam timings, mark-killers, sentence craft, and A* model structures before tackling the Section A and Section B Practice Banks.</div>
+        ${subBar}
+        ${APP_DATA.examToolkit || ''}
+      </div>`;
+  }
+
+  if (sub === 'sentences') {
+    const allSt = (wl && wl.sentenceStarters) || [];
+    const secASt = allSt.filter(c => c.section === 'A' || (!c.section && /Section A/i.test(c.category)));
+    const secBSt = allSt.filter(c => c.section === 'B' || (!c.section && !/Section A/i.test(c.category)));
+    const secAColor = isTudor ? '#9f1239' : '#0f766e';
+    return `
+      <div class="prose-card" id="ttsTarget">
+        <h1 style="margin:0 0 6px;font-size:1.48em;">✍️ Sentence Craft: Building Clear Analytical Sentences</h1>
+        <div style="font-size:.92em;color:var(--text-muted);margin-bottom:12px;">You do not need to memorise long, complicated templates. Top-grade A-Level essays use <strong>short, clear sentences</strong> that do four simple jobs — clearly separated below for <strong>Section A</strong> and <strong>Section B</strong>.</div>
+        ${subBar}
+
+        <div style="background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;">
+          <strong>💡 How to Upgrade Any Sentence in 3 Seconds (Works for Every Essay):</strong>
+          <ul style="margin:6px 0 0;padding-left:20px;line-height:1.55;">
+            <li><strong>Turn a fact into analysis:</strong> Never stop at <em>what happened</em> — add <strong>"because..."</strong>, <strong>"which meant that..."</strong>, or <strong>"this mattered as..."</strong>.</li>
+            <li><strong>Show balance cleanly:</strong> Use a simple pivot — <strong>"However,"</strong>, <strong>"Yet"</strong>, or <strong>"On the other hand,"</strong> — before introducing counter-evidence.</li>
+            <li><strong>Show A* judgement:</strong> Compare weight directly — <strong>"Weighed against X, Y mattered more because..."</strong> or <strong>"Without X, Y could not have..."</strong>.</li>
+          </ul>
+        </div>
+
+        <div style="border:2px solid ${secAColor};border-radius:12px;padding:14px 16px;margin-bottom:20px;background:var(--surface);">
+          <div style="margin-bottom:10px;">
+            <span class="badge" style="background:${secAColor};color:#fff;font-weight:800;">SECTION A · QUESTION 01 (30 MARKS)</span>
+            <h2 style="margin:6px 0 2px;font-size:1.2em;">📜 ${isTudor ? 'Evaluating Historian Extracts (AO3 — NO Provenance!)' : 'Evaluating Primary Sources (AO2 — Provenance, Content & Context)'}</h2>
+          </div>
+          <div class="wl-starter-grid">
+            ${secASt.map(cat => `
+              <div class="wl-starter-card" style="border-top:3px solid ${secAColor};">
+                <h3>${cat.category}</h3>
+                <ul>${(cat.stems || []).map(st => `<li>${escHtml(st)}</li>`).join('')}</ul>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div style="border:2px solid #4338ca;border-radius:12px;padding:14px 16px;background:var(--surface);">
+          <div style="margin-bottom:10px;">
+            <span class="badge" style="background:#4338ca;color:#fff;font-weight:800;">SECTION B · QUESTIONS 02, 03 &amp; 04 (25 MARKS EACH)</span>
+            <h2 style="margin:6px 0 2px;font-size:1.2em;">📝 ${isTudor ? 'Breadth Essays (Thematic Analysis & Judgement)' : 'Depth Essays (Causation, Significance & Judgement)'}</h2>
+          </div>
+          <div class="wl-starter-grid">
+            ${secBSt.map(cat => `
+              <div class="wl-starter-card" style="border-top:3px solid #4338ca;">
+                <h3>${cat.category}</h3>
+                <ul>${(cat.stems || []).map(st => `<li>${escHtml(st)}</li>`).join('')}</ul>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // sub === 'models': Skeleton Plans + Model Essay + Model Section A
+  const sA = wl && wl.sectionAModel;
+  const mE = wl && wl.modelEssaySlice;
+  const skels = APP_DATA.skeletonPlans || [];
   return `
-    <div class="prose-card" style="margin-bottom:20px;" id="ttsTarget">
-      <h1 style="margin:0 0 6px;font-size:1.5em;">✍️ A* Sentence Starters Bank</h1>
-      <p style="margin:0 0 12px;color:var(--text-muted);">High-level analytical stems to lift essays and Section A answers from narrative description into Level 5 evaluation.</p>
-      <div class="wl-starter-grid">
-        ${(wl.sentenceStarters || []).map(cat => `
-          <div class="wl-starter-card">
-            <h3>${cat.category}</h3>
-            <ul>${(cat.stems || []).map(st => `<li>${st}</li>`).join('')}</ul>
-          </div>`).join('')}
-      </div>
+    <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
+      <h1 style="margin:0 0 6px;font-size:1.48em;">⭐ Model Answers &amp; 10-Minute A* Skeleton Plans</h1>
+      <div style="font-size:.92em;color:var(--text-muted);margin-bottom:12px;">Realistic timed Year 13 A* exemplars (written using only facts from this revision app) plus 10-minute skeleton essay plans.</div>
+      ${subBar}
+      ${skels.length ? `
+        <h2 style="margin:6px 0 10px;font-size:1.22em;">⚡ 10-Minute A* Skeleton Essay Plans (Section B)</h2>
+        ${skels.map(p => `
+          <div class="qa-card">
+            <div class="qa-q"><span class="badge" style="margin-right:8px;">${p.yr}</span>${p.title}</div>
+            <button class="pill-btn" onclick="this.nextElementSibling.classList.toggle('show')">Expand / Collapse Skeleton Plan</button>
+            <div class="qa-a">
+              <p><strong>Nuanced Thesis:</strong> ${p.thesis}</p>
+              <ul>${p.paras.map(x => `<li>${x}</li>`).join('')}</ul>
+              <p><strong>Substantiated Judgement:</strong> ${p.judgement}</p>
+            </div>
+          </div>`).join('')}` : ''}
     </div>
 
-    <div class="prose-card" style="margin-bottom:20px;">
-      <h2 style="margin:0 0 10px;">📝 Model Essay Introduction &amp; Complete Analytical Theme (with Examiner Commentary)</h2>
+    ${mE ? `
+    <div class="prose-card" style="margin-bottom:18px;">
+      <span class="badge" style="background:#4338ca;color:#fff;font-weight:800;margin-bottom:6px;display:inline-block;">SECTION B MODEL · 25-MARK ESSAY</span>
+      <h2 style="margin:0 0 10px;">📝 Model Essay Introduction &amp; Complete Analytical Theme</h2>
       <div class="wl-q-banner">Essay Question: ${mE.question}</div>
 
       <h3 style="margin:14px 0 8px;">1. A* Model Introduction (Defining Criteria &amp; Nuanced Thesis)</h3>
@@ -2410,8 +2500,9 @@ function renderWritingLabHtml(wl) {
       <h3 style="margin:14px 0 8px;">2. Complete A* Analytical Theme with Interim Judgement — ${mE.themeTitle}</h3>
       <div class="wl-model-box">${mE.themeText}</div>
       <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Thinking Behind the Theme &amp; Judgement:</strong><br>${mE.themeCommentary}</div>
-    </div>
+    </div>` : ''}
 
+    ${sA ? `
     <div class="prose-card">
       <div style="margin-bottom:8px;"><span class="badge" style="background:var(--accent-soft);color:var(--accent);font-weight:800;">${sA.badge}</span></div>
       <h2 style="margin:0 0 10px;">🔍 Model Section A Question, Walkthrough &amp; A* Response</h2>
@@ -2432,7 +2523,7 @@ function renderWritingLabHtml(wl) {
       <h3 style="margin:14px 0 8px;">⭐ Full A* Model Response</h3>
       <div class="wl-model-box">${sA.modelResponseHtml}</div>
       <div class="wl-commentary-box"><strong>🧠 Examiner Commentary — Why This Hits Level 5:</strong><br>${sA.examinerCommentary}</div>
-    </div>`;
+    </div>` : ''}`;
 }
 
 let secABankIdx = 'overview';
@@ -2591,17 +2682,126 @@ function renderSecABankHtml(bank) {
     </div>`;
 }
 
+let secBSubTab = 'overview';
+function setSecBSub(sub) { secBSubTab = sub; renderExams(pqState.filterYr || 'ALL'); }
+function renderSecBOverviewHtml(isTudor) {
+  const unitLabel = isTudor ? '1C: The Tudors (AO1 — Breadth Essays)' : '2O: Germany 1918–1945 (AO1 — Depth Essays)';
+  const steps = isTudor ? [
+    ['[1] Introduction (~100–120w)', 'Define the key evaluative term (e.g. "secure", "crisis", "transformed"), outline both sides of the debate, and state a clear overall line of argument.'],
+    ['[2] Thematic Evidence', 'Organise by 3–4 clear themes (NEVER reign-by-reign narrative). Deploy precise Tudor dates, statutes, ministers, and rebellions across the whole date range.'],
+    ['[3] Balance & Counter-Evidence', 'Weigh the named factor against alternative causes or limits inside every theme, showing change and continuity across the period.'],
+    ['[4] Interim & Final Judgement', 'Close every paragraph with a 1–2 sentence interim judgement, then pull them into a decisive final conclusion weighing which factor mattered most.']
+  ] : [
+    ['[1] Introduction (~100–120w)', 'Define the key concept in the question (e.g. "stable", "terror", "total war"), outline both sides of the debate, and state a clear overall line of argument.'],
+    ['[2] Thematic Evidence', 'Organise by 3–4 clear themes (NEVER chronological storytelling). Deploy precise Germany 2O dates, laws, statistics, and social groups tightly anchored to the dates set.'],
+    ['[3] Balance & Counter-Evidence', 'Test the named factor against competing causes or counter-evidence inside every theme, showing how different groups or phases responded.'],
+    ['[4] Interim & Final Judgement', 'Close every paragraph with a 1–2 sentence interim judgement, then pull them into a decisive final conclusion weighing how factors interacted.']
+  ];
+  const starters = [
+    'To judge how far [statement], we need to consider [2–3 criteria].',
+    '[Factor X] was significant because it led to...',
+    'However, [Factor X] alone cannot explain..., as shown by...',
+    'Weighed against [Factor Y], [Factor X] mattered less/more because...'
+  ];
+  return `
+    <div style="background:var(--accent-soft);border-left:4px solid #4338ca;border-radius:10px;padding:12px 16px;margin-bottom:16px;">
+      <strong>🎯 AQA Section B Strategy — ${escHtml(unitLabel)} (2 × 25 Marks = 50 Marks)</strong><br>
+      <span style="font-size:13.5px;">Choose <strong>two</strong> questions from Questions 02, 03, and 04. Spend <strong>45 minutes per essay</strong> (<strong>56 minutes</strong> with +25% extra time). Organise <strong>thematically</strong> across the full date range — never write a chronological story!</span>
+    </div>
+
+    <h2 style="margin:0 0 8px;font-size:1.18em;">⏱️ Recommended Exam Pacing per Essay (Standard vs +25% Extra Time)</h2>
+    <div style="overflow-x:auto;margin-bottom:18px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+        <thead>
+          <tr style="background:var(--surface-2);text-align:left;">
+            <th style="padding:8px 10px;border:1px solid var(--border);">Stage</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">Standard (45 mins)</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">+25% Extra Time (56 mins)</th>
+            <th style="padding:8px 10px;border:1px solid var(--border);">What to Do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>1. Choose &amp; Plan</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">6 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Underline the exact date range &amp; command words; jot down 3–4 themes and your overall verdict.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>2. Introduction</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">6 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Define key terms, outline both sides of the debate, and state your nuanced argument (~100–120 words).</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>3. 3–4 Thematic Paragraphs</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">27–28 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">35 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">~8–9 mins per theme; weigh supporting and counter-evidence across the full date range + interim judgement.</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>4. Conclusion</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">4–5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">5 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Pull your interim judgements into a decisive final verdict (~80–100 words; no new facts).</td></tr>
+          <tr><td style="padding:8px 10px;border:1px solid var(--border);"><strong>5. Final Check</strong></td><td style="padding:8px 10px;border:1px solid var(--border);">3 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">4 mins</td><td style="padding:8px 10px;border:1px solid var(--border);">Check key dates, full coverage of the period, and clear links back to the exact question wording.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin:0 0 8px;font-size:1.18em;">🧭 The 4-Step Essay Structure (Band 5 Formula)</h2>
+    <div class="wl-steps-grid" style="margin-bottom:16px;">
+      ${steps.map(st => `<div class="wl-step-card"><h4>${st[0]}</h4><div>${st[1]}</div></div>`).join('')}
+    </div>
+
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;">
+      <strong style="color:var(--accent);">📖 High-Level Sentence Starters (Reference):</strong>
+      <ul style="margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;">
+        ${starters.map(s => `<li>${escHtml(s)}</li>`).join('')}
+      </ul>
+    </div>`;
+}
+
+function renderSecBBankHtml(filterYr) {
+  const isTudor = (STORE_KEY && STORE_KEY.indexOf('tudors') >= 0);
+  const allQs = APP_DATA.pastQuestions || [];
+  const filtered = allQs.map((q, origIdx) => ({ q, origIdx })).filter(x => filterYr === 'ALL' || x.q.yr === filterYr);
+  const y12Lbl = isTudor ? 'Y12 (1485–1547)' : 'Y12 (1918–34)';
+  const y13Lbl = isTudor ? 'Y13 (1547–1603)' : 'Y13 (1933–45)';
+  const isOv = (secBSubTab === 'overview');
+  return `
+    <div class="prose-card" id="ttsTarget">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div>
+          <span class="badge" style="background:#4338ca;color:#fff;font-weight:800;margin-bottom:6px;display:inline-block;">${isOv ? (isTudor ? 'AQA 1C Section B · AO1 Guide' : 'AQA 2O Section B · AO1 Guide') : ('SECTION B · 25-MARK ESSAYS (' + (isTudor ? 'AQA 7042/1C' : 'AQA 7042/2O') + ')')}</span>
+          <h1 style="margin:0 0 4px;font-size:1.45em;">📝 Section B Practice Bank (${allQs.length} Verified Past Essays)</h1>
+          <div style="font-size:.92em;color:var(--text-muted);">${isOv ? 'Review the Section B essay strategy and exam timings below, then switch to the Verified Past Essays tab to pick and draft any question in the Practice Studio.' : 'Filter by Year 12 or Year 13, pick any verified AQA past essay question, and click <strong>Draft →</strong> to plan and write it in the Practice Studio.'}</div>
+        </div>
+        ${!isOv ? `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn ${filterYr==='ALL'?'primary':''}" onclick="renderExams('ALL')">All (${allQs.length})</button>
+            <button class="pill-btn ${filterYr==='Y12'?'primary':''}" onclick="renderExams('Y12')">${y12Lbl}</button>
+            <button class="pill-btn ${filterYr==='Y13'?'primary':''}" onclick="renderExams('Y13')">${y13Lbl}</button>
+          </div>` : ''}
+      </div>
+
+      <div class="ps-type-bar">
+        <button class="ps-type-btn ${isOv?'active':''}" onclick="setSecBSub('overview')">📋 Overview &amp; Timing Guide</button>
+        <button class="ps-type-btn ${!isOv?'active':''}" onclick="setSecBSub('bank')">📚 Verified Past Essay Questions (${allQs.length})</button>
+      </div>
+
+      ${isOv ? renderSecBOverviewHtml(isTudor) : `
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Series</th><th>Q</th><th>Theme</th><th>Exact Section B Essay Question</th><th style="width:110px;">Practice</th></tr></thead>
+          <tbody>
+            ${filtered.map(({ q, origIdx }) => `
+              <tr>
+                <td><strong>${escHtml(q.year)}</strong></td>
+                <td>${escHtml(q.q)}</td>
+                <td><span class="badge">${escHtml(q.theme)}</span></td>
+                <td>${escHtml(q.prompt)}</td>
+                <td><button class="pill-btn" style="font-size:12px;padding:4px 10px;white-space:nowrap;" onclick="draftSecBInStudio(${origIdx})">✍️ Draft →</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`}
+    </div>`;
+}
+
 function renderExams(filterYr = 'ALL') {
   pqState.filterYr = filterYr;
-  document.getElementById('crumb').textContent = 'Exam Skills & Verified Past Questions';
+  document.getElementById('crumb').textContent = 'Exam Skills & Practice Banks';
   const hasPqCards = Array.isArray(APP_DATA.pastQuestionCards) && APP_DATA.pastQuestionCards.length > 0;
   const hasWl = !!APP_DATA.writingLab;
   const hasSecABank = Array.isArray(APP_DATA.secAPracticeBank) && APP_DATA.secAPracticeBank.length > 0;
+  const pqCnt = (APP_DATA.pastQuestions || []).length;
   const modeBar = `
     <div class="exam-mode-bar">
-      <button class="exam-mode-btn ${pqState.mode==='toolkit'?'active':''}" onclick="setExamMode('toolkit')">📚 Exam Toolkit &amp; Past Papers</button>
-      ${hasWl ? `<button class="exam-mode-btn ${pqState.mode==='writinglab'?'active':''}" onclick="setExamMode('writinglab')">🎓 A* Writing Lab (Models &amp; Section A)</button>` : ''}
+      <button class="exam-mode-btn ${(pqState.mode==='toolkit'||pqState.mode==='writinglab')?'active':''}" onclick="setExamMode('toolkit')">🧭 Technique &amp; Structure</button>
       ${hasSecABank ? `<button class="exam-mode-btn ${pqState.mode==='secabank'?'active':''}" onclick="setExamMode('secabank')">📜 Section A Practice Bank (${APP_DATA.secAPracticeBank.length} Sets)</button>` : ''}
+      <button class="exam-mode-btn ${pqState.mode==='secbbank'?'active':''}" onclick="setExamMode('secbbank')">📝 Section B Practice Bank (${pqCnt} Essays)</button>
       <button class="exam-mode-btn ${pqState.mode==='practice'?'active':''}" onclick="setExamMode('practice')">✍️ Practice Studio (.txt / .pdf)</button>
       ${hasPqCards ? `<button class="exam-mode-btn ${pqState.mode==='flashcards'?'active':''}" onclick="setExamMode('flashcards')">🃏 Past-Question Flashcards (${APP_DATA.pastQuestionCards.length})</button>` : ''}
     </div>`;
@@ -2614,8 +2814,12 @@ function renderExams(filterYr = 'ALL') {
     document.getElementById('app').innerHTML = modeBar + renderSecABankHtml(APP_DATA.secAPracticeBank);
     return;
   }
-  if (hasWl && pqState.mode === 'writinglab') {
-    document.getElementById('app').innerHTML = modeBar + renderWritingLabHtml(APP_DATA.writingLab);
+  if (pqState.mode === 'secbbank') {
+    document.getElementById('app').innerHTML = modeBar + renderSecBBankHtml(filterYr);
+    return;
+  }
+  if (pqState.mode === 'toolkit' || pqState.mode === 'writinglab') {
+    document.getElementById('app').innerHTML = modeBar + renderWritingLabHtml(APP_DATA.writingLab || {});
     return;
   }
 
