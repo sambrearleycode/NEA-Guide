@@ -2510,8 +2510,8 @@ function calcWc() {
   let w = parseInt(document.getElementById('wcTarget').value || 4200, 10);
   const n = parseInt(document.getElementById('wcThemes').value || 4, 10);
   let warn = '';
-  if (w > 4500) warn = '<p style="color:#dc2626;font-weight:800;">WARNING: Exceeding 4,500 words incurs a mandatory 5-mark AQA penalty!</p>';
-  else if (w < 3500) warn = '<p style="color:#d97706;font-weight:700;">Below the recommended 3,500-word AQA target range.</p>';
+  if (w > 4500) warn = '<p style="color:#7a3344;font-weight:800;">WARNING: Exceeding 4,500 words incurs a mandatory 5-mark AQA penalty!</p>';
+  else if (w < 3500) warn = '<p style="color:#8c6832;font-weight:700;">Below the recommended 3,500-word AQA target range.</p>';
   const intro = Math.round(w * 0.085);
   const conc = Math.round(w * 0.085);
   const perTheme = Math.round((w - intro - conc) / n);
@@ -2531,7 +2531,7 @@ function renderNeaChecklist() {
   const pct = Math.round((done / (items.length || 1)) * 100);
   document.getElementById('app').innerHTML = `
     <div class="stat-card" style="margin-bottom:18px;">
-      ${ringSVG(pct, '#059669')}
+      ${ringSVG(pct, '#3b6962')}
       <div class="stat-meta"><h3>NEA Pre-Submission Readiness</h3><div class="big">${done} / ${items.length} Checked (${pct}%)</div></div>
     </div>
     <div class="prose-card">
@@ -2613,7 +2613,7 @@ function exportNeaTrackerPdf() {
   state.neaComments = state.neaComments || {};
   const rows = subs.map(s => {
     const rag = state.rag[s.id] || 'none';
-    const badgeCol = rag==='green'?'#047857':(rag==='amber'?'#b45309':(rag==='red'?'#dc2626':'#64748b'));
+    const badgeCol = rag==='green'?'#3b6962':(rag==='amber'?'#8c6832':(rag==='red'?'#7a3344':'#64748b'));
     const mins = typeof formatDur === 'function' ? formatDur(timeLog[s.id] || 0) : '0m';
     const note = (state.neaComments[s.id] || '').trim();
     return `<tr><td><strong>${s.code}</strong> · ${escHtml(s.shortTitle)}</td><td style="font-weight:800;color:${badgeCol};text-transform:uppercase;">${rag==='none'?'—':rag}</td><td>${mins}</td><td style="white-space:pre-wrap;">${escHtml(note || '—')}</td></tr>`;
@@ -2643,7 +2643,7 @@ function renderNeaTracker() {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="pill-btn primary" onclick="downloadNeaTrackerTxt()">⬇ Download .txt</button>
-          <button class="pill-btn primary" style="background:#059669;border-color:#059669;" onclick="exportNeaTrackerPdf()">Print / Save .pdf</button>
+          <button class="pill-btn primary" style="background:#3b6962;border-color:#3b6962;" onclick="exportNeaTrackerPdf()">Print / Save .pdf</button>
         </div>
       </div>
 
@@ -2665,7 +2665,7 @@ function renderNeaTracker() {
 
       <div class="gm-kpis">
         <span class="gm-kpi-chip">Confident: ${greenCnt} / ${subs.length}</span>
-        <span class="gm-kpi-chip" style="${redCnt?'border-color:#ef4444;color:#dc2626;':''}">Flagged Need Help: ${redCnt}</span>
+        <span class="gm-kpi-chip" style="${redCnt?'border-color:#7a4455;color:#7a3344;':''}">Flagged Need Help: ${redCnt}</span>
         <span class="gm-kpi-chip">Pre-Submission Checks: ${chkDone} / ${items.length}</span>
       </div>
     </div>
@@ -2677,7 +2677,7 @@ function renderNeaTracker() {
         const mins = typeof formatDur === 'function' ? formatDur(timeLog[s.id] || 0) : '0m';
         const note = state.neaComments[s.id] || '';
         return `
-          <div class="ps-para-card" style="border-left-color:${rag==='green'?'#10b981':(rag==='amber'?'#f59e0b':(rag==='red'?'#ef4444':'var(--accent)'))};">
+          <div class="ps-para-card" style="border-left-color:${rag==='green'?'#3b6962':(rag==='amber'?'#8c6832':(rag==='red'?'#7a4455':'var(--accent)'))};">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <div>
                 <button class="sub-btn" style="padding:0;font-weight:800;font-size:15px;display:inline;" onclick="openSubtopic('${s.id}')">${s.code}. ${s.shortTitle}</button>
