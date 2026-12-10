@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Full Stop History · AQA A-Level History NEA (Component 3)</title>
+<link rel="icon" type="image/png" href="images/fsh_favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -340,12 +341,50 @@ body {
 .pq-idx-btn.done { border-color:#059669; color:#047857; background:#d1fae5; }
 .lightbox {
   position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
-  display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
 }
 .lightbox.open { display: flex; }
-.lightbox-inner { max-width: 960px; width: 100%; text-align: center; color: #f8fafc; }
+.lightbox-inner { max-width: 1120px; width: 100%; text-align: center; color: #f8fafc; position: relative; }
 .lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 .lightbox-cap { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #e2e8f0; }
+.svg-diagram, .flow-box, .econ-svg-box { position: relative; touch-action: manipulation; }
+.diag-zoom-btn {
+  position: absolute; top: 8px; right: 8px; z-index: 4;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+  font-family: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  cursor: zoom-in; opacity: .88; transition: opacity .15s, border-color .15s, color .15s;
+}
+.svg-diagram:hover .diag-zoom-btn, .flow-box:hover .diag-zoom-btn, .econ-svg-box:hover .diag-zoom-btn,
+.diag-zoom-btn:focus-visible { opacity: 1; border-color: var(--accent); color: var(--accent); }
+.lightbox-diag-card {
+  display: none; position: relative; max-width: 1100px; width: 100%; max-height: 84vh;
+  overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom;
+  background: var(--surface); color: var(--text); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 22px 24px 20px; text-align: left; cursor: default;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55); margin: 0 auto;
+}
+.lightbox-diag-card.show { display: block; }
+.lightbox-diag-card .diag-zoom-btn { display: none; }
+.lightbox-diag-card .svg-diagram,
+.lightbox-diag-card .flow-box,
+.lightbox-diag-card .econ-svg-box { margin: 0 !important; border: none !important; padding: 6px 2px !important; background: transparent !important; }
+.lightbox-diag-card .svg-diagram svg,
+.lightbox-diag-card .econ-svg-box svg { min-width: 680px; width: 100%; height: auto; }
+.lb-diag-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.lb-diag-hint { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.lb-diag-close {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+}
+.lb-diag-close:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width:600px) {
+  .lightbox { padding: 10px; }
+  .lightbox-diag-card { padding: 14px 12px; max-height: 88vh; }
+  .diag-zoom-btn { font-size: 10.5px; padding: 2px 7px; }
+}
 
 /* Comprehension Cards */
 .qa-card {
@@ -498,12 +537,96 @@ body {
 .gm-bar-fill { background: linear-gradient(90deg, #f59e0b, #10b981); height: 100%; transition: width .35s ease; }
 .gm-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
 .gm-kpi-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-weight: 700; color: var(--text); }
-.gm-trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 22px; }
-.gm-trophy { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 14px; opacity: .76; transition: all .15s; }
-.gm-trophy.unlocked { background: var(--surface); border-color: #f59e0b; box-shadow: 0 3px 12px rgba(245,158,11,.15); opacity: 1; }
-.gm-trophy-head { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
-.gm-trophy-icon { font-size: 24px; filter: grayscale(1); }
-.gm-trophy.unlocked .gm-trophy-icon { filter: none; }
+.gm-trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 13px; margin: 14px 0 22px; }
+.gm-trophy {
+  position: relative; overflow: hidden; background: var(--surface-2); border: 1.5px solid var(--border);
+  border-radius: 13px; padding: 14px 15px; opacity: .82; transition: all .2s ease;
+}
+.gm-trophy.tier-1, .gm-trophy.tier-2, .gm-trophy.tier-3, .gm-trophy.tier-4 {
+  background: var(--surface); opacity: 1;
+}
+.gm-trophy.tier-1 {
+  border: 2px solid #b86b35;
+  box-shadow: 0 3px 12px rgba(184, 107, 53, .18), inset 0 1px 0 rgba(229, 163, 107, .28);
+}
+.gm-trophy.tier-2 {
+  border: 2px solid #8a95a5;
+  box-shadow: 0 3px 13px rgba(100, 116, 139, .22), inset 0 1px 0 rgba(226, 232, 240, .42);
+}
+.gm-trophy.tier-3 {
+  border: 2.5px solid #d4a017;
+  box-shadow: 0 4px 16px rgba(212, 160, 23, .26), inset 0 1px 0 rgba(254, 240, 138, .45);
+}
+.gm-trophy.tier-4 {
+  border: 2.5px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+              linear-gradient(135deg, #38bdf8 0%, #e0f2fe 35%, #818cf8 70%, #22d3ee 100%) border-box;
+  box-shadow: 0 6px 24px rgba(56, 189, 248, .30), 0 0 0 1px rgba(125, 211, 252, .35);
+}
+.gm-trophy.tier-4::after {
+  content: ''; position: absolute; top: -40%; right: -25%; width: 70%; height: 180%;
+  background: linear-gradient(125deg, transparent 35%, rgba(186, 230, 253, .18) 50%, transparent 65%);
+  pointer-events: none;
+}
+.gm-trophy-head { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
+.gm-medal-badge {
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 2px solid var(--border); color: var(--text-muted);
+}
+.gm-medal-badge svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gm-trophy.tier-1 .gm-medal-badge { border-color: #b86b35; color: #9a5523; background: rgba(184, 107, 53, .12); }
+.gm-trophy.tier-2 .gm-medal-badge { border-color: #7c8798; color: #475569; background: rgba(148, 163, 184, .16); }
+.gm-trophy.tier-3 .gm-medal-badge { border-color: #d4a017; color: #9a6d07; background: rgba(234, 179, 8, .15); }
+.gm-trophy.tier-4 .gm-medal-badge {
+  border-color: #38bdf8; color: #0284c7;
+  background: linear-gradient(135deg, rgba(224, 242, 254, .65), rgba(165, 180, 252, .35));
+  box-shadow: 0 0 10px rgba(56, 189, 248, .40);
+}
+[data-theme="dark"] .gm-trophy.tier-1 .gm-medal-badge { color: #f3b178; }
+[data-theme="dark"] .gm-trophy.tier-2 .gm-medal-badge { color: #e2e8f0; }
+[data-theme="dark"] .gm-trophy.tier-3 .gm-medal-badge { color: #fde047; }
+[data-theme="dark"] .gm-trophy.tier-4 .gm-medal-badge { color: #7dd3fc; background: linear-gradient(135deg, rgba(14, 116, 144, .45), rgba(67, 56, 202, .45)); }
+.gm-trophy-meta { flex: 1; min-width: 0; }
+.gm-trophy-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gm-tier-pill {
+  font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); background: var(--surface-2);
+}
+.gm-tier-pill.t1 { background: rgba(184, 107, 53, .14); border-color: #b86b35; color: #8c4518; }
+.gm-tier-pill.t2 { background: rgba(148, 163, 184, .18); border-color: #7c8798; color: #475569; }
+.gm-tier-pill.t3 { background: rgba(234, 179, 8, .17); border-color: #ca8a04; color: #854d0e; }
+.gm-tier-pill.t4 { background: linear-gradient(135deg, #0f172a, #1e3a8a); border-color: #38bdf8; color: #bae6fd; box-shadow: 0 0 8px rgba(56, 189, 248, .35); }
+[data-theme="dark"] .gm-tier-pill.t1 { color: #f3b178; }
+[data-theme="dark"] .gm-tier-pill.t2 { color: #e2e8f0; }
+[data-theme="dark"] .gm-tier-pill.t3 { color: #fde047; }
+.gm-pips-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.gm-pips { display: inline-flex; align-items: center; gap: 6px; }
+.gm-pip {
+  width: 11px; height: 11px; border-radius: 50%; display: inline-block;
+  background: transparent; border: 1.5px solid var(--border); box-sizing: border-box;
+}
+.gm-pip.lit-1 { background: linear-gradient(135deg, #e5a36b, #a45622); border-color: #8c4518; }
+.gm-pip.lit-2 { background: linear-gradient(135deg, #f1f5f9, #8d99a8); border-color: #64748b; }
+.gm-pip.lit-3 { background: linear-gradient(135deg, #fef08a, #ca8a04); border-color: #9a6d07; }
+.gm-pip.lit-4 { background: linear-gradient(135deg, #e0f2fe, #38bdf8 55%, #818cf8); border-color: #0284c7; box-shadow: 0 0 7px rgba(56, 189, 248, .75); }
+.fsh-sidebar-logo {
+  display: block; width: 100%; max-width: 212px; height: auto;
+  background: transparent !important; border: none !important; margin: 0 0 6px;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .32));
+}
+.fsh-logo-for-light { display: none; }
+[data-theme="cream"] .fsh-logo-for-dark,
+[data-theme="blue"] .fsh-logo-for-dark,
+[data-theme="sage"] .fsh-logo-for-dark { display: none; }
+[data-theme="cream"] .fsh-logo-for-light,
+[data-theme="blue"] .fsh-logo-for-light,
+[data-theme="sage"] .fsh-logo-for-light { display: block; filter: none; }
+.fsh-hero-logo {
+  display: block; width: min(440px, 88%); max-width: 100%; height: auto;
+  background: transparent !important; border: none !important; margin: 0 auto 14px;
+  filter: drop-shadow(0 3px 16px rgba(0, 0, 0, .45));
+}
 .gm-time-row { display: grid; grid-template-columns: 220px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
 @media (max-width:640px) { .gm-time-row { grid-template-columns: 1fr 56px; } .gm-time-bar-wrap { grid-column: 1 / -1; } }
 .gm-time-bar-wrap { background: var(--surface-2); height: 10px; border-radius: 999px; overflow: hidden; }
@@ -1750,16 +1873,17 @@ input[type="range"]::-moz-range-thumb {
 </head>
 <body>
 <div id="reading-ruler"></div>
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+<div class="lightbox" id="lightbox" onclick="if(event.target===this||event.target.classList.contains('lightbox-inner'))closeLightbox()">
   <div class="lightbox-inner">
-    <img id="lbImg" src="" alt="">
+    <img id="lbImg" src="" alt="" onclick="closeLightbox()">
+    <div id="lbDiagWrap" class="lightbox-diag-card" onclick="event.stopPropagation()"></div>
     <div class="lightbox-cap" id="lbCap"></div>
   </div>
 </div>
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <div class="brand-badge">Full Stop History<span style="color:#e5c882;">.</span></div>
+    <div class="brand-badge"><img class="fsh-sidebar-logo fsh-logo-for-dark" src="images/fsh_logo_light.png" alt="Full Stop History" onerror="this.outerHTML='Full Stop History.'"><img class="fsh-sidebar-logo fsh-logo-for-light" src="images/fsh_logo_dark.png" alt="Full Stop History" onerror="this.style.display='none'"></div>
     <h2 class="sidebar-title">AQA A-Level · Component 3<br>Historical Investigation (NEA)</h2>
     <div class="yr-toggle" id="yrToggle">
       <button class="yr-btn active" data-yr="ALL">All</button>
@@ -1938,7 +2062,7 @@ function renderDashboard(ragOnly = 'ALL') {
 
   let html = `
     <div class="hero-card" style="text-align:center;">
-      <div class="fsh-brand">Full Stop History<span class="fsh-dot">.</span></div>
+      <img class="fsh-hero-logo" src="images/fsh_logo_light.png" alt="Full Stop History" onerror="this.outerHTML='Full Stop History.'">
       <div class="osh-hero-rule"></div>
       <div class="fsh-course-kicker">AQA A-Level · Component 3 (7042/3)</div>
       <h1 class="fsh-subject-title">Historical Investigation (NEA) &amp; Research Companion</h1>
@@ -1949,6 +2073,7 @@ function renderDashboard(ragOnly = 'ALL') {
         <button class="pill-btn osh-cta-glass" onclick="openView('tracker')">Progress &amp; Support Log</button>
         <button class="pill-btn osh-cta-glass" onclick="openView('tools')">Footnote &amp; Word-Count Tools</button>
         <button class="pill-btn osh-cta-glass" onclick="openView('checklist')">Pre-Submission Audit</button>
+        <button class="pill-btn osh-cta-glass" onclick="openPrintRevisionGuide()">Print Friendly Revision Guide</button>
       </div>
     </div>
     ${stageBannerHtml}
@@ -2229,18 +2354,112 @@ function markFc(subId, realIdx, gotIt) {
   }
 }
 
+function closeLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (lb) lb.classList.remove('open');
+  const dw = document.getElementById('lbDiagWrap');
+  if (dw) { dw.classList.remove('show'); dw.innerHTML = ''; }
+}
 function openLightbox(src, cap) {
-  document.getElementById('lbImg').src = src;
-  document.getElementById('lbCap').textContent = cap;
+  const img = document.getElementById('lbImg');
+  const dw = document.getElementById('lbDiagWrap');
+  if (dw) { dw.classList.remove('show'); dw.innerHTML = ''; }
+  if (img) { img.style.display = ''; img.src = src; }
+  document.getElementById('lbCap').textContent = cap || '';
   document.getElementById('lightbox').classList.add('open');
 }
+function openDiagramLightbox(el) {
+  if (!el) return;
+  const img = document.getElementById('lbImg');
+  const dw = document.getElementById('lbDiagWrap');
+  if (!dw) return;
+  if (img) { img.style.display = 'none'; img.src = ''; }
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll('.diag-zoom-btn').forEach(b => b.remove());
+  if (clone.id) clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  clone.querySelectorAll('.econ-tab').forEach(btn => {
+    btn.onclick = function () {
+      const box = btn.closest('.flow-box, .econ-box') || dw;
+      const tid = btn.dataset.tab;
+      box.querySelectorAll('.econ-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tid));
+      box.querySelectorAll('.econ-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tid));
+    };
+  });
+  const titleEl = clone.querySelector('.svg-title, .flow-root, .econ-title');
+  const titleTxt = titleEl ? titleEl.textContent.trim().slice(0, 90) : 'Infographic';
+  dw.innerHTML = `<div class="lb-diag-topbar"><span class="lb-diag-hint">Expanded View · Pinch or scroll to inspect · Tap outside or Close to return</span><button type="button" class="lb-diag-close" onclick="closeLightbox()">&times; Close</button></div>`;
+  dw.appendChild(clone);
+  dw.classList.add('show');
+  document.getElementById('lbCap').textContent = titleTxt;
+  document.getElementById('lightbox').classList.add('open');
+}
+function enhanceZoomableInfographics() {
+  const appEl = document.getElementById('app');
+  if (!appEl) return;
+  appEl.querySelectorAll('.svg-diagram, .flow-box, .econ-svg-box').forEach(box => {
+    if (box.closest('#lbDiagWrap')) return;
+    if (box.dataset.zoomWired === '1') return;
+    box.dataset.zoomWired = '1';
+    if (!box.querySelector(':scope > .diag-zoom-btn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'diag-zoom-btn';
+      btn.title = 'Double-tap box or click to enlarge';
+      btn.textContent = '+ Zoom In';
+      btn.onclick = function (e) { e.stopPropagation(); openDiagramLightbox(box); };
+      box.insertBefore(btn, box.firstChild);
+    }
+  });
+}
+(function setupDiagramDoubleTap() {
+  let lastTapTime = 0;
+  let lastTapX = 0;
+  let lastTapY = 0;
+  let lastTapTarget = null;
+  document.addEventListener('dblclick', e => {
+    if (e.target.closest('#lbDiagWrap') || e.target.closest('button, a, input, select, textarea, summary')) return;
+    const box = e.target.closest('#app .svg-diagram, #app .flow-box, #app .econ-svg-box');
+    if (box) { e.preventDefault(); openDiagramLightbox(box); }
+  });
+  document.addEventListener('touchend', e => {
+    if (e.changedTouches.length !== 1 || e.touches.length > 0) return;
+    if (e.target.closest('#lbDiagWrap') || e.target.closest('button, a, input, select, textarea, summary')) return;
+    const box = e.target.closest('#app .svg-diagram, #app .flow-box, #app .econ-svg-box');
+    if (!box) { lastTapTime = 0; return; }
+    const t = e.changedTouches[0];
+    const now = Date.now();
+    const dt = now - lastTapTime;
+    const dist = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY);
+    if (dt > 0 && dt <= 340 && dist <= 36 && lastTapTarget === box) {
+      lastTapTime = 0;
+      lastTapTarget = null;
+      e.preventDefault();
+      openDiagramLightbox(box);
+    } else {
+      lastTapTime = now;
+      lastTapX = t.clientX;
+      lastTapY = t.clientY;
+      lastTapTarget = box;
+    }
+  }, { passive: false });
+  if (typeof MutationObserver !== 'undefined') {
+    window.addEventListener('DOMContentLoaded', () => {
+      const appEl = document.getElementById('app');
+      if (appEl) {
+        new MutationObserver(() => enhanceZoomableInfographics()).observe(appEl, { childList: true, subtree: true });
+      }
+      enhanceZoomableInfographics();
+    });
+  }
+})();
 function switchEconTab(groupId, tabId) {
   const wrap = document.getElementById(groupId);
   if (!wrap) return;
   wrap.querySelectorAll('.econ-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
   wrap.querySelectorAll('.econ-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tabId));
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 function openPracticeStudio() {
   if (typeof igExamTab !== 'undefined') igExamTab = 'practice';
@@ -2254,8 +2473,11 @@ function openView(type) {
   currentView = { type };
   document.getElementById('sidebar').classList.remove('open');
   renderNav();
-  if (type === 'ww2atlas' || type === 'europemap' || type === 'ww2map' || type === 'cwmap') {
-    if (!state.visitedAtlas) { state.visitedAtlas = true; save(); checkGamificationMilestones(); }
+  if (/map|atlas/i.test(type)) {
+    state.visitedAtlas = true;
+    state.atlasVisits = (state.atlasVisits || 0) + 1;
+    save();
+    checkGamificationMilestones();
   }
   if (type === 'dashboard') renderDashboard();
   else if (type === 'progress') renderProgress();
@@ -2700,10 +2922,10 @@ function renderTimeline() {
     <div class="prose-card" id="ttsTarget">
       <h1 style="margin-top:0;">Master Chronological Timeline (1918–1945)</h1>
       <h3>Official 2026–2027 NEA Milestones &amp; Deadlines</h3>
-      ${APP_DATA.timelineY12}
+      ${String(APP_DATA.timelineY12 || '').replace(/\u000b/g, '<br>')}
       <hr style="border:none;border-top:1px solid var(--border);margin:26px 0;">
       <h3>Critical Regulatory Deadlines Summary</h3>
-      ${APP_DATA.timelineY13}
+      ${String(APP_DATA.timelineY13 || '').replace(/\u000b/g, '<br>')}
     </div>`;
 }
 
@@ -8017,59 +8239,87 @@ function calcStudyStreak(days) {
   while (set.has(fmt(d))) { streak++; d.setDate(d.getDate() - 1); }
   return streak;
 }
+const TROPHY_SVGS = {
+  time: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  streak: '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+  perfect: '<svg viewBox="0 0 24 24"><polygon points="12 2 15 8.5 22 9.3 17 14 18.3 21 12 17.7 5.7 21 7 14 2 9.3 9 8.5 12 2"/></svg>',
+  cards: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="16" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v14"/></svg>',
+  rag: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+  themes: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8"/></svg>',
+  atlas: '<svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+  craft: '<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+};
+const TIER_NAMES = ['Unclaimed', 'Bronze', 'Silver', 'Gold', 'Platinum'];
+const TIER_XP_CUM = [0, 25, 75, 150, 250];
+const TIER_XP_STEP = [0, 25, 50, 75, 100];
+
 function computeGamification() {
   const subs = APP_DATA.subtopics || [];
+  const subCnt = Math.max(1, subs.length);
+  const totalFc = subs.reduce((a, s) => a + ((s.flashcards && s.flashcards.length) || 0), 0);
   const timeLog = state.timeLog || {};
   const totalSecs = Object.values(timeLog).reduce((a, b) => a + (Number(b) || 0), 0);
   const totalMins = Math.floor(totalSecs / 60);
   const streak = calcStudyStreak(state.studyDays || []);
   const quizzesPassed = subs.filter(s => state.quizScores[s.id] && state.quizScores[s.id].best >= 75).length;
-  const perfectQuiz = subs.some(s => state.quizScores[s.id] && state.quizScores[s.id].best === 100);
+  const perfectQuizzes = subs.filter(s => state.quizScores[s.id] && state.quizScores[s.id].best === 100).length;
   const greenCnt = subs.filter(s => state.rag[s.id] === 'green').length;
   const subFcMastered = Object.values(state.fcMastered || {}).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
   const vocabMastered = Object.values(state.vocabMastered || {}).filter(Boolean).length;
   const pqMastered = Object.values(state.pqMastered || {}).filter(Boolean).length;
   const totalCardsMastered = subFcMastered + vocabMastered + pqMastered;
   const resDone = Object.values(state.resChecked || {}).filter(Boolean).length;
+  const atlasVisits = Math.max(state.atlasVisits || 0, state.visitedAtlas ? 1 : 0);
 
   const themeSecs = {};
   subs.forEach(s => { themeSecs[s.themeId] = (themeSecs[s.themeId] || 0) + (timeLog[s.id] || 0); });
   const themesStudied = Object.values(themeSecs).filter(sec => sec >= 300).length;
-  const targetThemes = Math.min(4, (APP_DATA.themes || []).length || 4);
+  const thCnt = Math.max(1, (APP_DATA.themes || []).length);
 
-  const hasExtras = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0) ||
-                    (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0);
-  const craftCur = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
-    ? resDone : (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0 ? vocabMastered : quizzesPassed);
-  const craftGoal = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
-    ? 3 : (Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0 ? 15 : 10);
-  const craftTitle = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
-    ? 'Wider Reader' : (hasExtras ? 'Vocabulary Virtuoso' : 'Exam Veteran');
-  const craftDesc = (Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0)
-    ? 'Explore & tick off 3 Additional Resources' : (hasExtras ? 'Master 15 Glossary Vocabulary cards' : 'Pass 10 sub-topic quizzes at 75%+');
+  const hasRes = Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length > 0;
+  const hasGl = Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length > 0;
+  const resTotal = hasRes ? APP_DATA.additionalResources.length : 25;
+  const glTotal = hasGl ? APP_DATA.glossaryItems.length : 60;
+  const craftCur = hasRes ? resDone : (hasGl ? vocabMastered : quizzesPassed);
+  const craftTitle = hasRes ? 'Wider Reader' : (hasGl ? 'Vocabulary Virtuoso' : 'Exam Veteran');
+  const craftDesc = hasRes ? 'Tick off wider reading, podcasts & documentaries' : (hasGl ? 'Master glossary vocabulary flashcards' : 'Pass sub-topic quizzes across the course');
+  const craftGoals = hasRes
+    ? [3, 8, 16, Math.max(20, Math.min(35, resTotal))]
+    : (hasGl ? [10, 25, 45, Math.max(50, glTotal)] : [3, 8, 16, subCnt]);
 
-  const trophies = [
-    { id:'t_15m',    icon:'', name:'First Steps',           desc:'Log 15 minutes of active revision',            cur: totalMins,          goal: 15 },
-    { id:'t_60m',    icon:'', name:'Focused Scholar',       desc:'Log 1 full hour of active revision',           cur: totalMins,          goal: 60 },
-    { id:'t_180m',   icon:'', name:'Dedicated Historian',   desc:'Log 3 hours of active revision',               cur: totalMins,          goal: 180 },
-    { id:'t_600m',   icon:'', name:'Master of the Archive', desc:'Log 10 hours of active revision',              cur: totalMins,          goal: 600 },
-    { id:'t_str3',   icon:'', name:'3-Day Study Streak',    desc:'Revise actively on 3 consecutive days',        cur: streak,             goal: 3 },
-    { id:'t_str7',   icon:'', name:'7-Day Revision Streak', desc:'Revise actively on 7 consecutive days',        cur: streak,             goal: 7 },
-    { id:'t_q1',     icon:'', name:'First Quiz Victory',    desc:'Score 75%+ on your first sub-topic quiz',      cur: quizzesPassed,      goal: 1 },
-    { id:'t_q5',     icon:'', name:'Quiz Sharpshooter',     desc:'Score 75%+ on 5 different sub-topic quizzes',  cur: quizzesPassed,      goal: 5 },
-    { id:'t_q100',   icon:'', name:'Flawless Recall',       desc:'Achieve 100% on any sub-topic quiz',           cur: perfectQuiz ? 1 : 0, goal: 1 },
-    { id:'t_fc25',   icon:'', name:'Card Apprentice',       desc:'Master 25 flashcards across any decks',        cur: totalCardsMastered, goal: 25 },
-    { id:'t_fc100',  icon:'', name:'Flashcard Virtuoso',    desc:'Master 100 flashcards across any decks',       cur: totalCardsMastered, goal: 100 },
-    { id:'t_rag5',   icon:'', name:'Confidence Builder',    desc:'Rate 5 sub-topics Green (RAG confident)',      cur: greenCnt,           goal: 5 },
-    { id:'t_themes', icon:'', name:'Theme All-Rounder',     desc:`Spend 5+ mins in ${targetThemes} different themes`, cur: themesStudied, goal: targetThemes },
-    { id:'t_atlas',  icon:'', name:'Historical Cartographer', desc:'Explore the Interactive Map / WWII Atlas',   cur: state.visitedAtlas ? 1 : 0, goal: 1 },
-    { id:'t_craft',  icon:'', name: craftTitle,             desc: craftDesc,                                      cur: craftCur,           goal: craftGoal }
-  ].map(t => Object.assign(t, { unlocked: t.cur >= t.goal }));
+  const defs = [
+    { id:'t_time', svg:TROPHY_SVGS.time, name:'Focused Scholar', desc:'Log active revision time (1h / 3h / 9h / 27h)', cur:totalMins, goals:[60, 180, 540, 1620], labels:['1h','3h','9h','27h'] },
+    { id:'t_streak', svg:TROPHY_SVGS.streak, name:'Study Streak', desc:'Revise actively on consecutive days', cur:streak, goals:[3, 7, 14, 30], labels:['3d','7d','14d','30d'] },
+    { id:'t_quiz', svg:TROPHY_SVGS.quiz, name:'Quiz Sharpshooter', desc:'Score 75%+ across sub-topic quizzes', cur:quizzesPassed, goals:[1, 5, Math.min(12, Math.max(6, Math.floor(subCnt*0.5))), subCnt] },
+    { id:'t_perfect', svg:TROPHY_SVGS.perfect, name:'Flawless Recall', desc:'Achieve 100% on sub-topic quizzes', cur:perfectQuizzes, goals:[1, 4, Math.min(10, Math.max(5, Math.floor(subCnt*0.4))), subCnt] },
+    { id:'t_fc', svg:TROPHY_SVGS.cards, name:'Flashcard Virtuoso', desc:'Master flashcards across any decks', cur:totalCardsMastered, goals:[25, 100, 225, Math.max(250, totalFc)] },
+    { id:'t_rag', svg:TROPHY_SVGS.rag, name:'Confidence Builder', desc:'Rate sub-topics Green (RAG confident)', cur:greenCnt, goals:[3, 8, Math.min(16, Math.max(10, Math.floor(subCnt*0.65))), subCnt] },
+    { id:'t_themes', svg:TROPHY_SVGS.themes, name:'Theme All-Rounder', desc:'Spend 5+ mins across course themes', cur:themesStudied, goals:[Math.min(2, thCnt), Math.max(2, Math.ceil(thCnt/2)), Math.max(2, thCnt-1), thCnt] },
+    { id:'t_atlas', svg:TROPHY_SVGS.atlas, name:'Historical Cartographer', desc:'Explore Interactive Maps & Atlases', cur:atlasVisits, goals:[1, 3, 6, 12] },
+    { id:'t_craft', svg:TROPHY_SVGS.craft, name:craftTitle, desc:craftDesc, cur:craftCur, goals:craftGoals }
+  ];
 
-  const unlockedCount = trophies.filter(t => t.unlocked).length;
+  const trophies = defs.map(d => {
+    let tier = 0;
+    for (let k = 0; k < 4; k++) { if (d.cur >= d.goals[k]) tier = k + 1; }
+    const nextGoal = tier < 4 ? d.goals[tier] : d.goals[3];
+    const prevGoal = tier > 0 ? d.goals[tier - 1] : 0;
+    const pct = tier >= 4 ? 100 : Math.min(100, Math.max(0, Math.round(((d.cur - prevGoal) / Math.max(1, nextGoal - prevGoal)) * 100)));
+    const nextLbl = d.labels ? d.labels[Math.min(3, tier)] : String(nextGoal);
+    const curLbl = (d.id === 't_time') ? formatDur(totalSecs) : String(d.cur);
+    return Object.assign({}, d, {
+      tier, unlocked: tier > 0, tierName: TIER_NAMES[tier], tierXP: TIER_XP_CUM[tier],
+      nextGoal, nextLbl, curLbl, pct
+    });
+  });
+
+  const unlockedCount = trophies.filter(t => t.tier >= 1).length;
+  const tiersEarned = trophies.reduce((a, t) => a + t.tier, 0);
+  const trophyBonusXP = trophies.reduce((a, t) => a + t.tierXP, 0);
   const quizCorrectXP = Math.max((state.quizCorrectTotal || 0) * 2, quizzesPassed * 15);
   const totalXP = (totalMins * 2) + quizCorrectXP + (quizzesPassed * 15) + (totalCardsMastered * 2)
-                + (resDone * 10) + (greenCnt * 5) + ((state.studyDays || []).length * 10) + (unlockedCount * 25);
+                + (resDone * 10) + (greenCnt * 5) + ((state.studyDays || []).length * 10) + trophyBonusXP;
 
   const ranks = getCourseRanks();
   let rankIdx = 0;
@@ -8083,7 +8333,7 @@ function computeGamification() {
     : 100;
   const xpToNext = nextRank ? Math.max(0, nextRank.xp - totalXP) : 0;
 
-  return { totalXP, totalSecs, totalMins, streak, rank, rankIdx, nextRank, pctToNext, xpToNext, trophies, unlockedCount, ranks };
+  return { totalXP, totalSecs, totalMins, streak, rank, rankIdx, nextRank, pctToNext, xpToNext, trophies, unlockedCount, tiersEarned, maxTiers: trophies.length * 4, ranks };
 }
 
 function showGmToast(msg) {
@@ -8098,15 +8348,24 @@ function checkGamificationMilestones() {
   const g = computeGamification();
   state.seenTrophies = state.seenTrophies || [];
   let changed = false;
-  const newT = g.trophies.filter(t => t.unlocked && !state.seenTrophies.includes(t.id));
-  if (newT.length) {
-    newT.forEach(t => state.seenTrophies.push(t.id));
-    showGmToast(`<strong>Trophy Unlocked!</strong><br>${newT[0].icon} ${newT[0].name} (+25 XP)`);
-    changed = true;
+  const newAwards = [];
+  g.trophies.forEach(t => {
+    for (let k = 1; k <= t.tier; k++) {
+      const key = `${t.id}_t${k}`;
+      if (!state.seenTrophies.includes(key)) {
+        state.seenTrophies.push(key);
+        newAwards.push({ t, tier: k, xp: TIER_XP_STEP[k] });
+        changed = true;
+      }
+    }
+  });
+  if (newAwards.length) {
+    const latest = newAwards[newAwards.length - 1];
+    showGmToast(`<strong>${TIER_NAMES[latest.tier]} Medal Unlocked!</strong><br>${latest.t.name} (+${latest.xp} XP)`);
   }
   if (g.rankIdx > (state.lastRankIdx || 0)) {
     state.lastRankIdx = g.rankIdx;
-    showGmToast(`<strong>⬆ Rank Up! Level ${g.rankIdx+1} / ${g.ranks.length}</strong><br>${g.rank.icon} ${g.rank.title}`);
+    showGmToast(`<strong>Rank Up! Level ${g.rankIdx+1} / ${g.ranks.length}</strong><br>${g.rank.title}`);
     changed = true;
   }
   if (changed) save();
@@ -8123,7 +8382,7 @@ function renderDashRankBanner() {
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
             <span class="gm-rank-pill">${g.rank.icon} Rank ${g.rankIdx+1}/${g.ranks.length}: ${g.rank.title}</span>
-            <span class="badge" style="font-weight:800;">⭐ ${g.totalXP} XP</span>
+            <span class="badge" style="font-weight:800;">${g.totalXP} XP</span>
           </div>
           <div style="font-size:13px;color:var(--text-muted);">${g.rank.desc}</div>
         </div>
@@ -8137,7 +8396,7 @@ function renderDashRankBanner() {
       <div class="gm-kpis">
         <span class="gm-kpi-chip">Active Study: ${formatDur(g.totalSecs)}</span>
         <span class="gm-kpi-chip">Streak: ${g.streak} day${g.streak===1?'':'s'}</span>
-        <span class="gm-kpi-chip">Trophies: ${g.unlockedCount} / ${g.trophies.length}</span>
+        <span class="gm-kpi-chip">Medals: ${g.tiersEarned} / ${g.maxTiers} Tiers</span>
       </div>
     </div>`;
 }
@@ -8176,6 +8435,8 @@ function renderProgress() {
       </div>`;
   });
 
+  const roman = ['','I','II','III','IV'];
+
   document.getElementById('app').innerHTML = `
     <div class="prose-card" style="margin-bottom:18px;" id="ttsTarget">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
@@ -8187,37 +8448,45 @@ function renderProgress() {
         <button class="pill-btn primary" onclick="openProgressReport()">Print / Copy Revision Report</button>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px;flex-wrap:wrap;gap:6px;">
-        <span>⭐ <strong>${g.totalXP} XP</strong> · ${nextText}</span>
+        <span><strong>${g.totalXP} XP</strong> · ${nextText}</span>
         <strong>${g.pctToNext}%</strong>
       </div>
       <div class="gm-bar-track"><div class="gm-bar-fill" style="width:${g.pctToNext}%;"></div></div>
       <div class="gm-kpis">
         <span class="gm-kpi-chip">Total Active Time: ${formatDur(g.totalSecs)}</span>
         <span class="gm-kpi-chip">Study Streak: ${g.streak} day${g.streak===1?'':'s'}</span>
-        <span class="gm-kpi-chip">Trophies Unlocked: ${g.unlockedCount} / ${g.trophies.length}</span>
+        <span class="gm-kpi-chip">Trophies Started: ${g.unlockedCount} / ${g.trophies.length} (${g.tiersEarned} / ${g.maxTiers} Tiers)</span>
       </div>
       <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted);">
-        <strong>How XP is earned:</strong> +2 XP/active minute (progressive ranks from ${(STORE_KEY && STORE_KEY.indexOf('igcse') >= 0) ? '35m to 100m' : '50m to 150m'}) · +2 XP/correct quiz answer (+15 XP for 75%+) · +2 XP/flashcard or glossary card mastered · +5 XP/Green RAG · +10 XP/study day or resource logged · +25 XP/trophy unlocked.
+        <strong>How XP is earned:</strong> +2 XP/active minute · +2 XP/correct quiz answer (+15 XP for 75%+) · +2 XP/flashcard or glossary card mastered · +5 XP/Green RAG · +10 XP/study day or resource · +25/+50/+75/+100 XP per Bronze, Silver, Gold &amp; Platinum trophy tier.
       </div>
     </div>
 
     <div class="prose-card" style="margin-bottom:18px;">
-      <h2 style="margin:0 0 4px;">Trophy Cabinet (${g.unlockedCount} / ${g.trophies.length} Unlocked)</h2>
-      <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">Each unlocked trophy awards a <strong>+25 XP</strong> bonus towards your next rank!</p>
+      <h2 style="margin:0 0 4px;">Trophy Cabinet (${g.tiersEarned} / ${g.maxTiers} Medal Tiers Earned)</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-muted);">Every trophy cycles through <strong>Bronze (+25 XP) → Silver (+50 XP) → Gold (+75 XP) → Platinum (+100 XP)</strong>. Each earned pip keeps its metal colour permanently.</p>
       <div class="gm-trophy-grid">
         ${g.trophies.map(t => {
-          const pct = Math.min(100, Math.round((t.cur / t.goal) * 100));
+          const pips = [1,2,3,4].map(k => `<span class="gm-pip ${t.tier >= k ? 'lit-' + k : ''}" title="${TIER_NAMES[k]}: ${t.labels ? t.labels[k-1] : t.goals[k-1]}"></span>`).join('');
+          const badgeTxt = t.tier === 0 ? 'Unclaimed' : (t.tier === 4 ? `★ IV · Platinum` : `${roman[t.tier]} · ${t.tierName}`);
+          const progTxt = t.tier >= 4 ? `Max Tier Reached (+${t.tierXP} XP)` : `Next (${TIER_NAMES[t.tier+1]}): ${t.curLbl} / ${t.nextLbl}`;
           return `
-            <div class="gm-trophy ${t.unlocked?'unlocked':''}">
+            <div class="gm-trophy tier-${t.tier}">
               <div class="gm-trophy-head">
-                <span class="gm-trophy-icon">${t.icon}</span>
-                <div>
-                  <div style="font-weight:800;font-size:14px;">${t.name}</div>
-                  <div style="font-size:11.5px;font-weight:700;color:${t.unlocked?'#059669':'var(--text-muted)'};">${t.unlocked ? '✓ Unlocked (+25 XP)' : `${Math.min(t.cur, t.goal)} / ${t.goal}`}</div>
+                <span class="gm-medal-badge">${t.svg}</span>
+                <div class="gm-trophy-meta">
+                  <div class="gm-trophy-top">
+                    <div style="font-weight:800;font-size:14px;">${t.name}</div>
+                    <span class="gm-tier-pill t${t.tier}">${badgeTxt}</span>
+                  </div>
+                  <div class="gm-pips-row">
+                    <div class="gm-pips">${pips}</div>
+                    <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${progTxt}</span>
+                  </div>
                 </div>
               </div>
-              <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">${t.desc}</div>
-              <div class="gm-bar-track" style="height:6px;margin:0;"><div class="gm-bar-fill" style="width:${pct}%;"></div></div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:7px;">${t.desc}</div>
+              <div class="gm-bar-track" style="height:6px;margin:0;"><div class="gm-bar-fill" style="width:${t.pct}%;"></div></div>
             </div>`;
         }).join('')}
       </div>
@@ -8235,11 +8504,11 @@ function renderProgress() {
       <div class="gm-ladder">
         ${g.ranks.map((r, i) => {
           const cls = i === g.rankIdx ? 'current' : (i < g.rankIdx ? 'reached' : '');
-          const tag = i === g.rankIdx ? '⭐ Current Rank' : (i < g.rankIdx ? '✓ Unlocked' : `${r.xp} XP`);
+          const tag = i === g.rankIdx ? 'Current Rank' : (i < g.rankIdx ? 'Unlocked' : `${r.xp} XP`);
           return `
             <div class="gm-tier ${cls}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
-                <strong>${i+1}. ${r.icon} ${r.title}</strong>
+                <strong>${i+1}. ${r.title}</strong>
                 <span style="font-size:11px;font-weight:800;color:${i<=g.rankIdx?'#059669':'var(--text-muted)'};">${tag}</span>
               </div>
               <div style="font-size:12px;color:var(--text-muted);">${r.desc}</div>
@@ -8247,6 +8516,1432 @@ function renderProgress() {
         }).join('')}
       </div>
     </div>`;
+}
+
+function cleanPrintSubtopicHtml(rawHtml) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = String(rawHtml || '').replace(/\u000b/g, '<br>');
+  tmp.querySelectorAll('.ww2-cta, .gww2-cta, .kq-subq-panel, .kq-signpost, .diag-zoom-btn, .econ-tabs, button').forEach(el => el.remove());
+  tmp.querySelectorAll('.econ-pane').forEach(p => { p.style.display = 'block'; p.classList.add('active'); });
+  return tmp.innerHTML;
+}
+
+function buildPrintRevisionGuideHtml(scope = 'ALL') {
+  const isIgcse = !!(STORE_KEY && STORE_KEY.indexOf('igcse') >= 0);
+  const isNea = !!(STORE_KEY && STORE_KEY.indexOf('nea') >= 0);
+  const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  let logoDark = 'images/fsh_logo_dark.png';
+  try { logoDark = new URL('images/fsh_logo_dark.png', location.href).href; } catch(e) {}
+  const allSubs = APP_DATA.subtopics || [];
+  const subs = scope === 'ALL' ? allSubs : allSubs.filter(s => s.yr === scope);
+  const scopeLabel = scope === 'ALL' ? 'Full Course Revision Guide' : (scope === 'GER' ? 'Germany Depth Study (1918–1945)' : (scope === 'IR' ? 'International Relations (1919–1989)' : (scope + ' Section')));
+
+  // 1. Timeline Section
+  let timelineHtml = '';
+  if (scope === 'ALL' || scope === 'Y12' || scope === 'GER' || scope === 'IR') {
+    const tl1 = String(APP_DATA.timelineY12 || '').replace(/\u000b/g, '<br>');
+    const tl2 = String(APP_DATA.timelineY13 || '').replace(/\u000b/g, '<br>');
+    timelineHtml = `
+      <section class="rg-section">
+        <div class="rg-part-kicker">Part 1 · Chronological Spine</div>
+        <h2>Master Timeline</h2>
+        ${tl1 ? `<div class="rg-tl-block">${tl1}</div>` : ''}
+        ${tl2 ? `<hr class="rg-hr"><div class="rg-tl-block">${tl2}</div>` : ''}
+      </section>`;
+  }
+
+  // 2. Topics + Comprehension Questions (No Answers) in exact sidebar order
+  const tocItems = subs.map(s => `<li><strong>${escHtml(s.code)}</strong> · ${escHtml(s.shortTitle)} <span class="rg-muted">(${escHtml(s.themeTitle || s.yr)})</span></li>`).join('');
+  let topicsHtml = `<section class="rg-section rg-part-break">
+    <div class="rg-part-kicker">Part 2 · Core Notes &amp; Self-Check Questions</div>
+    <h2>Topic Revision Notes &amp; Comprehension Questions (${subs.length} ${isNea ? 'Modules' : 'Topics'})</h2>`;
+
+  let lastTheme = '';
+  subs.forEach(s => {
+    if (s.themeTitle && s.themeTitle !== lastTheme) {
+      lastTheme = s.themeTitle;
+      topicsHtml += `<div class="rg-theme-band">${escHtml(s.themeTitle)}</div>`;
+    }
+    const cleanBody = cleanPrintSubtopicHtml(s.html || '');
+    const compList = Array.isArray(s.comprehension) ? s.comprehension : [];
+    const compHtml = compList.length ? `
+      <div class="rg-comp-box">
+        <div class="rg-comp-head">Comprehension Check — Test Yourself (Answers Hidden)</div>
+        <ol class="rg-comp-list">${compList.map(c => `<li>${c.q}</li>`).join('')}</ol>
+      </div>` : '';
+    topicsHtml += `
+      <article class="rg-topic">
+        <div class="rg-topic-kicker">${escHtml(s.yr || '')} · ${escHtml(s.code)}</div>
+        <h3>${escHtml(s.code)}. ${escHtml(s.shortTitle)}</h3>
+        <div class="rg-topic-body">${cleanBody}</div>
+        ${compHtml}
+      </article>`;
+  });
+  topicsHtml += `</section>`;
+
+  // 3. Exam Guidance per Paper & Question Type
+  let guidanceHtml = `<section class="rg-section rg-part-break">
+    <div class="rg-part-kicker">Part 3 · Exam Technique &amp; Structures</div>
+    <h2>${isNea ? 'Coursework Standards, Referencing &amp; Audit' : 'Exam Guidance by Paper &amp; Question Type'}</h2>`;
+
+  if (isNea) {
+    if (Array.isArray(APP_DATA.band5Decoder) && APP_DATA.band5Decoder.length) {
+      guidanceHtml += `<h3>Band 5 Assessment Objective Decoder</h3>` + APP_DATA.band5Decoder.map(d =>
+        `<div class="rg-callout"><strong>${escHtml(d.ao)} (${escHtml(d.marks || '')}):</strong> ${d.summary || d.html || ''}</div>`
+      ).join('');
+    }
+    if (Array.isArray(APP_DATA.checklistItems) && APP_DATA.checklistItems.length) {
+      guidanceHtml += `<h3>Pre-Submission Audit Checklist</h3><ul class="rg-check-list">${APP_DATA.checklistItems.map(c => `<li>&#9744; <strong>${escHtml(c.title || c.label || '')}:</strong> ${escHtml(c.desc || c.detail || '')}</li>`).join('')}</ul>`;
+    }
+  } else if (isIgcse && APP_DATA.igcseSkills) {
+    const p1 = APP_DATA.igcseSkills.paper1;
+    const p4 = APP_DATA.igcseSkills.paper4;
+    if (p1) {
+      guidanceHtml += `<h3>Paper 1: Structured Questions (2 Hours · 60 Marks · 40%)</h3>${p1.overviewHtml || ''}`;
+      (p1.questionTypes || []).forEach(qt => {
+        guidanceHtml += `<div class="rg-callout"><strong>${escHtml(qt.part)} — ${escHtml(qt.skill)} (${escHtml(qt.timing)})</strong><ul>${(qt.howTo || []).map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      });
+    }
+    guidanceHtml += `<h3>Paper 2: Source Investigation (1h 45m · 40 Marks · 30% · May/June 2027 Topic: Eastern Europe 1948–c.1989)</h3>
+      <div class="rg-callout"><ul>
+        <li><strong>Comparison ("How far agree?" · 7–8m):</strong> Give a clear verdict upfront, match specific agreements AND paired disagreements using short quotes from both sources, and compare Big Messages.</li>
+        <li><strong>Cartoon / Photograph Message (7–8m):</strong> State the Big Message in sentence 1, unpack 2–3 visual symbols/ironies, and explain using exact historical context.</li>
+        <li><strong>Purpose ("Why published?" · 7–8m):</strong> Combine Source Message + immediate historical context (what happened that month/year) + intended effect on the audience.</li>
+        <li><strong>Utility / Surprise / Truth (7–8m):</strong> Weigh what the source IS useful/unsurprising for alongside its limitations (provenance, omissions, audience) backed by factual context.</li>
+        <li><strong>Part (e): Study All Sources A–F (9–10m):</strong> Test BOTH sides of the claim, cite every source by letter with details, weigh reliability, and finish with a clear overall judgement.</li>
+      </ul></div>`;
+    if (p4) {
+      guidanceHtml += `<h3>Paper 4: Depth Study B — Germany (1 Hour · 40 Marks · 30%)</h3>${p4.overviewHtml || ''}`;
+      (p4.questionTypes || []).forEach(qt => {
+        guidanceHtml += `<div class="rg-callout"><strong>${escHtml(qt.part)} — ${escHtml(qt.skill)} (${escHtml(qt.timing)})</strong><ul>${(qt.howTo || []).map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      });
+    }
+  } else {
+    if (APP_DATA.examToolkit) guidanceHtml += String(APP_DATA.examToolkit).replace(/\u000b/g, '<br>');
+    if (APP_DATA.writingLab && Array.isArray(APP_DATA.writingLab.sentenceStarters)) {
+      guidanceHtml += `<h3>Sentence Craft Reference (Section A vs. Section B)</h3><table><thead><tr><th>Section</th><th>Sentence Job / Move</th><th>Starters &amp; Example Frame</th></tr></thead><tbody>` +
+        APP_DATA.writingLab.sentenceStarters.map(c => `<tr><td><strong>${escHtml(c.section || '')}</strong></td><td>${escHtml(c.category || c.title || '')}</td><td>${(c.starters || []).slice(0, 3).map(x => `<div>&bull; ${escHtml(x)}</div>`).join('')}</td></tr>`).join('') +
+        `</tbody></table>`;
+    }
+    if (Array.isArray(APP_DATA.skeletonPlans) && APP_DATA.skeletonPlans.length) {
+      guidanceHtml += `<h3>10-Minute Essay Skeleton Plans</h3>` + APP_DATA.skeletonPlans.map(p =>
+        `<div class="rg-callout"><strong>${escHtml(p.yr || '')} · ${escHtml(p.title)}</strong><div><em>Line of Argument:</em> ${escHtml(p.thesis || '')}</div><ul>${(p.paras || []).map(x => `<li>${escHtml(x)}</li>`).join('')}</ul><div><em>Judgement:</em> ${escHtml(p.judgement || '')}</div></div>`
+      ).join('');
+    }
+  }
+  guidanceHtml += `</section>`;
+
+  // 4. Past Questions / Practice Papers
+  let pastHtml = '';
+  const allPqs = Array.isArray(APP_DATA.pastQuestions) ? APP_DATA.pastQuestions : [];
+  const filteredPqs = (scope === 'ALL') ? allPqs : allPqs.filter(q => !q.yr || q.yr === scope);
+  const p2Bank = Array.isArray(APP_DATA.paper2Bank) ? APP_DATA.paper2Bank : [];
+  const secABank = Array.isArray(APP_DATA.secAPracticeBank) ? APP_DATA.secAPracticeBank : [];
+
+  if (!isNea && (filteredPqs.length || p2Bank.length || secABank.length)) {
+    pastHtml = `<section class="rg-section rg-part-break">
+      <div class="rg-part-kicker">Part 4 · Exam Practice Bank</div>
+      <h2>Past &amp; Practice Questions</h2>`;
+    if (secABank.length) {
+      pastHtml += `<h3>Section A: 30-Mark Practice Sets</h3><table><thead><tr><th>Set Title</th><th>Question Stem</th></tr></thead><tbody>` +
+        secABank.map(sa => `<tr><td><strong>${escHtml(sa.title || sa.tabLabel || '')}</strong></td><td>${escHtml(sa.question || '')}</td></tr>`).join('') +
+        `</tbody></table>`;
+    }
+    if (p2Bank.length) {
+      pastHtml += `<h3>Paper 2: Sample Source Papers (${p2Bank.length} Full Papers in Web App)</h3><table><thead><tr><th>Paper Topic</th><th>Exam Series</th><th>Overall Question Focus (Part e)</th></tr></thead><tbody>` +
+        p2Bank.map(p => {
+          const q5 = (p.questions && p.questions.length) ? p.questions[p.questions.length - 1].question : '';
+          return `<tr><td><strong>${escHtml(p.tabLabel || '')}</strong><br><span class="rg-muted">${escHtml(p.topic || '')}</span></td><td>${escHtml(p.examSeries || '')}</td><td>${escHtml(q5)}</td></tr>`;
+        }).join('') +
+        `</tbody></table>`;
+    }
+    if (filteredPqs.length) {
+      pastHtml += `<h3>${isIgcse ? 'Paper 1, Paper 2 &amp; Paper 4 Question Bank' : 'Verified Section B Essay Questions'} (${filteredPqs.length})</h3>
+        <table><thead><tr><th>Series / Part</th><th>Theme</th><th>Question</th></tr></thead><tbody>` +
+        filteredPqs.map(q => `<tr><td><strong>${escHtml(q.year || '')}</strong>${q.q ? `<br><span class="rg-muted">${escHtml(q.q)}</span>` : ''}</td><td>${escHtml(q.theme || '')}</td><td>${escHtml(q.prompt || '')}</td></tr>`).join('') +
+        `</tbody></table>`;
+    }
+    pastHtml += `</section>`;
+  }
+
+  const scopeBtns = isNea ? '' : (isIgcse
+    ? `<button class="rg-btn ${scope==='ALL'?'active':''}" onclick="openPrintRevisionGuide('ALL')">Full Course (22 Topics)</button>
+       <button class="rg-btn ${scope==='GER'?'active':''}" onclick="openPrintRevisionGuide('GER')">Germany Only (9)</button>
+       <button class="rg-btn ${scope==='IR'?'active':''}" onclick="openPrintRevisionGuide('IR')">Int. Relations Only (13)</button>`
+    : `<button class="rg-btn ${scope==='ALL'?'active':''}" onclick="openPrintRevisionGuide('ALL')">Full Course (${allSubs.length})</button>
+       <button class="rg-btn ${scope==='Y12'?'active':''}" onclick="openPrintRevisionGuide('Y12')">Year 12 Only</button>
+       <button class="rg-btn ${scope==='Y13'?'active':''}" onclick="openPrintRevisionGuide('Y13')">Year 13 Only</button>`);
+
+  return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${escHtml(document.title)} — Print Friendly Revision Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #111827; background: #fff; font-size: 10.4pt; line-height: 1.54; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rg-toolbar {
+    position: sticky; top: 0; z-index: 50; background: #0f172a; color: #f8fafc; padding: 12px 20px;
+    font-family: system-ui, -apple-system, sans-serif; border-bottom: 3px solid #c5a45c;
+  }
+  .rg-toolbar-row { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .rg-settings-tip {
+    max-width: 920px; margin: 8px auto 0; background: rgba(255,255,255,.08); border: 1px solid rgba(197,164,92,.4);
+    border-radius: 8px; padding: 7px 12px; font-size: 12px; line-height: 1.45; color: #e2e8f0;
+  }
+  .rg-btn {
+    border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); color: #f8fafc;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .rg-btn.active { background: #c5a45c; color: #0f172a; border-color: #c5a45c; }
+  .rg-btn.print-go { background: #10b981; color: #fff; border-color: #10b981; font-size: 13px; padding: 7px 16px; }
+  .rg-page { max-width: 820px; margin: 22px auto 44px; padding: 0 22px; }
+  .rg-cover { border-bottom: 3px solid #1e293b; padding-bottom: 16px; margin-bottom: 20px; }
+  .rg-logo { display: block; max-width: 300px; height: auto; margin-bottom: 10px; background: transparent; }
+  .rg-cover h1 { font-family: system-ui, -apple-system, sans-serif; font-size: 19pt; margin: 4px 0 4px; color: #0f172a; }
+  .rg-cover-meta { font-family: system-ui, -apple-system, sans-serif; font-size: 9.5pt; color: #475569; margin-bottom: 10px; }
+  .rg-student-line { font-family: system-ui, -apple-system, sans-serif; font-size: 9.5pt; padding: 8px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; }
+  .rg-toc { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-family: system-ui, -apple-system, sans-serif; font-size: 9pt; }
+  .rg-toc h3 { margin: 0 0 6px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; color: #334155; }
+  .rg-toc ol { margin: 0; padding-left: 18px; columns: 2; column-gap: 20px; }
+  .rg-toc li { break-inside: avoid; margin-bottom: 2px; }
+  .rg-part-kicker { font-family: system-ui, -apple-system, sans-serif; font-size: 8.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #7c5c20; margin-bottom: 2px; }
+  h2 { font-family: system-ui, -apple-system, sans-serif; font-size: 15pt; border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; margin: 0 0 12px; color: #0f172a; break-after: avoid; }
+  h3 { font-family: system-ui, -apple-system, sans-serif; font-size: 12.2pt; margin: 14px 0 6px; color: #1e293b; break-after: avoid; }
+  h4, h5 { font-family: system-ui, -apple-system, sans-serif; font-size: 10.6pt; margin: 10px 0 4px; color: #1e293b; break-after: avoid; }
+  .rg-theme-band { font-family: system-ui, -apple-system, sans-serif; font-size: 11pt; font-weight: 800; background: #f1f5f9; border-left: 4px solid #1e293b; padding: 6px 11px; margin: 16px 0 10px; break-after: avoid; }
+  .rg-topic { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+  .rg-topic-kicker { font-family: system-ui, -apple-system, sans-serif; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; color: #64748b; }
+  .rg-comp-box { margin-top: 12px; padding: 10px 14px; background: #f8fafc; border: 1.5px solid #94a3b8; border-radius: 7px; break-inside: avoid; }
+  .rg-comp-head { font-family: system-ui, -apple-system, sans-serif; font-size: 9.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #0f172a; margin-bottom: 6px; }
+  .rg-comp-list { margin: 0; padding-left: 18px; font-size: 9.6pt; }
+  .rg-comp-list li { margin-bottom: 4px; }
+  .rg-callout { background: #f8fafc; border-left: 4px solid #334155; padding: 9px 12px; margin: 8px 0 10px; border-radius: 4px; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.2pt; font-family: system-ui, -apple-system, sans-serif; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; }
+  tr { break-inside: avoid; }
+  .svg-diagram, .flow-box, .econ-svg-box { margin: 10px 0; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; break-inside: avoid; }
+  .svg-diagram svg, .econ-svg-box svg { max-width: 100%; height: auto; }
+  .rg-part-break { break-before: page; }
+  .rg-hr { border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }
+  .rg-muted { color: #64748b; font-size: 8.8pt; }
+  .rg-check-list { list-style: none; padding-left: 0; }
+  .rg-check-list li { margin-bottom: 6px; }
+  .fsh-person-link, .fsh-vocab-link { border-bottom: none !important; text-decoration: none !important; color: inherit !important; }
+  @media print {
+    .rg-toolbar { display: none !important; }
+    .rg-page { max-width: none; margin: 0; padding: 0; }
+  }
+</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="nea-editorial-theme">
+/* ==========================================================================
+   FULL STOP HISTORY — AQA A-LEVEL HISTORY NEA (COMPONENT 3, 7042/3)
+   Cornflower Silk × Bookbinding Rag Paper × Research Proforma Notebook Theme
+   ========================================================================== */
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --gold: #c8a55d;
+  --gold-bright: #e5c882;
+  --nickel: #d2d6dc;
+  --gold-line: rgba(200, 165, 92, 0.38);
+  --gold-line-soft: rgba(200, 165, 92, 0.22);
+}
+
+/* Preserve accessibility fonts when selected */
+[data-font="inter"] { --font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+[data-font="opendyslexic"],
+[data-font="atkinson"],
+[data-font="lexend"] {
+  --font-display: var(--font-family);
+}
+
+/* ==========================================================================
+   1. DEFAULT THEME: CORNFLOWER SILK (+ Accessibility Pastels & Dark Mode)
+   ========================================================================== */
+
+html[data-theme="light"],
+html:not([data-theme]) {
+  --bg: #f2f5fa;
+  --surface: #f8f5ec;
+  --surface-2: #e9e8e0;
+  --text: #121c2a;
+  --text-muted: #45566d;
+  --border: rgba(164, 138, 82, 0.38);
+  --accent: #24528a;
+  --accent-soft: rgba(36, 82, 138, 0.10);
+  --shadow: 0 12px 32px rgba(10, 24, 48, 0.32), 0 2px 6px rgba(10, 24, 48, 0.16);
+  --silk-sb-top: #162e50;
+  --silk-sb-bot: #0c1b31;
+  --silk-top-bg: rgba(19, 40, 70, 0.88);
+  --silk-track: #0e1e36;
+}
+html[data-theme="light"] body,
+html:not([data-theme]) body {
+  background-color: #365e94;
+  background-image:
+    radial-gradient(ellipse 84% 62% at 54% 18%, rgba(20, 44, 78, 0.18) 0%, rgba(16, 36, 66, 0.36) 62%, rgba(9, 22, 44, 0.60) 100%),
+    url('images/bg_nea_cornflower_silk.jpg');
+  background-size: cover, 256px 256px;
+  background-repeat: no-repeat, repeat;
+  background-position: center center, center top;
+  background-attachment: fixed, fixed;
+}
+
+/* Accessibility Pastel Paper Filters (uniform matte surfaces — zero distracting textures) */
+html[data-theme="cream"] {
+  --bg: #fdf6e7; --surface: #fffdf6; --surface-2: #f5ebd4; --text: #1c1917; --text-muted: #57534e;
+  --border: #e5d8bc; --accent: #24528a; --accent-soft: rgba(36, 82, 138, 0.10);
+  --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+}
+html[data-theme="blue"] {
+  --bg: #e8f1fd; --surface: #f5f9ff; --surface-2: #dceafc; --text: #0f172a; --text-muted: #334155;
+  --border: #bdd6f8; --accent: #1d4ed8; --accent-soft: rgba(29, 78, 216, 0.10);
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="sage"] {
+  --bg: #eaf7ee; --surface: #f5fcf7; --surface-2: #d9f0e1; --text: #0f172a; --text-muted: #334155;
+  --border: #b8e2c6; --accent: #047857; --accent-soft: rgba(4, 120, 87, 0.10);
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="cream"] body,
+html[data-theme="blue"] body,
+html[data-theme="sage"] body {
+  background-color: var(--bg);
+  background-image: none;
+}
+
+/* Nocturnal Dark Mode (Midnight Cornflower Obsidian + Antique Gold) */
+[data-theme="dark"] {
+  --bg: #0c1320;
+  --surface: #131d2e;
+  --surface-2: #1c2940;
+  --text: #f3f6fb;
+  --text-muted: #a6b4ca;
+  --border: rgba(200, 165, 92, 0.28);
+  --accent: #e5c882;
+  --accent-soft: rgba(229, 200, 130, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+  --silk-sb-top: #101f36;
+  --silk-sb-bot: #08101e;
+  --silk-top-bg: rgba(13, 25, 44, 0.90);
+  --silk-track: #091322;
+}
+[data-theme="dark"] body {
+  background-color: #0c1320;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 54% 0%, rgba(28, 56, 98, 0.36) 0%, transparent 72%),
+    url('images/bg_nea_cornflower_silk.jpg');
+  background-size: cover, 256px 256px;
+  background-repeat: no-repeat, repeat;
+  background-attachment: fixed, fixed;
+}
+
+/* Headings sitting directly on the silk canvas outside cards */
+html[data-theme="light"] .content > div:not([class]) > h2,
+html[data-theme="light"] .content > div:not([class]) > h3,
+html[data-theme="light"] .content > h2,
+html:not([data-theme]) .content > div:not([class]) > h2,
+html:not([data-theme]) .content > div:not([class]) > h3,
+html:not([data-theme]) .content > h2 {
+  color: #f8f5ec !important;
+  font-family: var(--font-display);
+  font-size: 25px !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Canvas-top buttons ("All Modules" / "Focus: In Progress") on silk backgrounds */
+html[data-theme="light"] .content > div:not([class]) .pill-btn:not(.primary),
+html:not([data-theme]) .content > div:not([class]) .pill-btn:not(.primary) {
+  background: rgba(248, 245, 236, 0.90);
+  color: var(--text);
+  border-color: rgba(200, 165, 92, 0.55);
+}
+
+/* 2. Razor-Thin 2px Brass Reading Progress Hairline */
+#osh-read-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 2px;
+  z-index: 9998;
+  pointer-events: none;
+  background: linear-gradient(90deg, #8b723f 0%, #c8a55d 55%, #f4dea4 100%);
+  box-shadow: 0 0 8px rgba(229, 200, 130, 0.58);
+  transition: width 0.12s linear, opacity 0.3s ease;
+  opacity: 0;
+}
+#osh-read-bar.active { opacity: 1; }
+
+/* 3. Editorial Sidebar & Frosted Topbar (Cornflower Silk + Dark) */
+html[data-theme="light"] .sidebar,
+html:not([data-theme]) .sidebar,
+html[data-theme="dark"] .sidebar {
+  background: linear-gradient(180deg, var(--silk-sb-top) 0%, var(--silk-sb-bot) 100%);
+  border-right: 1px solid var(--gold-line);
+  color: #f6f3ec;
+}
+html[data-theme="light"] .sidebar-header,
+html:not([data-theme]) .sidebar-header,
+html[data-theme="dark"] .sidebar-header {
+  background: rgba(10, 20, 38, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-line-soft);
+  padding: 20px 18px 15px;
+}
+html[data-theme="light"] .brand-badge,
+html:not([data-theme]) .brand-badge,
+html[data-theme="dark"] .brand-badge {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: #f8f5ec;
+  line-height: 1.1;
+}
+html[data-theme="light"] .sidebar-title,
+html:not([data-theme]) .sidebar-title,
+html[data-theme="dark"] .sidebar-title {
+  font-family: var(--font-family);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+html[data-theme="light"] .yr-toggle,
+html:not([data-theme]) .yr-toggle,
+html[data-theme="dark"] .yr-toggle {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(200, 165, 92, 0.26);
+}
+html[data-theme="light"] .yr-btn,
+html:not([data-theme]) .yr-btn,
+html[data-theme="dark"] .yr-btn {
+  color: rgba(246, 243, 236, 0.72);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+html[data-theme="light"] .yr-btn.active,
+html:not([data-theme]) .yr-btn.active,
+html[data-theme="dark"] .yr-btn.active {
+  background: rgba(200, 165, 92, 0.24);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(229, 200, 130, 0.45);
+}
+html[data-theme="light"] .sidebar .search-box,
+html:not([data-theme]) .sidebar .search-box,
+html[data-theme="dark"] .sidebar .search-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(200, 165, 92, 0.30);
+  color: #f8f5ec;
+}
+html[data-theme="light"] .sidebar .search-box::placeholder,
+html:not([data-theme]) .sidebar .search-box::placeholder,
+html[data-theme="dark"] .sidebar .search-box::placeholder {
+  color: rgba(246, 243, 236, 0.54);
+}
+html[data-theme="light"] .theme-label,
+html:not([data-theme]) .theme-label,
+html[data-theme="dark"] .theme-label {
+  color: rgba(229, 200, 130, 0.88);
+  letter-spacing: 0.09em;
+}
+html[data-theme="light"] .sidebar .nav-hub, html[data-theme="light"] .sidebar .sub-btn,
+html:not([data-theme]) .sidebar .nav-hub, html:not([data-theme]) .sidebar .sub-btn,
+html[data-theme="dark"] .sidebar .nav-hub, html[data-theme="dark"] .sidebar .sub-btn {
+  color: rgba(246, 243, 236, 0.90);
+}
+html[data-theme="light"] .sidebar .nav-hub:hover, html[data-theme="light"] .sidebar .sub-btn:hover,
+html:not([data-theme]) .sidebar .nav-hub:hover, html:not([data-theme]) .sidebar .sub-btn:hover,
+html[data-theme="dark"] .sidebar .nav-hub:hover, html[data-theme="dark"] .sidebar .sub-btn:hover {
+  background: rgba(200, 165, 92, 0.14);
+  color: #fff;
+}
+html[data-theme="light"] .sidebar .nav-hub.active, html[data-theme="light"] .sidebar .sub-btn.active,
+html:not([data-theme]) .sidebar .nav-hub.active, html:not([data-theme]) .sidebar .sub-btn.active,
+html[data-theme="dark"] .sidebar .nav-hub.active, html[data-theme="dark"] .sidebar .sub-btn.active {
+  background: rgba(200, 165, 92, 0.24);
+  color: var(--gold-bright);
+}
+.content .sub-btn {
+  color: var(--text) !important;
+  background: transparent;
+  text-align: left;
+}
+.content .sub-btn:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+/* Self-drawing brass hairline underline */
+.nav-hub { gap: 0; }
+.nav-hub > span:first-child:empty { display: none; }
+.nav-hub,
+.sub-btn,
+.tab-btn {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s var(--ease-editorial), color 0.3s var(--ease-editorial), transform 0.3s var(--ease-editorial);
+}
+.nav-hub::after,
+.sub-btn::after,
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  left: 10px; right: 10px; bottom: 2px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-editorial);
+}
+.nav-hub:hover::after,
+.sub-btn:hover::after,
+.tab-btn:hover::after,
+.tab-btn.active::after {
+  transform: scaleX(1);
+}
+
+/* Frosted Topbar */
+html[data-theme="light"] .topbar,
+html:not([data-theme]) .topbar,
+html[data-theme="dark"] .topbar {
+  background: var(--silk-top-bg);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-bottom: 1px solid var(--gold-line);
+}
+html[data-theme="light"] .crumb,
+html:not([data-theme]) .crumb,
+html[data-theme="dark"] .crumb {
+  color: #f8f5ec;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+html[data-theme="light"] .topbar .pill-btn, html[data-theme="light"] .topbar .menu-btn,
+html:not([data-theme]) .topbar .pill-btn, html:not([data-theme]) .topbar .menu-btn,
+html[data-theme="dark"] .topbar .pill-btn, html[data-theme="dark"] .topbar .menu-btn {
+  background: rgba(248, 245, 236, 0.09);
+  border-color: rgba(200, 165, 92, 0.40);
+  color: #f8f5ec;
+}
+html[data-theme="light"] .topbar .pill-btn:hover,
+html:not([data-theme]) .topbar .pill-btn:hover,
+html[data-theme="dark"] .topbar .pill-btn:hover {
+  background: rgba(200, 165, 92, 0.25);
+  border-color: var(--gold-bright);
+  color: #fff;
+}
+
+/* 4. British Museum Reading Room Archival Monochrome Cover Hero */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(12, 24, 44, 0.66) 0%, rgba(15, 30, 56, 0.76) 55%, rgba(9, 18, 34, 0.90) 100%),
+    url('images/stages/stage01_proposal.jpg') center 38% / cover no-repeat !important;
+  border: 1px solid rgba(200, 165, 92, 0.56);
+  border-radius: 18px;
+  padding: 46px 34px 40px;
+  margin-bottom: 24px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(229, 200, 130, 0.18);
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(220, 214, 202, 0.24);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.fsh-brand {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.2vw, 58px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+  color: #f8f5ec;
+  margin: 0 auto 14px !important;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.65);
+}
+.fsh-brand .fsh-dot { color: var(--gold-bright); }
+.osh-hero-rule {
+  position: relative; z-index: 1;
+  width: 86px; height: 1px;
+  margin: 0 auto 16px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+.fsh-course-kicker {
+  position: relative; z-index: 1;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+.fsh-subject-title {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  color: rgba(248, 245, 236, 0.94);
+  margin: 0 auto 24px;
+}
+.hero-card .pill-btn {
+  position: relative; z-index: 1;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  letter-spacing: 0.015em;
+}
+.hero-card .pill-btn.osh-cta-primary {
+  background: #f8f5ec !important;
+  color: #102440 !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  font-weight: 700;
+}
+.hero-card .pill-btn.osh-cta-primary:hover {
+  background: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(229, 200, 130, 0.36);
+}
+.hero-card .pill-btn.osh-cta-glass {
+  background: rgba(248, 245, 236, 0.12) !important;
+  color: #f8f5ec !important;
+  border: 1px solid rgba(229, 200, 130, 0.44) !important;
+}
+.hero-card .pill-btn.osh-cta-glass:hover {
+  background: rgba(200, 165, 92, 0.28) !important;
+  border-color: var(--gold-bright) !important;
+}
+
+/* 5. Buttons */
+.pill-btn, .exam-mode-btn, .ps-type-btn, .rag-btn, .yr-btn {
+  transition: transform 0.32s var(--ease-editorial), box-shadow 0.32s var(--ease-editorial), background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+}
+.pill-btn:hover, .exam-mode-btn:hover, .ps-type-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.20);
+}
+.pill-btn:active, .exam-mode-btn:active, .ps-type-btn:active, .rag-btn:active {
+  transform: scale(0.98) translateY(0);
+}
+.pill-btn.primary {
+  background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, #000) 100%);
+  border-color: rgba(200, 165, 92, 0.52);
+  color: #f8f5ec;
+}
+[data-theme="dark"] .pill-btn.primary {
+  background: linear-gradient(135deg, #c8a55d 0%, #9b7d3e 100%);
+  color: #0e1828;
+  border-color: #e5c882;
+}
+
+/* 6. Option B — 5-Stage Seamless Rag-Paper-Fade Dissertation Banner (Non-Gamified) */
+.gm-banner.fsh-rank-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 214px;
+  padding: 20px 24px;
+  border: 1px solid rgba(200, 165, 92, 0.52);
+  border-left: 4px solid var(--gold);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.fsh-rank-art-wrap {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 62%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+.fsh-rank-art {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  display: block;
+  filter: contrast(1.04) saturate(0.9);
+  transform: scale(1.03);
+  transition: transform 0.65s var(--ease-editorial);
+}
+.gm-banner.fsh-rank-banner:hover .fsh-rank-art { transform: scale(1.07); }
+.fsh-rank-art-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface) 12%,
+    color-mix(in srgb, var(--surface) 66%, transparent) 28%,
+    color-mix(in srgb, var(--surface) 16%, transparent) 46%,
+    transparent 64%
+  );
+}
+.fsh-rank-body {
+  position: relative; z-index: 2;
+  max-width: 59%;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fsh-rank-desc {
+  font-size: 13.5px; line-height: 1.42;
+  color: var(--text-muted); margin: 0;
+}
+.fsh-rank-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px;
+}
+.fsh-rank-cta {
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+.fsh-rank-kpis {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%;
+}
+.fsh-rank-kpis .gm-kpi-chip {
+  font-size: 11.5px; padding: 3px 9px; font-weight: 600;
+}
+@media (max-width: 760px) {
+  .gm-banner.fsh-rank-banner { min-height: 0; padding: 0; }
+  .fsh-rank-art-wrap { position: relative; width: 100%; height: 165px; }
+  .fsh-rank-art-wrap::after { background: linear-gradient(180deg, transparent 50%, var(--surface) 100%); }
+  .fsh-rank-body { max-width: 100%; padding: 14px 16px 16px; }
+}
+
+/* 7. Brass Library Pocket-Watch Progress Dials */
+.ring-wrap.hc-clock-wrap {
+  width: 68px; height: 68px;
+  flex-shrink: 0;
+  position: relative;
+}
+.ring-wrap.hc-clock-wrap svg {
+  width: 68px; height: 68px;
+  transform: none !important;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.28));
+  transition: transform 0.55s var(--ease-editorial), filter 0.45s ease;
+}
+.stat-card:hover .ring-wrap.hc-clock-wrap svg {
+  transform: scale(1.05) !important;
+  filter: drop-shadow(0 5px 12px rgba(200, 165, 92, 0.40));
+}
+.ring-wrap.hc-clock-wrap .hc-hand { transition: transform 0.75s var(--ease-editorial); }
+.ring-wrap.hc-clock-wrap .ring-val {
+  font-family: var(--font-family);
+  font-size: 12px; font-weight: 800;
+  color: #f8f5ec;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* 8. Refined Rag Paper Surfaces & 7 NEA Module Cards */
+.prose-card, .sub-header, .stat-card, .tab-bar { border-color: var(--border); }
+html[data-theme="light"] .prose-card, html[data-theme="light"] .sub-header, html[data-theme="light"] .stat-card,
+html[data-theme="light"] .tab-bar, html[data-theme="light"] .gm-banner.fsh-rank-banner, html[data-theme="light"] .topic-card,
+html[data-theme="light"] .ps-para-card, html[data-theme="light"] .exam-mode-bar, html[data-theme="light"] .gl-card,
+html:not([data-theme]) .prose-card, html:not([data-theme]) .sub-header, html:not([data-theme]) .stat-card,
+html:not([data-theme]) .tab-bar, html:not([data-theme]) .gm-banner.fsh-rank-banner, html:not([data-theme]) .topic-card,
+html:not([data-theme]) .ps-para-card, html:not([data-theme]) .exam-mode-bar, html:not([data-theme]) .gl-card {
+  background-color: #f8f5ec;
+  background-image: url('images/bg_nea_rag_paper.jpg');
+  background-size: 480px 480px;
+  background-repeat: repeat;
+}
+.topic-card {
+  border-top-width: 3px;
+  transition: transform 0.42s var(--ease-editorial), border-color 0.3s ease, box-shadow 0.42s var(--ease-editorial);
+}
+.topic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
+}
+.topic-card h4 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.sub-header h1, .prose-card h1, .prose-card h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+.prose-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.42em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--gold-line-soft);
+  padding-bottom: 5px;
+}
+
+/* 9. Engraved Brass Quill/Nib Mechanical Scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html[data-theme="light"], html[data-theme="dark"], html:not([data-theme]) {
+    scrollbar-width: thin;
+    scrollbar-color: #c8a55d #0e1e36;
+  }
+}
+html[data-theme="light"] ::-webkit-scrollbar,
+html[data-theme="dark"] ::-webkit-scrollbar,
+html:not([data-theme]) ::-webkit-scrollbar {
+  width: 13px; height: 13px;
+}
+html[data-theme="light"] ::-webkit-scrollbar-button,
+html[data-theme="dark"] ::-webkit-scrollbar-button,
+html:not([data-theme]) ::-webkit-scrollbar-button {
+  display: none; width: 0; height: 0;
+}
+html[data-theme="light"] ::-webkit-scrollbar-track,
+html[data-theme="dark"] ::-webkit-scrollbar-track,
+html:not([data-theme]) ::-webkit-scrollbar-track {
+  background: var(--silk-track, #0e1e36);
+  border-left: 1px solid rgba(200, 165, 92, 0.26);
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.85);
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb,
+html[data-theme="dark"] ::-webkit-scrollbar-thumb,
+html:not([data-theme]) ::-webkit-scrollbar-thumb {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='44' viewBox='0 0 12 44'%3E%3Cpath d='M6 3 L9.5 11 L6 17 L2.5 11 Z' fill='none' stroke='%2328180a' stroke-opacity='0.66' stroke-width='0.95'/%3E%3Cpath d='M2.5 22 L6 18 L9.5 22 L6 26 Z' fill='none' stroke='%2328180a' stroke-opacity='0.72' stroke-width='0.95'/%3E%3Cpath d='M6 28 L9.5 34 L6 42 L2.5 34 Z' fill='none' stroke='%2328180a' stroke-opacity='0.66' stroke-width='0.95'/%3E%3Cline x1='6' y1='6' x2='6' y2='14' stroke='%23fff6da' stroke-opacity='0.44' stroke-width='0.75'/%3E%3Ccircle cx='6' cy='22' r='1.1' fill='%2328180a' fill-opacity='0.76'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, #5a4822 0%, #b39252 24%, #eed9a0 48%, #b89858 74%, #4b3b1b 100%);
+  background-repeat: repeat-y, no-repeat;
+  background-position: center top, 0 0;
+  border: 1.5px solid #091322;
+  border-radius: 6px;
+}
+
+/* 10. Interactive Research Notebook & Proformas (N3 Book Notes, N4 Sources & Historians, N5 Blueprint) */
+.nea-embedded-studio {
+  margin-top: 22px;
+  border: 1.5px solid rgba(200, 165, 92, 0.56);
+  border-top: 4px solid var(--accent);
+}
+.nea-pf-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--gold-line-soft);
+}
+.nea-pf-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 13px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.nea-pf-card.nea-selected {
+  border-left-color: var(--gold);
+  border-color: rgba(200, 165, 92, 0.65);
+  box-shadow: 0 3px 12px rgba(36, 82, 138, 0.10);
+}
+details.nea-pf-card > summary.nea-pf-sum {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+details.nea-pf-card > summary.nea-pf-sum::-webkit-details-marker { display: none; }
+details.nea-pf-card[open] > summary.nea-pf-sum {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gold-line-soft);
+}
+.nea-select-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+.nea-select-pill input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+.nea-select-pill.checked {
+  background: linear-gradient(135deg, #f3e6c6 0%, var(--gold-bright) 100%);
+  color: #24190a;
+  border-color: var(--gold);
+}
+[data-theme="dark"] .nea-select-pill.checked {
+  background: linear-gradient(135deg, rgba(200, 165, 93, 0.28) 0%, rgba(229, 200, 130, 0.18) 100%);
+  color: var(--gold-bright);
+}
+.nea-pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+.nea-pf-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.nea-pf-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.nea-pf-input,
+.nea-pf-textarea,
+.nea-pf-select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.nea-pf-textarea {
+  min-height: 62px;
+  resize: vertical;
+  line-height: 1.48;
+}
+.nea-pf-input:focus, .nea-pf-textarea:focus, .nea-pf-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.nea-quote-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 1fr 1fr 34px;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+@media (max-width: 820px) {
+  .nea-quote-row { grid-template-columns: 1fr; }
+}
+.nea-ao2-grid {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 10px 14px;
+  align-items: start;
+  margin-top: 10px;
+}
+@media (max-width: 680px) {
+  .nea-ao2-grid { grid-template-columns: 1fr; gap: 6px; }
+}
+.nea-ao2-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  padding-top: 6px;
+}
+.nea-ao2-hint {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.nea-compliance-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 12px;
+}
+.nea-comp-pill {
+  font-size: 12px; font-weight: 700;
+  padding: 4px 11px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.nea-comp-pill.ok { background: #e3f0ea; color: #164433; border-color: #79a895; }
+.nea-comp-pill.warn { background: linear-gradient(135deg, #f3e6c6 0%, var(--gold-bright) 100%); color: #24190a; border-color: var(--gold); }
+[data-theme="dark"] .nea-comp-pill.ok { background: rgba(59, 105, 98, 0.25); color: #bfe0d4; border-color: #5b9184; }
+[data-theme="dark"] .nea-comp-pill.warn { background: rgba(200, 165, 93, 0.22); color: var(--gold-bright); border-color: var(--gold); }
+
+/* 11. NEA Glossary, Band 3 vs Band 5 Decoder & Inline Pop-ups */
+.fsh-vocab-link {
+  display: inline; padding: 0 2px; margin: 0; border: none;
+  border-bottom: 1.5px dotted #b38e42;
+  background: rgba(200, 165, 92, 0.12);
+  border-radius: 3px 3px 0 0;
+  color: inherit; font: inherit; font-weight: 600;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.fsh-vocab-link:hover {
+  color: var(--accent);
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent);
+  background: rgba(200, 165, 92, 0.24);
+}
+#fsh-person-backdrop {
+  position: fixed; inset: 0; z-index: 9500;
+  background: rgba(10, 6, 12, 0.76);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+#fsh-person-backdrop.open { display: flex; }
+.fsh-vocab-modal {
+  position: relative; width: 100%; max-width: 580px; max-height: 86vh; overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid rgba(200, 165, 92, 0.60);
+  border-top: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.54);
+  display: flex; flex-direction: column; gap: 10px;
+}
+html[data-theme="light"] .fsh-vocab-modal,
+html:not([data-theme]) .fsh-vocab-modal {
+  background-color: #f8f5ec;
+  background-image: url('images/bg_nea_rag_paper.jpg');
+  background-size: 480px 480px;
+}
+.fsh-modal-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.fsh-vocab-modal h2 {
+  font-family: var(--font-display); font-size: 27px; font-weight: 700; margin: 0; padding-right: 32px;
+}
+.fsh-sig-box {
+  background: var(--surface-2); border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.48;
+}
+.nea-b5-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.nea-b5-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;
+}
+@media (max-width: 760px) { .nea-b5-cols { grid-template-columns: 1fr; } }
+.nea-b3-box {
+  background: rgba(153, 27, 27, 0.06);
+  border: 1px solid rgba(153, 27, 27, 0.25);
+  border-left: 4px solid #b91c1c;
+  border-radius: 10px; padding: 12px 14px; font-size: 13px;
+}
+.nea-b5-box {
+  background: rgba(4, 120, 87, 0.07);
+  border: 1px solid rgba(4, 120, 87, 0.28);
+  border-left: 4px solid #047857;
+  border-radius: 10px; padding: 12px 14px; font-size: 13px;
+}
+.nea-ex-quote {
+  margin-top: 8px; padding: 8px 10px; border-radius: 7px;
+  background: var(--surface); font-style: italic; font-size: 12.5px; line-height: 1.45;
+}
+.nea-pitfall-note {
+  margin-top: 10px; padding: 8px 12px; border-radius: 8px;
+  background: rgba(180, 83, 9, 0.09); border-left: 3px solid #b45309;
+  font-size: 12.5px; font-weight: 600;
+}
+
+/* 12. 4,500-Word Budget Visual Gauge */
+.nea-wc-gauge-wrap {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+.nea-wc-bar {
+  display: flex; height: 22px; border-radius: 999px; overflow: hidden;
+  border: 1px solid rgba(200, 165, 92, 0.5);
+  background: rgba(0, 0, 0, 0.06);
+  margin: 8px 0;
+}
+.nea-wc-seg {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden;
+}
+.nea-wc-legend {
+  display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-muted);
+}
+
+/* 13. Toggleable Jewel RAG Buttons + Interactive Timeline Pills */
+.rag-group .rag-btn {
+  padding: 5px 12px; font-size: 12px; font-weight: 700; border-width: 1.5px;
+  transition: transform 0.25s var(--ease-editorial), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.rag-group .rag-btn:nth-of-type(1) { background: #5c121e; color: #f8dce0; border-color: #8f2234; }
+.rag-group .rag-btn:nth-of-type(2) { background: #5c3608; color: #fae6c3; border-color: #9c6115; }
+.rag-group .rag-btn:nth-of-type(3) { background: #0d3e2c; color: #d4f4e6; border-color: #1c6b4e; }
+.rag-group .rag-btn.active-red { background: #fee2e2; color: #991b1b; border-color: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.24); }
+.rag-group .rag-btn.active-amber { background: #fef3c7; color: #92400e; border-color: #d97706; box-shadow: 0 0 0 2px rgba(217,119,6,0.24); }
+.rag-group .rag-btn.active-green { background: #d1fae5; color: #065f46; border-color: #059669; box-shadow: 0 0 0 2px rgba(5,150,105,0.24); }
+
+.fsh-tl-controls {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px; margin: 12px 0 18px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
+}
+.fsh-tl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fsh-tl-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-right: 4px; }
+.fsh-tl-pill {
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+}
+.fsh-tl-pill.active { background: var(--accent); color: #f8f5ec; border-color: var(--accent); }
+.fsh-tl-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700;
+  padding: 1.5px 7px; border-radius: 999px; margin-left: 5px; vertical-align: middle; border: 1px solid transparent;
+}
+.fsh-tl-tag.t-REG { background: rgba(153, 27, 27, 0.11); color: #991b1b; border-color: rgba(153, 27, 27, 0.28); }
+.fsh-tl-tag.t-RES { background: rgba(13, 92, 72, 0.11); color: #0d5c48; border-color: rgba(13, 92, 72, 0.28); }
+.fsh-tl-tag.t-WRI { background: rgba(180, 83, 9, 0.11); color: #b45309; border-color: rgba(180, 83, 9, 0.28); }
+.fsh-tl-tag.t-CHK { background: rgba(107, 31, 91, 0.11); color: #6b1f5b; border-color: rgba(107, 31, 91, 0.28); }
+.fsh-tl-count { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.fsh-tl-hidden { display: none !important; }
+
+/* Colophon Footer */
+.osh-colophon {
+  margin-top: 38px; padding-top: 16px;
+  border-top: 1px solid var(--gold-line-soft);
+  text-align: center; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(248, 245, 236, 0.72);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+.osh-colophon a, .osh-colophon button {
+  background: none; border: none; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit;
+  color: var(--gold-bright); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+[data-theme="cream"] .osh-colophon,
+[data-theme="blue"] .osh-colophon,
+[data-theme="sage"] .osh-colophon {
+  color: var(--text-muted);
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Harmonised Cornflower Silk Progress Bar, Antique-Gold Accents & Mobile Backdrop */
+.gm-bar-track { border: 1px solid var(--gold-line); }
+.gm-bar-fill { background: linear-gradient(90deg, #112747 0%, #244b7a 38%, #4778b3 74%, #7ca6d8 100%); }
+.gm-rank-pill {
+  background: linear-gradient(135deg, #f3e6c6 0%, var(--gold-bright) 100%);
+  color: #24190a;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.65), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+[data-theme="dark"] .gm-rank-pill {
+  background: linear-gradient(135deg, rgba(200, 165, 93, 0.26) 0%, rgba(229, 200, 130, 0.18) 100%);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+#gmToast { border-left-color: var(--gold); }
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(200, 165, 93, 0.28), rgba(229, 200, 130, 0.58));
+  border: 1px solid var(--gold-line);
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  border: 1.5px solid #2b2010;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  border: 1.5px solid #2b2010;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+.fsh-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+@media (max-width: 920px) {
+  .fsh-sidebar-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Filing Cabinet, Consistent Toolbar, Action Footer & Live Auto-Footnote Studio */
+.nea-pf-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gold-line-soft);
+}
+.nea-toolbar-btn {
+  padding: 7px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nea-cabinet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.nea-cabinet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--text-muted);
+}
+.nea-cab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nea-cab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.nea-cab-row.active {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--surface);
+}
+.nea-cab-row.chosen {
+  border-color: var(--gold);
+}
+.nea-cab-open {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.nea-cab-open:hover { color: var(--accent); text-decoration: underline; }
+.nea-auto-cit-box {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid rgba(200, 165, 92, 0.45);
+  border-left: 3.5px solid var(--gold);
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+.nea-cit-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--gold-line-soft);
+}
+.nea-cit-line:last-child { border-bottom: none; padding-bottom: 0; }
+.nea-pf-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gold-line-soft);
+}
+.nea-ao-bridge {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.nea-ao-box {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nea-ao-box.ok {
+  border-color: #79a895;
+  border-left: 4px solid #2e6b58;
+}
+.nea-ao-box.warn {
+  border-color: var(--gold);
+  border-left: 4px solid var(--gold);
+}
+
+/* Centred flex-wrap layout for module cards across all viewports */
+.topic-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.topic-grid > .topic-card {
+  flex: 0 1 calc(33.333% - 10px);
+  min-width: 250px;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .topic-grid > .topic-card {
+    flex: 0 1 calc(50% - 7px);
+    min-width: 230px;
+  }
+}
+@media (max-width: 560px) {
+  .topic-grid > .topic-card {
+    flex: 0 1 100%;
+    min-width: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="rg-toolbar">
+    <div class="rg-toolbar-row">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">${scopeBtns}</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="rg-btn print-go" onclick="window.print()">Print / Save as PDF</button>
+        <button class="rg-btn" onclick="window.close()">Close</button>
+      </div>
+    </div>
+    <div class="rg-settings-tip">
+      <strong>Recommended Student Print Settings:</strong> Destination: <strong>Save as PDF</strong> &middot; Paper size: <strong>A4</strong> &middot; Margins: <strong>Default</strong> &middot; Scale: <strong>100%</strong> &middot; <strong>Background graphics: ON</strong> (keeps headings &amp; tables shaded cleanly) &middot; <strong>Headers &amp; footers: OFF</strong>.
+    </div>
+  </div>
+  <main class="rg-page">
+    <header class="rg-cover">
+      <img class="rg-logo" src="${logoDark}" alt="Full Stop History" onerror="this.style.display='none'">
+      <h1>${escHtml(document.title)}</h1>
+      <div class="rg-cover-meta">${escHtml(scopeLabel)} &middot; Compiled live on ${today}</div>
+      <div class="rg-student-line"><strong>Student Name:</strong> ______________________________________ &nbsp;&nbsp; <strong>Class / Target Grade:</strong> ________________</div>
+      <div class="rg-toc">
+        <h3>Contents &amp; Reading Order</h3>
+        <div style="margin-bottom:4px;"><strong>Part 1:</strong> Master Chronological Timeline &nbsp;|&nbsp; <strong>Part 2:</strong> Topics &amp; Comprehension Questions (No Answers) &nbsp;|&nbsp; <strong>Part 3:</strong> Exam Guidance &nbsp;|&nbsp; <strong>Part 4:</strong> Past Questions</div>
+        <ol>${tocItems}</ol>
+      </div>
+    </header>
+    ${timelineHtml}
+    ${topicsHtml}
+    ${guidanceHtml}
+    ${pastHtml}
+  </main>
+</body></html>`;
+}
+
+function openPrintRevisionGuide(scope = 'ALL') {
+  const docHtml = buildPrintRevisionGuideHtml(scope);
+  if (window._rgWin && !window._rgWin.closed) {
+    window._rgWin.document.open();
+    window._rgWin.document.write(docHtml);
+    window._rgWin.document.close();
+    window._rgWin.focus();
+    return;
+  }
+  const w = window.open('', '_blank', 'width=980,height=840');
+  if (w) {
+    window._rgWin = w;
+    w.document.open();
+    w.document.write(docHtml);
+    w.document.close();
+    w.focus();
+    return;
+  }
+  const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank') || alert('Please allow pop-ups in your browser to open the Print Friendly Revision Guide.');
 }
 
 function openProgressReport() {
@@ -12166,6 +13861,7 @@ applyPrefs();
 renderNav();
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#arena')) handleArenaDeepLink(); });
 if (!handleArenaDeepLink()) renderDashboard();
+enhanceZoomableInfographics();
 </script>
 </body>
 </html>
