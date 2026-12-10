@@ -627,6 +627,38 @@ body {
   background: transparent !important; border: none !important; margin: 0 auto 14px;
   filter: drop-shadow(0 3px 16px rgba(0, 0, 0, .45));
 }
+button.pill-btn.fsh-print-cta,
+.hero-card button.pill-btn.fsh-print-cta {
+  background: linear-gradient(135deg, rgba(220, 178, 86, .34), rgba(168, 122, 38, .24)) !important;
+  color: #fffdf5 !important;
+  border: 1.5px solid rgba(242, 212, 134, .88) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 248, 225, .28) !important;
+}
+button.pill-btn.fsh-print-cta:hover,
+.hero-card button.pill-btn.fsh-print-cta:hover {
+  background: linear-gradient(135deg, rgba(228, 188, 96, .48), rgba(188, 138, 46, .34)) !important;
+  border-color: #fde68a !important;
+  transform: translateY(-1.5px);
+}
+.nav-hub.nav-print-guide {
+  margin-top: 6px;
+  border: 1px solid rgba(212, 168, 76, .48) !important;
+  background: linear-gradient(135deg, rgba(212, 168, 76, .16), rgba(180, 134, 40, .06)) !important;
+  color: #f6dc9b !important;
+  font-weight: 700 !important;
+}
+.nav-hub.nav-print-guide:hover {
+  background: linear-gradient(135deg, rgba(212, 168, 76, .26), rgba(180, 134, 40, .14)) !important;
+  border-color: rgba(240, 206, 122, .85) !important;
+}
+[data-theme="cream"] .nav-hub.nav-print-guide,
+[data-theme="blue"] .nav-hub.nav-print-guide,
+[data-theme="sage"] .nav-hub.nav-print-guide {
+  color: #7c5210 !important;
+  background: rgba(180, 134, 40, .12) !important;
+  border-color: rgba(180, 134, 40, .45) !important;
+}
 .gm-time-row { display: grid; grid-template-columns: 220px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
 @media (max-width:640px) { .gm-time-row { grid-template-columns: 1fr 56px; } .gm-time-bar-wrap { grid-column: 1 / -1; } }
 .gm-time-bar-wrap { background: var(--surface-2); height: 10px; border-radius: 999px; overflow: hidden; }
@@ -712,6 +744,9 @@ body {
 .pst-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
 .pst-seg button { border: none; background: transparent; padding: 4px 8px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
 .pst-seg button.active { background: var(--accent); color: #fff; }
+.fsh-site-footer { max-width: 960px; width: 100%; margin: 0 auto 32px; padding: 16px 28px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); line-height: 1.55; text-align: center; }
+.fsh-site-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.fsh-site-footer a:hover { text-decoration: underline; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1908,6 +1943,11 @@ input[type="range"]::-moz-range-thumb {
     </div>
   </header>
   <main class="content" id="app"></main>
+  <footer class="fsh-site-footer">
+    <div><strong>&copy; 2026 Sam Brearley &middot; Full Stop History.</strong> All rights reserved.</div>
+    <div style="margin-top:3px;">Full Stop History is an independent educational resource and is not affiliated with, sponsored by, or endorsed by AQA or Cambridge Assessment International Education.</div>
+    <div style="margin-top:5px;"><a href="/terms.html">Terms of Service</a> &middot; <a href="/privacy.html">Privacy Policy &amp; Under-18 Notice</a> &middot; <a href="/credits.html">Image Credits &amp; Licences</a></div>
+  </footer>
 </div>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -2022,6 +2062,7 @@ function renderNav() {
     { type:'checklist', icon:'', label:'Pre-Submission Audit' }
   ];
   let html = hubs.map(h => `<button class="nav-hub ${currentView.type===h.type?'active':''}" onclick="openView('${h.type}')"><span>${h.icon}</span><span>${h.label}</span></button>`).join('');
+  html += `<button class="nav-hub nav-print-guide" onclick="openPrintRevisionGuide()"><span></span><span>Print Friendly Revision Guide</span></button>`;
 
   const subs = visibleSubtopics();
   const byTheme = {};
@@ -2073,7 +2114,7 @@ function renderDashboard(ragOnly = 'ALL') {
         <button class="pill-btn osh-cta-glass" onclick="openView('tracker')">Progress &amp; Support Log</button>
         <button class="pill-btn osh-cta-glass" onclick="openView('tools')">Footnote &amp; Word-Count Tools</button>
         <button class="pill-btn osh-cta-glass" onclick="openView('checklist')">Pre-Submission Audit</button>
-        <button class="pill-btn osh-cta-glass" onclick="openPrintRevisionGuide()">Print Friendly Revision Guide</button>
+        <button class="pill-btn fsh-print-cta" onclick="openPrintRevisionGuide()">Print Friendly Revision Guide</button>
       </div>
     </div>
     ${stageBannerHtml}
@@ -3231,7 +3272,6 @@ function renderResourcesList() {
     if (resState.yr !== 'ALL' && r.yr !== 'Both' && r.yr !== resState.yr) return false;
     if (resState.status === 'DONE' && !state.resChecked[r.id]) return false;
     if (resState.status === 'TODO' && state.resChecked[r.id]) return false;
-    if (resState.status === 'LIB' && !r.inLibrary) return false;
     if (q && !(r.title + ' ' + r.creator + ' ' + r.description + ' ' + r.relevance + ' ' + (r.subtopics||[]).join(' ')).toLowerCase().includes(q)) return false;
     return true;
   });
@@ -3251,7 +3291,6 @@ function renderResourcesList() {
             <div class="res-meta-row">
               <span class="badge">${escHtml(r.categoryLabel || r.category)}</span>
               <span class="badge">${escHtml(r.yr)}</span>
-              ${r.inLibrary ? `<span class="res-lib-badge">In FAC History Library</span>` : ''}
               ${r.isFree ? `<span class="res-free-badge">Free Access</span>` : ''}
             </div>
             <h3 style="margin:2px 0 3px;font-size:1.12em;">${escHtml(r.title)}</h3>
@@ -4512,7 +4551,6 @@ function renderResources() {
   state.resChecked = state.resChecked || {};
   const doneCnt = all.filter(r => state.resChecked[r.id]).length;
   const pct = all.length ? Math.round((doneCnt / all.length) * 100) : 0;
-  const libCnt = all.filter(r => r.inLibrary).length;
 
   const tabsHtml = RES_CATS.map(c => {
     const cnt = c.id === 'ALL' ? all.length : all.filter(r => r.category === c.id).length;
@@ -4531,10 +4569,9 @@ function renderResources() {
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-top:12px;">
         <span>Your Wider-Reading Progress: <strong style="color:#059669;">${doneCnt} / ${all.length}</strong> resources explored (${pct}%)</span>
-        <span style="color:var(--text-muted);">${libCnt} titles in FAC History Library</span>
       </div>
       <div class="res-prog-wrap"><div class="res-prog-fill" style="width:${pct}%;"></div></div>
-      <div class="res-caution"><strong>ℹ UK Availability Note:</strong> Streaming, broadcast, and podcast catalogues change frequently. Platform suggestions below are indicative — always check BBC iPlayer, Channel 4, Spotify, YouTube, or the <strong>your school or local History library</strong> for current access.</div>
+      <div class="res-caution"><strong>ℹ UK Availability Note:</strong> Streaming, broadcast, and podcast catalogues change frequently. Platform suggestions below are indicative — always check BBC iPlayer, Channel 4, Spotify, YouTube, or your <strong>school or local public library</strong> for current access.</div>
       <div class="res-tabs">${tabsHtml}</div>
       <div class="res-filters">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -4545,7 +4582,6 @@ function renderResources() {
           <button class="pill-btn ${resState.status==='ALL'?'primary':''}" onclick="setResStatus('ALL')">All</button>
           <button class="pill-btn ${resState.status==='DONE'?'primary':''}" onclick="setResStatus('DONE')">✓ Completed (${doneCnt})</button>
           <button class="pill-btn ${resState.status==='TODO'?'primary':''}" onclick="setResStatus('TODO')">○ To Explore</button>
-          <button class="pill-btn ${resState.status==='LIB'?'primary':''}" onclick="setResStatus('LIB')">FAC Library (${libCnt})</button>
         </div>
         <input type="search" class="search-box" style="width:230px;padding:7px 11px;" placeholder="Search title, author, topic..." value="${escHtml(resState.search)}" oninput="setResSearch(this.value)">
       </div>
@@ -7734,7 +7770,7 @@ input[type="range"]::-moz-range-thumb {
     <ul>
       <li>Answer <strong>Question 01</strong> using all three ${isTudor ? 'extracts (Extracts A, B and C)' : 'primary sources (Sources A, B and C)'} and your understanding of the historical context.</li>
       <li>Evaluate each ${isTudor ? 'extract' : 'source'} separately in turn — you do <strong>not</strong> need to compare them or write a separate introduction/conclusion.</li>
-      <li><em>Original copyright-free practice paper for Full Stop History revision.</em></li>
+      <li><em>Original independent practice paper by Full Stop History.</em></li>
     </ul>
   </div>
   <div class="qbox">Question 01: ${escHtml(item.question)} &nbsp;[30 marks]</div>
@@ -9917,6 +9953,7 @@ input[type="range"]::-moz-range-thumb {
     ${topicsHtml}
     ${guidanceHtml}
     ${pastHtml}
+    <div style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-family:system-ui,sans-serif;font-size:8.5pt;color:#475569;text-align:center;">&copy; 2026 Sam Brearley &middot; Full Stop History. Independent educational resource — not affiliated with, sponsored by, or endorsed by AQA or Cambridge Assessment International Education.</div>
   </main>
 </body></html>`;
 }
@@ -11622,7 +11659,7 @@ function buildArenaCardPng(cb) {
     ctx.fillText('Scan QR code to play the EXACT same questions!', 360, 825);
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 16px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Full Stop History NEA Companion', 360, 854);
+    ctx.fillText('Full Stop History Revision Companion', 360, 854);
     cv.toBlob(blob => cb(blob, cv.toDataURL('image/png')), 'image/png');
   };
 
