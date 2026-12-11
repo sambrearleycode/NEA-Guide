@@ -2139,7 +2139,7 @@ function renderNav() {
     { type:'notebook', icon:'', label:'Research Notebook & Proformas' },
     { type:'glossary', icon:'', label:'NEA Glossary & Band 5 Key' },
     { type:'tracker', icon:'', label:'Progress Tracker & Support Log' },
-    { type:'timeline', icon:'', label:'NEA Timeline (Jun 26–Mar 27)' },
+    { type:'timeline', icon:'', label:'My NEA Timeline & Milestones' },
     { type:'tools', icon:'', label:'Footnote & Word-Count Tools' },
     { type:'checklist', icon:'', label:'Pre-Submission Audit' }
   ];
@@ -3495,15 +3495,111 @@ function renderNeaTracker() {
       }).join('')}
     </div>`;
 }
+const NEA_TL_KEY = 'fsh_nea_custom_timeline_v1';
+const NEA_DEFAULT_STAGES = [
+  { id:'s1', title:'1. Topic Check (100-Year & Non-Duplication Rule)', offsetWeeks:-34, guidance:'Confirm ~100-year breadth and zero overlap with examined papers.' },
+  { id:'s2', title:'2. AQA Question Approval Form (QAF) Sign-Off', offsetWeeks:-26, guidance:'Receive formal question approval before deep drafting.' },
+  { id:'s3', title:'3. Primary Sources (3+) & Historians (2+) Dossier', offsetWeeks:-16, guidance:'Complete source provenance & contrasting historian research.' },
+  { id:'s4', title:'4. Full Draft Milestone Check-In', offsetWeeks:-8, guidance:'Complete 4,000–4,500w draft (JCQ generic feedback only).' },
+  { id:'s5', title:'5. Footnotes, Bibliography & Pre-Submission Audit', offsetWeeks:-3, guidance:'Verify word count, citations, and formatting rules.' },
+  { id:'s6', title:'6. Final Teacher / Centre Submission Deadline', offsetWeeks:0, guidance:'Hand in final NEA + signed Candidate Record Form (CRF).' }
+];
+function loadNeaTimelineState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NEA_TL_KEY) || '{}');
+    if (raw && Array.isArray(raw.stages) && raw.stages.length === NEA_DEFAULT_STAGES.length) return raw;
+  } catch (e) {}
+  return { finalDate: '', scheduleMode: 'custom', stages: NEA_DEFAULT_STAGES.map(s => ({ id: s.id, date: '', done: false, note: '' })) };
+}
+function saveNeaTimelineState(st) { try { localStorage.setItem(NEA_TL_KEY, JSON.stringify(st)); } catch (e) {} }
+function setNeaFinalDate(val) {
+  const st = loadNeaTimelineState();
+  st.finalDate = val || '';
+  if (st.stages[5]) st.stages[5].date = val || '';
+  saveNeaTimelineState(st);
+  renderTimeline();
+}
+function applyNeaTimelinePreset(totalWeeks) {
+  const st = loadNeaTimelineState();
+  const baseStr = st.finalDate || document.getElementById('neaFinalDateInp')?.value || '';
+  if (!baseStr) { alert('Please enter your teacher\'s Final Centre Hand-In Date first.'); return; }
+  const end = new Date(baseStr + 'T12:00:00');
+  if (isNaN(end.getTime())) { alert('Please enter a valid Final Centre Hand-In Date.'); return; }
+  const ratio = Number(totalWeeks) === 20 ? (20 / 34) : 1.0;
+  st.finalDate = baseStr;
+  st.scheduleMode = totalWeeks + 'w';
+  st.stages = st.stages.map((row, idx) => {
+    const def = NEA_DEFAULT_STAGES[idx];
+    const d = new Date(end.getTime());
+    d.setDate(d.getDate() + Math.round(def.offsetWeeks * 7 * ratio));
+    return { ...row, date: d.toISOString().slice(0, 10) };
+  });
+  saveNeaTimelineState(st);
+  renderTimeline();
+}
+function updateNeaStage(idx, field, val) {
+  const st = loadNeaTimelineState();
+  if (!st.stages[idx]) return;
+  st.stages[idx][field] = val;
+  if (idx === 5 && field === 'date') st.finalDate = val || '';
+  saveNeaTimelineState(st);
+  renderTimeline();
+}
+function resetNeaTimeline() {
+  saveNeaTimelineState({ finalDate: '', scheduleMode: 'custom', stages: NEA_DEFAULT_STAGES.map(s => ({ id: s.id, date: '', done: false, note: '' })) });
+  renderTimeline();
+}
+function neaCountdownBadge(dateStr, done) {
+  if (done) return '<span class="badge" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">&#10003; Complete</span>';
+  if (!dateStr) return '<span class="badge" style="background:var(--surface-2);color:var(--text-muted);">Set teacher date</span>';
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tgt = new Date(dateStr + 'T00:00:00');
+  const diff = Math.round((tgt - today) / 86400000);
+  if (diff === 0) return '<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Due today</span>';
+  if (diff > 0) return `<span class="badge" style="background:#e0ecff;color:#1e40af;border:1px solid #93c5fd;">${diff} day${diff===1?'':'s'} left</span>`;
+  return `<span class="badge" style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">Overdue by ${Math.abs(diff)}d</span>`;
+}
 function renderTimeline() {
-  document.getElementById('crumb').textContent = 'NEA Timeline (Jun 26–Mar 27)';
+  document.getElementById('crumb').textContent = 'My NEA Timeline & Milestones';
+  const st = loadNeaTimelineState();
+  const doneCnt = st.stages.filter(s => s.done).length;
+  const rowsHtml = NEA_DEFAULT_STAGES.map((def, idx) => {
+    const cur = st.stages[idx] || {};
+    return `
+      <tr>
+        <td style="text-align:center;width:44px;"><input type="checkbox" ${cur.done ? 'checked' : ''} aria-label="Mark ${def.title} complete" onchange="updateNeaStage(${idx}, 'done', this.checked)" style="width:17px;height:17px;cursor:pointer;accent-color:var(--accent);"></td>
+        <td><strong>${def.title}</strong><br><span style="font-size:12px;color:var(--text-muted);">${def.guidance}</span></td>
+        <td style="width:155px;"><input type="date" value="${cur.date || ''}" onchange="updateNeaStage(${idx}, 'date', this.value)" style="width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font-family:inherit;font-size:12.5px;"></td>
+        <td style="min-width:165px;"><input type="text" value="${String(cur.note || '').replace(/"/g, '&quot;')}" placeholder="Teacher note / target..." onchange="updateNeaStage(${idx}, 'note', this.value)" style="width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font-family:inherit;font-size:12.5px;"></td>
+        <td style="white-space:nowrap;">${neaCountdownBadge(cur.date, cur.done)}</td>
+      </tr>`;
+  }).join('');
   document.getElementById('app').innerHTML = `
     <div class="prose-card" id="ttsTarget">
-      <h1 style="margin-top:0;">Master Chronological Timeline (1918–1945)</h1>
-      <h3>Official 2026–2027 NEA Milestones &amp; Deadlines</h3>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div><span class="badge" style="margin-bottom:6px;">Adaptable Student Schedule &middot; ${doneCnt} / 6 Milestones Done</span><h1 style="margin:0;">My NEA Teacher Timeline &amp; Milestones</h1></div>
+        <button type="button" class="pill-btn" onclick="window.print()">Print My Schedule</button>
+      </div>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:13.8px;">Every school and college sets its own Component 3 internal deadlines. Enter the exact dates given by your teacher below—or enter your <strong>Final Hand-In Date</strong> and auto-fill a backward-planned schedule you can customise anytime.</p>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <label for="neaFinalDateInp" style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);">Final Teacher / Centre Hand-In Date</label>
+          <input id="neaFinalDateInp" type="date" value="${st.finalDate || ''}" onchange="setNeaFinalDate(this.value)" style="padding:7px 11px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-family:inherit;font-size:13.5px;font-weight:600;">
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="pill-btn primary" onclick="applyNeaTimelinePreset(36)">Auto-Fill Standard (36 Weeks)</button>
+          <button type="button" class="pill-btn" onclick="applyNeaTimelinePreset(20)">Auto-Fill Accelerated (20 Weeks)</button>
+          <button type="button" class="pill-btn" onclick="resetNeaTimeline()">Clear Dates</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;margin-bottom:24px;">
+        <table><thead><tr><th>Done</th><th>Component 3 Stage</th><th>Teacher Deadline</th><th>Teacher / Cohort Note</th><th>Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+      <h3>AQA Component 3 Progression Phases (Reference Guide)</h3>
       ${String(APP_DATA.timelineY12 || '').replace(/\u000b/g, '<br>')}
-      <hr style="border:none;border-top:1px solid var(--border);margin:26px 0;">
-      <h3>Critical Regulatory Deadlines Summary</h3>
+      <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+      <h3>Key Regulatory Principles</h3>
       ${String(APP_DATA.timelineY13 || '').replace(/\u000b/g, '<br>')}
     </div>`;
 }
@@ -14250,79 +14346,8 @@ if (typeof calcWc === 'function') {
   };
 }
 
-/* 8. Interactive NEA Timeline (Phase & Category Filters) */
-window.neaTlState = { phase: 'ALL', cat: 'ALL' };
-
-function setNeaTlPhase(p) { window.neaTlState.phase = p; applyNeaTlFilter(); }
-function setNeaTlCat(c) { window.neaTlState.cat = c; applyNeaTlFilter(); }
-
-function applyNeaTlFilter() {
-  const host = document.getElementById('fsh-tl-body');
-  if (!host) return;
-  const pSel = window.neaTlState.phase || 'ALL';
-  const cSel = window.neaTlState.cat || 'ALL';
-  document.querySelectorAll('[data-tl-p]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tl-p') === pSel));
-  document.querySelectorAll('[data-tl-c]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tl-c') === cSel));
-
-  let shown = 0;
-  host.querySelectorAll('[data-nea-item]').forEach(el => {
-    const ph = el.getAttribute('data-nea-phase') || '';
-    const cats = (el.getAttribute('data-nea-cat') || '').split(',');
-    const ok = (pSel === 'ALL' || ph === pSel) && (cSel === 'ALL' || cats.includes(cSel));
-    el.classList.toggle('fsh-tl-hidden', !ok);
-    if (ok) shown++;
-  });
-  const cnt = document.getElementById('fsh-tl-count');
-  if (cnt) cnt.textContent = `Showing ${shown} NEA milestone${shown === 1 ? '' : 's'}`;
-}
-
-renderTimeline = function() {
-  document.getElementById('crumb').textContent = 'NEA Timeline (Jun 26–Mar 27)';
-  const items = [
-    { phase: 'summer', cat: ['RES'], tagLabel: 'Research', tagCls: 't-RES', window: 'Phase 1 · June 2026', text: 'Choose topic area, check against AQA 100-year & non-duplication rules, and formulate provisional working question. Build a 100-year overview timeline.' },
-    { phase: 'summer', cat: ['RES'], tagLabel: 'Research', tagCls: 't-RES', window: 'Phase 2 · July – August 2026', text: 'Summer Feasibility Study: confirm accessibility of 3 contemporary primary sources (2+ types) and 2+ contrasting academic historians; begin systematic Book Note Proformas.' },
-    { phase: 'autumn', cat: ['REG', 'RES'], tagLabel: 'AQA Regulatory', tagCls: 't-REG', window: 'Phase 3 · 20 October 2026', text: 'Mandatory Question Approval Form (QAF) deadline submitted to your teacher/NEA Adviser. Finalise primary source NOP evaluations (AO2) and historian analyses (AO3).' },
-    { phase: 'winter', cat: ['WRI', 'CHK'], tagLabel: 'Check-In', tagCls: 't-CHK', window: 'Phase 4 · Nov – Mid-Dec 2026', text: 'Complete your Thematic Essay Blueprint and full First Draft with integrated sources and footnotes ahead of the JCQ-compliant Mid-December Check-In (open prompting questions only).' },
-    { phase: 'final', cat: ['WRI'], tagLabel: 'Drafting', tagCls: 't-WRI', window: 'Phase 5 · Jan – Mid-Mar 2027', text: 'Independently audit your draft against the Band 5 Decoder & Pre-Submission Checklist: strengthen 100-year change/continuity, polish prose, and verify footnotes/bibliography.' },
-    { phase: 'final', cat: ['REG', 'CHK'], tagLabel: 'AQA Regulatory', tagCls: 't-REG', window: 'Phase 6 · 31 March 2027', text: 'Hard final deadline: strict 3,500–4,500 word check, complete Pre-Submission Audit, sign Candidate Record Form (CRF) & JCQ AI integrity declaration.' }
-  ];
-
-  const rows = items.map(it => `
-    <div class="nea-pf-card" data-nea-item="1" data-nea-phase="${it.phase}" data-nea-cat="${it.cat.join(',')}">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
-        <strong>${it.window}</strong>
-        <span class="fsh-tl-tag ${it.tagCls}">${it.tagLabel}</span>
-      </div>
-      <p style="margin:0;font-size:13.5px;line-height:1.5;">${it.text}</p>
-    </div>`).join('');
-
-  document.getElementById('app').innerHTML = `
-    <div class="prose-card" id="ttsTarget">
-      <h1 style="margin-top:0;margin-bottom:4px;">Official 2026–2027 NEA Timeline &amp; Deadlines</h1>
-      <p style="margin:0;color:var(--text-muted);font-size:13.5px;">Filter milestones across the nine-month investigation from initial summer feasibility to final 31 March submission.</p>
-      <div class="fsh-tl-controls">
-        <div class="fsh-tl-row">
-          <span class="fsh-tl-label">Window:</span>
-          <button class="fsh-tl-pill" data-tl-p="ALL" onclick="setNeaTlPhase('ALL')">All Milestones</button>
-          <button class="fsh-tl-pill" data-tl-p="summer" onclick="setNeaTlPhase('summer')">Summer Prep</button>
-          <button class="fsh-tl-pill" data-tl-p="autumn" onclick="setNeaTlPhase('autumn')">Autumn Research</button>
-          <button class="fsh-tl-pill" data-tl-p="winter" onclick="setNeaTlPhase('winter')">Winter Drafting</button>
-          <button class="fsh-tl-pill" data-tl-p="final" onclick="setNeaTlPhase('final')">Final Submission</button>
-        </div>
-        <div class="fsh-tl-row">
-          <span class="fsh-tl-label">Focus:</span>
-          <button class="fsh-tl-pill" data-tl-c="ALL" onclick="setNeaTlCat('ALL')">All Types</button>
-          <button class="fsh-tl-pill" data-tl-c="REG" onclick="setNeaTlCat('REG')">AQA Regulatory</button>
-          <button class="fsh-tl-pill" data-tl-c="RES" onclick="setNeaTlCat('RES')">Research</button>
-          <button class="fsh-tl-pill" data-tl-c="WRI" onclick="setNeaTlCat('WRI')">Drafting</button>
-          <button class="fsh-tl-pill" data-tl-c="CHK" onclick="setNeaTlCat('CHK')">Check-In &amp; Sign-off</button>
-        </div>
-        <div class="fsh-tl-count" id="fsh-tl-count"></div>
-      </div>
-      <div id="fsh-tl-body">${rows}</div>
-    </div>`;
-  applyNeaTlFilter();
-};
+/* 8. Adaptable Teacher NEA Timeline (Phase Guidance Synced to renderTimeline) */
+/* Base adaptable planner defined above keeps all deadlines teacher-customisable. */
 
 /* 9. Discreet Image Credits Modal */
 function openImageCreditsModal() {
