@@ -2026,7 +2026,7 @@ input[type="range"]::-moz-range-thumb {
   </header>
   <main class="content" id="app"></main>
   <footer class="fsh-site-footer">
-    <div><strong>&copy; 2026 Sam Brearley &middot; Full Stop History.</strong> All rights reserved.</div>
+    <div><strong>&copy; 2026 Full Stop History.</strong> All rights reserved.</div>
     <div style="margin-top:3px;">Full Stop History is an independent educational resource and is not affiliated with, sponsored by, or endorsed by AQA or Cambridge Assessment International Education.</div>
     <div style="margin-top:5px;"><a href="/terms.html">Terms of Service</a> &middot; <a href="/privacy.html">Privacy Policy &amp; Under-18 Notice</a> &middot; <a href="/credits.html">Image Credits &amp; Licences</a></div>
   </footer>
@@ -3564,6 +3564,32 @@ function togglePqMastered(id) {
   state.pqMastered = state.pqMastered || {};
   state.pqMastered[id] = !state.pqMastered[id];
   save(); renderExams(pqState.filterYr);
+}
+function openPastQuestionCard(pqId) {
+  const all = APP_DATA.pastQuestionCards || [];
+  const idx = all.findIndex(c => c.id === pqId);
+  if (idx < 0) return;
+  pqState.mode = 'flashcards';
+  pqState.filterYr = 'ALL';
+  pqState.order = null;
+  pqState.idx = idx;
+  pqState.flipped = false;
+  openView('exams');
+}
+function openPastQuestionDraft(pqId) {
+  const cards = APP_DATA.pastQuestionCards || [];
+  const card = cards.find(c => c.id === pqId);
+  if (!card) return;
+  const qs = APP_DATA.pastQuestions || [];
+  let qIdx = qs.findIndex(q => q.year === card.year && q.q === card.q);
+  if (qIdx < 0) qIdx = cards.findIndex(c => c.id === pqId);
+  if (qIdx < 0) return;
+  document.getElementById('app').classList.remove('wide-view');
+  currentView = { type: 'exams' };
+  document.getElementById('sidebar').classList.remove('open');
+  renderNav();
+  draftSecBInStudio(qIdx);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* Glossary & Subject Vocabulary Flashcards */
@@ -10494,7 +10520,7 @@ input[type="range"]::-moz-range-thumb {
     ${topicsHtml}
     ${guidanceHtml}
     ${pastHtml}
-    <div style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-family:system-ui,sans-serif;font-size:8.5pt;color:#475569;text-align:center;">&copy; 2026 Sam Brearley &middot; Full Stop History. Independent educational resource — not affiliated with, sponsored by, or endorsed by AQA or Cambridge Assessment International Education.</div>
+    <div style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-family:system-ui,sans-serif;font-size:8.5pt;color:#475569;text-align:center;">&copy; 2026 Full Stop History. Independent educational resource — not affiliated with, sponsored by, or endorsed by AQA or Cambridge Assessment International Education.</div>
   </main>
 </body></html>`;
 }

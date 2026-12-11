@@ -1,6 +1,6 @@
 # Full Stop History — AQA A-Level History Component 3: Non-Exam Assessment (NEA) Coursework Companion
 
-Interactive, accessibility-first research, planning, and writing companion created by **Samuel Brearley** (**Full Stop History**) for students completing **AQA 7042/3 (Historical Investigation — NEA)**.
+Interactive, accessibility-first research, planning, and writing companion created by **Full Stop History** for students completing **AQA 7042/3 (Historical Investigation — NEA)**.
 
 ---
 
@@ -46,4 +46,4 @@ Interactive, accessibility-first research, planning, and writing companion creat
 ---
 
 ## Credits & Copyright
-- **Coursework Guide & Web App:** © Samuel Brearley (Full Stop History). All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
+- **Coursework Guide & Web App:** © 2026 Full Stop History. All rights reserved. Provided free for educational use by students; please do not redistribute or republish commercially without permission.
