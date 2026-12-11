@@ -13071,41 +13071,24 @@ function renderNeaStageBanner() {
 
 /* 4. Brass Library Pocket-Watch Progress Dials */
 ringSVG = function(pct, color) {
-  const safePct = Math.max(0, Math.min(100, Number(pct) || 0));
-  const r = 34.5, c = 2 * Math.PI * r;
-  const off = c - (safePct / 100) * c;
-  const deg = (safePct / 100) * 360;
-
+  const safePct = Math.max(0, Math.min(100, Number(pct) || 0)), r = 35.8, c = 2 * Math.PI * r, off = c - (safePct / 100) * c, deg = (safePct / 100) * 360;
+  const rimCol = color || '#24528a';
   let ticks = '';
   for (let i = 0; i < 12; i++) {
-    const a = (i * 30) * Math.PI / 180;
-    const isCard = (i % 3 === 0);
-    const r1 = isCard ? 28.4 : 31.2;
-    const r2 = 36.2;
-    const x1 = (40 + r1 * Math.sin(a)).toFixed(2);
-    const y1 = (40 - r1 * Math.cos(a)).toFixed(2);
-    const x2 = (40 + r2 * Math.sin(a)).toFixed(2);
-    const y2 = (40 - r2 * Math.cos(a)).toFixed(2);
-    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isCard ? '#e5c882' : '#d2d6dc'}" stroke-width="${isCard ? '2.1' : '1.05'}" stroke-linecap="square" stroke-opacity="${isCard ? '0.96' : '0.72'}"/>`;
+    const a = (i * 30) * Math.PI / 180, isCard = (i % 3 === 0), r1 = isCard ? 25.2 : 27.5;
+    ticks += `<line x1="${(40+r1*Math.sin(a)).toFixed(2)}" y1="${(40-r1*Math.cos(a)).toFixed(2)}" x2="${(40+33.2*Math.sin(a)).toFixed(2)}" y2="${(40-33.2*Math.cos(a)).toFixed(2)}" stroke="#1d416d" stroke-width="${isCard ? '2.0' : '1.4'}" stroke-linecap="round"/>`;
   }
-
-  return `<div class="ring-wrap hc-clock-wrap" title="Brass Library Pocket-Watch Dial — ${safePct}%">
+  return `<div class="ring-wrap hc-clock-wrap" title="Silvered Archival Regulator Dial — ${safePct}%">
     <svg viewBox="0 0 80 80" aria-hidden="true">
-      <circle cx="40" cy="40" r="38.5" fill="#0e1d34" stroke="#c8a55d" stroke-width="1.6"/>
-      <circle cx="40" cy="40" r="36.6" fill="none" stroke="#e5c882" stroke-width="0.65" stroke-opacity="0.68"/>
-      <circle cx="40" cy="40" r="27.2" fill="#172d4f" stroke="#d2d6dc" stroke-width="0.8" stroke-opacity="0.65"/>
-      <circle cx="40" cy="40" r="21.0" fill="none" stroke="rgba(229,200,130,0.34)" stroke-width="0.75"/>
+      <circle cx="40" cy="40" r="38.2" fill="#24528a" stroke="#d5e1f0" stroke-width="1.6"/>
+      <circle cx="40" cy="40" r="34.2" fill="#edf2f8" stroke="#426ea3" stroke-width="1.0"/>
       ${ticks}
-      <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(210,214,220,0.16)" stroke-width="2.9"/>
-      <circle cx="40" cy="40" r="${r}" fill="none" stroke="#e5c882" stroke-width="2.9" stroke-linecap="butt"
-        stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 40 40)"/>
-      <g class="hc-hand" transform="rotate(${deg.toFixed(1)} 40 40)">
-        <polygon points="39.2,40 40.8,40 40.35,8.8 39.65,8.8" fill="#f6e3ae"/>
-        <circle cx="40" cy="14" r="2.1" fill="#0e1d34" stroke="#e5c882" stroke-width="1.1"/>
-      </g>
-      <circle cx="40" cy="40" r="15.0" fill="#0a1526" stroke="#c8a55d" stroke-width="1.35"/>
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(36,82,138,0.20)" stroke-width="2.8"/>
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="${rimCol}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 40 40)"/>
+      <g class="hc-hand" transform="rotate(${deg.toFixed(1)} 40 40)"><polygon points="40,8 42.0,40 38.0,40" fill="#163254"/></g>
+      <circle cx="40" cy="40" r="14.0" fill="#ffffff" stroke="#426ea3" stroke-width="1.2"/>
     </svg>
-    <div class="ring-val">${safePct}%</div>
+    <div class="ring-val" style="color:#163254;">${safePct}%</div>
   </div>`;
 };
 
